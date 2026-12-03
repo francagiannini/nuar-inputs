@@ -1,0 +1,37 @@
+.term-N { color: #377eb8; font-weight: 600; }
+.term-C { color: #3AA600; font-weight: 600; }
+.term-P { color: #985aa1; font-weight: 600; }
+.term-S { color: #e45a3d; font-weight: 600; }
+.term-Y { color: #c78800; font-weight: 600; }
+.term-R { color: #444; font-weight: 600; }
+
+.input-table td, .input-table th { font-size: 0.9rem; vertical-align: top; }
+
+.result-box {
+  border: 1px solid #ddd; border-radius: 8px; padding: 0.8rem 1rem; margin: 0.5rem 0 1rem;
+  background: #fafafa; font-variant-numeric: tabular-nums;
+}
+.result-box .big { font-size: 1.6rem; font-weight: 700; }
+.warn { color: #b00020; font-weight: 600; }
+
+/* Mermaid: keep diagrams light and readable whatever the theme */
+:root {
+  --mermaid-bg-color: #ffffff;
+  --mermaid-fg-color: #222222;
+  --mermaid-node-bg-color: #ffffff;
+  --mermaid-node-fg-color: #222222;
+  --mermaid-edge-color: #555555;
+  --mermaid-label-bg-color: #ffffff;
+  --mermaid-label-fg-color: #222222;
+}
+pre.mermaid, div.mermaid, .cell-output-display .mermaid-js { background: #ffffff; }
+.mermaid .edgeLabel, .mermaid .edgeLabel rect { background-color: #ffffff !important; fill: #ffffff !important; color: #222222 !important; }
+
+/* Lollipop comparison on the worked-examples page */
+.lolli { margin: 0.5rem 0 1.25rem; }
+.lolli-row { display: grid; grid-template-columns: 280px 1fr; align-items: center; column-gap: 0.75rem; }
+.lolli-label { padding: 0.2rem 0; }
+.lolli-sym { font-size: 1.15rem; }
+.lolli-desc { font-size: 0.82rem; color: #555; line-height: 1.25; }
+.lolli-unit { font-size: 0.82rem; color: #555; text-align: right; }
+.term-E { color: #00897b; font-weight: 600; }

@@ -1,0 +1,118 @@
+---
+title: "Worked examples"
+subtitle: "Three observations from the original NLES5 SAS data, from raw columns to $L_{\\text{NUAR}}$"
+---
+
+Before looking at each input on its own, follow three real fields through the whole calculation. Each one starts from the raw columns of the SAS data, goes through the four NLES5 terms, and ends at the NUAR leaching $L_{\text{NUAR}}$ after the assumed mitigation measures. The input pages then use these same three fields as starting points, so you can see what changing one input does.
+
+The three examples come from the original SAS run (`Scenarier20190909B4.xls`, sheet PredB4), with its original crop codes. Together they cover every branch of the calculation. Within each group they are the rows closest to the group median (of leaching, spring N, winter percolation and clay).
+
+| | Field | What it demonstrates |
+|---|---|---|
+| **A** | Station 203, 2000. Spring cereal with a catch crop, sandy soil (JB 1), 27 kg manure N, catch crop also the previous winter (WP 4) | Catch-crop recode W 4 → 5, *E*~EA~ at 20 Aug, precision farming |
+| **B** | Station 2803, 2017. Winter cereal → winter cereal, loamy soil (JB 6), mineral N only | All-reference crop sequence (C = 0), loamy *P*, early sowing + precision farming |
+| **C** | Station 201, 2014. Maize with heavy manure (225 kg N/ha) and a catch crop, sandy soil (JB 3) | Maize reference W 4 → 3, late harvest (20 Sept → *F*~dato~ = 0.55), measure not eligible |
+
+All three have `Vafgr_Kappa` = 2, so θ = 1.205144. The mitigation measures for each example are a **toy scenario**. The dataset does not record sowing dates or precision farming.
+
+```{ojs}
+nu = import(new URL("./js/nuar.js", document.baseURI).href)
+toy = FileAttachment("data/toy_examples.csv").csv({typed: true})
+scen = nu.toyScenarios
+fmt = (v, d = 2) => (typeof v === "number" ? v.toFixed(d) : v)
+steps = (r) => {
+  const x = {...r, Y: r.Year};
+  const n = nu.nles5(x), u = nu.nuar(x, scen[r.example]), el = nu.eligibility(x);
+  return {r, x, n, u, el, rows: [
+    {step: "1 Raw → N inputs", detail: `NT ${fmt(r.NT)} t/ha; MNCS ${fmt(r.MNCS,1)}; G0 ${fmt(r.G0,1)}; (M1+M2)/2 ${fmt((r.M1+r.M2)/2,1)}; (G1+G2)/2 ${fmt((r.G1+r.G2)/2,1)}; F0..F2 ${r.F0}/${r.F1}/${r.F2}`, value: `\\theta N = ${fmt(n.thetaN)}`},
+    {step: "2 Crop codes", detail: `M ${r.M} (${nu.labels.M[r.M]}), W ${r.W} (${nu.labels.W[r.W]}), MP ${r.MP}, WP ${r.WP}`, value: `C = ${fmt(n.C)}`},
+    {step: "3 Percolation + JB", detail: `AAa = d1 ${fmt(r.AAa,1)}; AAb = d2+d3 ${fmt(r.d2,1)}+${fmt(r.d3,1)} = ${fmt(r.AAb,1)}; APb = p2+p3 ${fmt(r.p2,1)}+${fmt(r.p3,1)} = ${fmt(r.APb,1)} mm; JB${r.jbnr} → ${[1,3].includes(r.jbnr) ? "sandy" : "other"} parameters`, value: `P = ${fmt(n.P,3)}`},
+    {step: "4 Clay", detail: `CU ${fmt(r.CU,1)} %`, value: `S = ${fmt(n.S,4)}`},
+    {step: "5 NLES5 as recorded", detail: `θ = ${n.theta} (Vafgr_Kappa ${r.Vafgr_Kappa}); ${fmt(n.trend)} + (${nu.params.mu} + ${fmt(n.thetaN)} + ${fmt(n.C)})^${nu.params.kappa} × ${fmt(n.P,3)} × ${fmt(n.S,3)} × ${nu.params.rho}  (SAS PUdvaskF: ${fmt(r.SAS_PUdvaskF)})`, value: `L_{\\text{NLES5}} = ${fmt(n.L,1)}`},
+    {step: "6 NUAR base", detail: u.Wref ? `Catch crop → W ${r.W} replaced by reference W ${u.Wref} (${nu.labels.W[u.Wref]}); C becomes ${fmt(u.base.C)}` : "No catch crop → base = NLES5", value: `L_{\\text{base}} = ${fmt(u.base.L,1)}`},
+    {step: "7 Relative effects", detail: `E_EA·F = ${fmt(u.rEEA,3)} (F=${fmt(u.F)}); E_MA = ${u.rEMA}; E_TS = ${u.rETS}; E_PJ = ${u.rEPJ}${(scen[r.example].precision && !el.precision) ? " (not eligible)" : ""}`, value: `\\text{factor} = ${fmt(u.factor,3)}`},
+    {step: "8 NUAR", detail: `L_base × factor = ${fmt(u.base.L,1)} × ${fmt(u.factor,3)}`, value: `L_{\\text{NUAR}} = ${fmt(u.L,1)}`},
+    {step: "Measured", detail: "Suction-cup measurement for this row (`Udvask`)", value: `L_{\\text{measured}} = ${fmt(r.Udvask,1)}`}
+  ]};
+}
+all = toy.map(steps)
+```
+
+```{ojs}
+viewof pickEx = Inputs.radio(["A", "B", "C"], {label: "Example", value: "A"})
+cur = all.find(d => d.r.example === pickEx)
+Inputs.table(cur.rows, {layout: "auto", width: {step: 160, detail: 520, value: 170}, rows: 12,
+  format: {value: v => tex`${v}`}})
+```
+
+```{ojs}
+//| label: lollipop
+lolli = {
+  const sc = scen[cur.r.example];
+  const assumed = [
+    sc.catchCrop ? `catch crop (${sc.day}/${sc.month}, F_dato = ${cur.u.F.toFixed(2)})` : null,
+    sc.intermediate && cur.el.intermediate ? "intermediate crop" : null,
+    sc.earlySowing && cur.el.earlySowing ? "early sowing of winter cereal" : null,
+    sc.precision && cur.el.precision ? "precision agriculture" : null
+  ].filter(Boolean).join(" + ") || "no eligible measure";
+  const rows = [
+    {sym: tex`L_{\text{base}}`, desc: "NUAR without relative effects", v: cur.u.base.L, color: "#8c8c8c"},
+    {sym: tex`L_{\text{NUAR}}`, desc: `NUAR with the assumed mitigation: ${assumed}`, v: cur.u.L, color: "#2c7fb8"},
+    {sym: tex`L_{\text{measured}}`, desc: "Measured leaching (suction cups, Udvask)", v: cur.r.Udvask, color: "#e45a3d"}
+  ];
+  const W = Math.max(260, Math.min(560, width - 300)), H = 36;
+  const xmax = d3.max(all, d => Math.max(d.u.base.L, d.u.L, d.r.Udvask)) * 1.08;  // same scale for A, B, C
+  const x = d3.scaleLinear([0, xmax], [10, W - 50]).nice();
+  const ticks = x.ticks(6);
+  const grid = ticks.map(t => svg`<line x1=${x(t)} x2=${x(t)} y1=0 y2=${H} stroke="#e8e8e8"/>`);
+  const track = r => svg`<svg width=${W} height=${H} style="display:block">
+    ${grid}
+    <line x1=${x(0)} x2=${x(r.v)} y1=${H / 2} y2=${H / 2} stroke=${r.color} stroke-width=3/>
+    <circle cx=${x(r.v)} cy=${H / 2} r=8 fill=${r.color}/>
+    <text x=${x(r.v) + 14} y=${H / 2 + 5} font-size=14 font-weight=600 fill="#222">${r.v.toFixed(1)}</text>
+  </svg>`;
+  const axis = svg`<svg width=${W} height=28 style="display:block">
+    <line x1=${x(0)} x2=${x(ticks[ticks.length - 1])} y1=2 y2=2 stroke="#999"/>
+    ${ticks.map(t => svg`<g><line x1=${x(t)} x2=${x(t)} y1=2 y2=7 stroke="#999"/><text x=${x(t)} y=20 font-size=11 fill="#555" text-anchor="middle">${t}</text></g>`)}
+  </svg>`;
+  return html`<div class="lolli">
+    ${rows.map(r => html`<div class="lolli-row"><div class="lolli-label"><div class="lolli-sym">${r.sym}</div><div class="lolli-desc">${r.desc}</div></div>${track(r)}</div>`)}
+    <div class="lolli-row"><div class="lolli-label lolli-unit">kg N/ha per year</div>${axis}</div>
+  </div>`;
+}
+```
+
+
+::: {.callout-note}
+## Why $L_{\text{base}}$ is not always the NLES5 value in the data
+$L_{\text{base}}$ **is** NLES5, but calculated for the field **without its catch crop**. In NLES5 a catch crop sits inside the crop term (W = 4, *C*~W~ = −15.96). NUAR takes it out of the crop term and applies it as the relative effect *E*~EA~·*F*~dato~ instead. So the base uses the reference cover, W = 5 (weeds and volunteers), or W = 3 (bare soil) after maize or potato. Keeping W = 4 *and* applying *E*~EA~ would count the catch crop twice.
+
+Without a catch crop, $L_{\text{base}}$ equals NLES5 exactly (example B). See [Mitigation (virkemidler)](inputs/measures.qmd).
+:::
+
+```{ojs}
+//| label: base-vs-nles5
+html`<p style="font-size:0.9rem;color:#444;margin-top:-0.5rem">Example ${cur.r.example}: NLES5 as recorded (W = ${cur.r.W}) = <b>${cur.n.L.toFixed(1)}</b> kg N/ha;
+  ${cur.u.Wref
+    ? html`L<sub>base</sub> with W ${cur.r.W} → ${cur.u.Wref} = <b>${cur.u.base.L.toFixed(1)}</b> kg N/ha (+${(cur.u.base.L - cur.n.L).toFixed(1)}).`
+    : html`no catch crop, so L<sub>base</sub> = NLES5.`}</p>`
+```
+
+## What to notice
+
+- **A.** NLES5 with W = 4 gives about 46 kg N/ha. NUAR first *removes* the catch crop (W = 5), which raises the base to about 76. It then takes 45 % off for a catch crop established by 20 Aug, plus 4 % for precision farming, ending at about 40. The catch-crop effect now scales with the base and the date.
+- **B.** Every crop code is at its reference, so C = 0 and the N term is the only driver. Neither of the two measures needs a recode, so they act directly on the base.
+- **C.** Maize uses W = 3 as its reference. With harvest on 20 Sept, *F*~dato~ = 0.55, so the catch crop only removes about 25 %. $L_{\text{NUAR}}$ ends up **higher** than NLES5 with W = 4 (about 94 vs 79). This is where the date input matters most.
+
+## All three side by side
+
+```{ojs}
+Inputs.table(all.map(d => ({example: d.r.example, crop: nu.labels.M[d.r.M], JB: d.r.jbnr,
+  "θN": +d.n.thetaN.toFixed(2), C: +d.n.C.toFixed(2), P: +d.n.P.toFixed(3), S: +d.n.S.toFixed(3),
+  "L NLES5": +d.n.L.toFixed(1), "L base": +d.u.base.L.toFixed(1), factor: +d.u.factor.toFixed(3),
+  "L NUAR": +d.u.L.toFixed(1), measured: +d.r.Udvask.toFixed(1)})), {layout: "auto"})
+```
+
+## Next: the inputs one by one
+
+Now that you have seen the whole calculation, the input pages take it apart: [Nitrogen](inputs/nitrogen.qmd), [Crop sequence](inputs/crop.qmd), [Percolation](inputs/percolation.qmd), [Soil](inputs/soil.qmd) and [Mitigation (virkemidler)](inputs/measures.qmd). Each starts from these examples, so you can change one input at a time and watch $L_{\text{NUAR}}$ respond.

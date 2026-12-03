@@ -1,0 +1,80 @@
+---
+title: "Percolation and soil class (P term)"
+---
+
+$$
+P = \Big(1 - e^{-\delta_1 AAa \;-\; \delta_2 AAb}\Big)\; e^{-\nu_2 APb}
+$$
+
+*P* turns the water moving through the root zone into a 0–1 "flushing" factor. The parameters (δ~1~, δ~2~, ν~2~) differ between **sandy** soils (JB 1 and JB 3) and **all other** soils, JB 2 included.
+
+## Inputs
+
+| Symbol | Dataset column | Meaning | Unit | How to build it | Range in data |
+|---|---|---|---|---|---|
+| AAa | `d1` | Percolation, April–August of the leaching year | mm | Output of the hydrological model (e.g. Daisy/DK-model grid) for the field | −45.8 – 234.9 (negative in 132 rows) |
+| AAb | `d2 + d3` | Percolation, September–March of the leaching year | mm | **Sum of two periods** (d2 + d3) | 10.0 – 837.8 |
+| APb | `p2 + p3` | Percolation, September–March of the **previous** leaching year | mm | The previous year's d2 + d3 at the same site. In the SAS data, `p2`/`p3` equal the previous year's `d2`/`d3` in 1536 of 1587 cases | −11.8 – 818.3 (negative in 8 rows) |
+| jbnr | `jbnr` | Danish soil classification (JB 1–7 in the data) | class | From the soil map. Sets the parameter group (SAS column `SoilG`: S = JB 1, 3; C = all others) | 1 – 7 |
+
+Ranges are from the original SAS data (2063 rows). `p1` is in the data but not used by NLES5.
+
+::: {.callout-warning}
+## Attention
+1. **Percolation, is a modeled input** These are modeled water fluxes below the root zone. simulation.
+2. **JB 2 is *not* sandy.** The sandy parameters apply to JB 1 and JB 3 only. The original NLES5 columns treat JB 2 with the loamy parameters (3 rows in the data).
+3. **Negative percolation** (net upward flux) is used **as-is**, as in the SAS code. Do not truncate it at 0.
+:::
+
+::: {.callout-note}
+## Where the percolation comes from
+In the NLES5 calibration data, percolation was simulated with the **Daisy root zone model, version 4.01**
+(Børgesen et al. 2020, Section 2.2, pp. 18–20), run per crop rotation with a 4-year warm-up.
+Climate: daily precipitation (10×10 km DMI grid, corrected for under-catch), air temperature and
+global radiation (20×20 km grid); reference evapotranspiration by Makkink.
+Soil: texture and hydraulic parameters from Jacobsen (1989), or local soil data where available.
+To build AAa, AAb and APb for a new field, sum Daisy's daily percolation over the periods above.
+:::
+
+The leaching year runs from April to March (report p. 37). The SAS data stores the September–March sums in two parts, `d2` + `d3` and `p2` + `p3`. Which months each part holds should be documented from the hydrological model output (see [Open issues](../open-issues.qmd)). The SAS column `SoilG` (S/C) records the soil group used for *P*.
+
+## Parameters
+
+Values in **10⁻³ mm⁻¹**. They were recovered at full precision from the SAS output column `Drain`, and round to the report's Table 3.2.
+
+| Parameter | Multiplies | Sandy (JB 1, 3) | Other (JB 2, 4–7) | Report, sandy / other |
+|---|---|---|---|---|
+| δ~1~ | AAa (April–August) | 1.193876 | 0.798268 | 1.194 / 0.798 |
+| δ~2~ | AAb (September–March) | 1.107434 | 0.745043 | 1.107 / 0.745 |
+| ν~2~ | APb (previous September–March) | 0.855805 | 0.638113 | 0.856 / 0.638 |
+
+For example, 300 mm of winter percolation on sandy soil contributes δ~2~ · AAb = 0.001107434 × 300 = 0.33 to the exponent. Sandy soils have parameters 1.3–1.5 times larger than the other soils, so the same water flushes more nitrate.
+
+```{ojs}
+nu = import(new URL("../js/nuar.js", document.baseURI).href)
+```
+
+## Explore
+
+```{ojs}
+viewof AAa = Inputs.range([-50, 250], {value: 44, step: 1, label: "AAa (mm)"})
+viewof AAb = Inputs.range([0, 850], {value: 290, step: 5, label: "AAb (mm)"})
+viewof APb = Inputs.range([-20, 850], {value: 290, step: 5, label: "APb (mm)"})
+```
+
+```{ojs}
+Psandy = nu.P_term({AAa, AAb, APb, jbnr: 1})
+Ploamy = nu.P_term({AAa, AAb, APb, jbnr: 4})
+html`<div class="result-box">P sandy = <span class="big">${Psandy.toFixed(3)}</span> &nbsp; · &nbsp; P other = <span class="big">${Ploamy.toFixed(3)}</span> &nbsp; (ratio ${(Psandy / Ploamy).toFixed(2)})</div>`
+```
+
+```{ojs}
+curveP = d3.range(0, 851, 10).flatMap(v => [
+  {AAb: v, P: nu.P_term({AAa, AAb: v, APb, jbnr: 1}), soil: "Sandy (JB1, JB3)"},
+  {AAb: v, P: nu.P_term({AAa, AAb: v, APb, jbnr: 4}), soil: "Other"}])
+Plot.plot({height: 300, color: {legend: true, range: ["#985aa1", "#b9a4bd"]}, grid: true,
+  x: {label: "AAb, winter percolation of the leaching year (mm)"}, y: {label: "P", domain: [0, 0.6]},
+  marks: [Plot.line(curveP, {x: "AAb", y: "P", stroke: "soil"}), Plot.ruleX([AAb], {strokeDasharray: "3,3"})]})
+```
+
+Wetter winters raise *P*. Percolation in the *previous* winter (APb) lowers it, because nitrate that was flushed out then is no longer in the profile.

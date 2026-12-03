@@ -1,0 +1,122 @@
+---
+title: "NUAR leaching: the equation"
+subtitle: "Classical NLES5 base leaching combined with NUAR's relative effects of mitigation measures (virkemidler)"
+---
+
+NUAR (Ny Udledningsbaseret ArealRegulering) estimates the annual nitrate leaching from the root zone of a field. It does this in two layers:
+
+1. **Base leaching** from the empirical NLES5 model (Børgesen et al. 2020). It covers N inputs, crop sequence, percolation and soil.
+2. **Relative effects** of the mitigation measures (*virkemidler*) that NUAR adds or recalculates: catch crops (with a sowing/harvest date factor), intermediate crops, early sowing of winter cereal and precision farming (Eriksen et al. 2024).
+
+This site uses the **classical NLES5 (Cal2)** parameters. Its focus is on **how each input is defined and built** from field data.
+
+**How to read this site:** start here with the equation, then follow the three [worked examples](examples.qmd) through the whole calculation. After that, the *Inputs* pages take the calculation apart one input at a time, and the [calculator](calculator.qmd) lets you change everything at once.
+
+## The equation
+
+$$
+L_{\text{NUAR}} =
+\underbrace{\Big[\,{\color{#c78800}\tau\,(Y-1991)} + \big(\mu + {\color{#377eb8}\theta N} + {\color{#3AA600}C}\big)^{\kappa}\;{\color{#985aa1}P}\;{\color{#e45a3d}S}\;\rho\,\Big]}_{\text{NLES5 base, } L_{\text{base}}}
+\;\times\;
+\underbrace{{\color{#00897b}\big(1 - E_{EA}F_{\text{dato}} - E_{MA} - E_{TS}\big)\big(1 - E_{PJ}\big)}}_{{\color{#00897b}\text{NUAR relative effects: mitigation (virkemidler)}}}
+$$
+
+| Term | What it represents | Built from | Page |
+|---|---|---|---|
+| [τ(Y − 1991)]{.term-Y} | Time trend | Harvest year *Y* | – |
+| [θN]{.term-N} | Nitrogen inputs, weighted | Topsoil N, mineral/organic/fixed N, this year and the previous two | [Nitrogen](inputs/nitrogen.qmd) |
+| [C]{.term-C} | Crop sequence effect | Four crop codes: M, W, MP, WP | [Crop](inputs/crop.qmd) |
+| [P]{.term-P} | Percolation (water flux) | Percolation in three periods + soil class (JB) | [Percolation](inputs/percolation.qmd) |
+| [S]{.term-S} | Soil (clay) | Clay content of the topsoil | [Soil](inputs/soil.qmd) |
+| [*E*, *F*~dato~]{.term-E} | Mitigation (virkemidler) | Choice of mitigation measures and catch-crop date | [Mitigation](inputs/measures.qmd) |
+
+## How the pieces connect
+
+```{mermaid}
+%%| fig-cap: "Click a box to open the page that explains it."
+flowchart LR
+  subgraph FD["Field data"]
+    direction TB
+    A1["Fertilisation plan<br/>mineral, manure, grazing, fixation"]
+    A2["Crop rotation<br/>M, W, MP, WP + Vafgr_Kappa"]
+    A3["Hydrological model<br/>percolation d1, d2+d3, p2+p3"]
+    A4["Soil map<br/>JB class, clay %"]
+    A5["Mitigation (virkemidler)<br/>catch crop + date, etc."]
+  end
+  A1 --> N["θN<br/>N term"]
+  A2 --> C["C<br/>crop term"]
+  A2 -- "Vafgr_Kappa → θ" --> N
+  A2 -. "catch crop?<br/>W reset to reference" .-> C
+  A3 --> P["P<br/>percolation term"]
+  A4 -- "JB → sandy / other" --> P
+  A4 --> S["S<br/>clay term"]
+  N --> B["NLES5 base<br/>L_base"]
+  C --> B
+  P --> B
+  S --> B
+  A5 --> R["Relative factor<br/>(1 − E_EA·F_dato − E_MA − E_TS)(1 − E_PJ)"]
+  B --> L["L_NUAR"]
+  R --> L
+
+  classDef data fill:#ffffff,stroke:#999999,color:#222222
+  classDef nterm fill:#e3eef8,stroke:#377eb8,stroke-width:2px,color:#1a1a1a
+  classDef cterm fill:#e6f4df,stroke:#3AA600,stroke-width:2px,color:#1a1a1a
+  classDef pterm fill:#efe6f1,stroke:#985aa1,stroke-width:2px,color:#1a1a1a
+  classDef sterm fill:#fbe6e1,stroke:#e45a3d,stroke-width:2px,color:#1a1a1a
+  classDef base fill:#f2f2f2,stroke:#555555,stroke-width:2px,color:#1a1a1a
+  classDef nuar fill:#e0f2f1,stroke:#00897b,stroke-width:2px,color:#1a1a1a
+  classDef result fill:#2c7fb8,stroke:#1d5a85,stroke-width:2px,color:#ffffff
+  classDef mitig fill:#ffffff,stroke:#00897b,stroke-width:2px,color:#1a1a1a
+  class A1,A2,A3,A4 data
+  class A5 mitig
+  class N nterm
+  class C cterm
+  class P pterm
+  class S sterm
+  class B base
+  class R nuar
+  class L result
+  style FD fill:#fafafa,stroke:#cccccc,color:#222222
+
+  click A1 "inputs/nitrogen.html"
+  click N "inputs/nitrogen.html"
+  click A2 "inputs/crop.html"
+  click C "inputs/crop.html"
+  click A3 "inputs/percolation.html"
+  click P "inputs/percolation.html"
+  click A4 "inputs/soil.html"
+  click S "inputs/soil.html"
+  click A5 "inputs/measures.html"
+  click R "inputs/measures.html"
+  click L "examples.html"
+```
+
+One step matters for building inputs. **NLES5 can represent a catch crop inside the crop term** (W = 4). **NUAR does not.** When a catch crop is present, the base is computed with the *reference* autumn cover instead: weeds and volunteers (W = 5), or bare soil after maize/potato (W = 3). The catch-crop effect is then applied as the relative reduction *E*~EA~ · *F*~dato~. That way the effect can depend on the sowing/harvest date and scale with the site's leaching level.
+
+## Parameters
+
+```{ojs}
+nu = import(new URL("./js/nuar.js", document.baseURI).href)
+p = nu.params
+Inputs.table([
+  {symbol: "τ", value: p.tau, meaning: "time trend (kg N/ha per year)"},
+  {symbol: "μ", value: p.mu, meaning: "base level"},
+  {symbol: "κ", value: p.kappa, meaning: "exponent"},
+  {symbol: "θ₁", value: p.theta1, meaning: "N factor, winter vegetation class WC1 (Vafgr_Kappa = 1: grass-clover, grass, beets, winter rape)"},
+  {symbol: "θ₂", value: p.theta2, meaning: "N factor, WC2 (Vafgr_Kappa = 2: all other winter covers, incl. bare soil and catch crops)"},
+  {symbol: "ρ", value: p.rho, meaning: "bias-correction scaling factor (multiplier)"},
+  {symbol: "E_EA", value: p.EEA, meaning: "catch crop, at 20 Aug (F_dato = 1)"},
+  {symbol: "E_MA", value: p.EMA, meaning: "intermediate crop"},
+  {symbol: "E_TS", value: p.ETS, meaning: "early sowing of winter cereal"},
+  {symbol: "E_PJ", value: p.EPJ, meaning: "precision farming (cereals, rape)"}
+], {layout: "auto", format: {value: v => String(v)}})
+```
+
+The NLES5 calibration is that of the **original SAS run** (PredB4), recovered from its output: the site reproduces SAS `PUdvaskF` exactly. It is the Cal1 calibration, so μ, τ, β~MNCS~ and ρ differ from the final values printed in the NLES5 report (Børgesen et al. 2020, Table 3.2). Crop codes follow the same SAS coding, mistakes included. The four *E* values are marked as **preliminary** in the NUAR memo. See [Open issues](open-issues.qmd).
+
+## References
+
+- Børgesen, C.D. et al. (2020). *NLES5 – An empirical model for predicting nitrate leaching from the root zone of agricultural land in Denmark.* DCA report 163, Aarhus University. [PDF](https://dcapub.au.dk/djfpublikation/djfpdf/aa_DCArapport163.pdf)
+- Eriksen, J. et al. (2024). *Ny Udledningsbaseret Arealregulering (NUAR)* – slutnotat, 24 May 2024. Aarhus University. [PDF](https://pure.au.dk/ws/portalfiles/portal/379114234/NUAR-slutnotat_24._maj_2024.pdf)
+- DCA – Danish Centre for Food and Agriculture. *Fra mark til kyst: Sådan indgår NUAR i den nye kvælstofregulering* (news article). [Web page](https://dca.au.dk/aktuelt/nyheder/vis/artikel/fra-mark-til-kyst-saadan-indgaar-nuar-i-den-nye-kvaelstofregulering)
+- Giannini-Kurina, F., Ugilt Larsen, S. & Eriksen, J. (2025). *Sensitivity Analysis of the NLES5 Model for the NUAR Calculator.* Aarhus University. [PDF](https://pure.au.dk/portal/files/430525174/Levering_F_lsomhedsanalyseNUAR_DCA_180625.pdf)

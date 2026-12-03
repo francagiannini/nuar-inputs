@@ -1,0 +1,54 @@
+---
+title: "Clay content (S term)"
+---
+
+$$
+S = e^{\,\lambda\, CU}, \qquad \lambda = -0.001849
+$$
+
+| Symbol | Dataset column | Meaning | Unit | How to build it | Range in data |
+|---|---|---|---|---|---|
+| CU | `CU` | Clay content (< 2 µm) of the topsoil | **% (mass)** | From the soil map or a texture analysis of the topsoil | 0.1 – 21.6 |
+
+The units in the data are percent, not g/kg. A value of 15 means 15 % clay.
+
+*S* has a small effect: it ranges from 1.00 at 0 % clay to about 0.96 at 22 % clay. Clay mostly matters *indirectly*, through the JB class that switches the percolation parameters (see [Percolation](percolation.qmd)).
+
+## Explore
+
+Each line is one of the three [worked examples](../examples.qmd), with every other input at the example's own values; the dot marks the example's actual clay content. *S* depends on clay only, so the three lines coincide in the left plot.
+
+```{ojs}
+nu = import(new URL("../js/nuar.js", document.baseURI).href)
+toy = FileAttachment("../data/toy_examples.csv").csv({typed: true})
+viewof lmodeS = Inputs.radio(new Map([["L_NUAR, with the assumed mitigation", "nuar"], ["L_base, NUAR without relative effects", "base"]]), {label: "Leaching shown", value: "nuar"})
+```
+
+```{ojs}
+fieldS = r => ({...r, Y: r.Year})
+curvesS = toy.flatMap(r => d3.range(0, 25.01, 0.5).map(c => {
+  const x = {...fieldS(r), CU: c};
+  return {example: r.example, c, S: nu.S_term(x), L: nu.leaching(x, nu.toyScenarios[r.example], lmodeS)};
+}))
+actualS = toy.map(r => ({example: r.example, c: r.CU, S: nu.S_term(r), L: nu.leaching(fieldS(r), nu.toyScenarios[r.example], lmodeS)}))
+colorS = ({legend: true, domain: ["A", "B", "C"], range: ["A", "B", "C"].map(k => nu.exampleColors[k])})
+```
+
+:::: {.columns}
+::: {.column width="50%"}
+```{ojs}
+Plot.plot({height: 280, grid: true, color: colorS, x: {label: "Clay CU (%) →"}, y: {label: "↑ S", domain: [0.95, 1]},
+  marks: [Plot.line(curvesS, {x: "c", y: "S", stroke: "example", strokeWidth: 2}),
+          Plot.dot(actualS, {x: "c", y: "S", fill: "example", r: 6, stroke: "white", tip: true})]})
+```
+:::
+::: {.column width="50%"}
+```{ojs}
+Plot.plot({height: 280, grid: true, color: colorS, x: {label: "Clay CU (%) →"}, y: {label: lmodeS === "nuar" ? "↑ L_NUAR (kg N/ha)" : "↑ L_base (kg N/ha)", zero: true},
+  marks: [Plot.line(curvesS, {x: "c", y: "L", stroke: "example", strokeWidth: 2}),
+          Plot.dot(actualS, {x: "c", y: "L", fill: "example", r: 6, stroke: "white", tip: true})]})
+```
+:::
+::::
+
+Going from 0 % to 22 % clay lowers leaching by only about 4 % through *S*. In practice clay matters more through the JB class, which switches the percolation parameters (see [Percolation](percolation.qmd)).

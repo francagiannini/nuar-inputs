@@ -1,0 +1,83 @@
+---
+title: "Crop sequence (C term)"
+---
+
+$$
+C = C_M + C_W + C_{MP} + C_{WP}
+$$
+
+The crop term is a sum of four lookups. Each describes one *season* of the two-year crop sequence:
+
+| Code | Season | Question to answer when building the input |
+|---|---|---|
+| **M** | Main crop, harvest year | What is harvested this year? |
+| **W** | Autumn/winter cover **after** the main crop | What covers the soil from harvest until next spring? |
+| **MP** | Previous year's main crop | What was harvested last year? |
+| **WP** | Autumn/winter cover after the previous main crop | What covered the soil last winter? |
+
+::: {.callout-note}
+## Original SAS codes
+The codes and coefficients follow the **original SAS coding** (`Mau`, `Vau`, `Mfu`, `Vfu` in `Scenarier20190909B4.xls`), mistakes included. They are not the numbering in the NLES5 report: the report has no M 7 gap, and its W 7/W 8 are winter cereal after grass and grass ploughed late. The known mistakes are listed on [Open issues](../open-issues.qmd).
+:::
+
+The reference level is 0 for all four: winter cereal as main crop, followed by winter cereal. A field with C < 0 leaches less than that reference *before* the nonlinear transformation.
+
+::: {.callout-important}
+## NUAR and catch crops
+In NLES5 a catch crop is coded as **W = 4** (C~W~ = −15.96). In NUAR the catch crop is **not** coded in W. The base is computed with the reference cover:
+
+- **W = 5** (weeds and volunteers) for most main crops
+- **W = 3** when the main crop is maize or potato (M = 9, 12). The NUAR memo calls this cover "bare soil after maize silage and potatoes"; in the SAS coding, W 3 is labelled "autumn cultivation"
+
+The catch-crop effect is then applied as a relative reduction (see [Mitigation](measures.qmd)).
+:::
+
+## Lookup tables
+
+```{ojs}
+nu = import(new URL("../js/nuar.js", document.baseURI).href)
+tbl = (k) => Object.entries(nu.params[k]).map(([code, v]) => ({code: +code, description: nu.labels[k][code] ?? "", coefficient: v}))
+```
+
+::: {.panel-tabset}
+### M (main crop)
+```{ojs}
+Inputs.table(tbl("M"), {layout: "auto", format: {coefficient: v => String(v)}})
+```
+### W (cover after main crop)
+```{ojs}
+Inputs.table(tbl("W"), {layout: "auto", format: {coefficient: v => String(v)}})
+```
+### MP (previous main crop)
+```{ojs}
+Inputs.table(tbl("MP"), {layout: "auto", format: {coefficient: v => String(v)}})
+```
+### WP (cover after previous crop)
+```{ojs}
+Inputs.table(tbl("WP"), {layout: "auto", format: {coefficient: v => String(v)}})
+```
+:::
+
+All coefficients were recovered exactly from the SAS output column `crop`. Two notes:
+
+- **M 10 and WP 8** (winter oilseed rape) always occur together in the data, so only their sum (0.094) is fixed by the SAS output. The split uses the report's values.
+- **W 9 is 0** in the SAS output, and W 8 has the report's coefficient for grass ploughed late (−21.06). See [Open issues](../open-issues.qmd).
+
+## Build the crop term
+
+```{ojs}
+viewof M = Inputs.select(Object.keys(nu.params.M).map(Number), {label: "M", format: k => `${k} – ${nu.labels.M[k]}`, value: 2})
+viewof W = Inputs.select(Object.keys(nu.params.W).map(Number), {label: "W", format: k => `${k} – ${nu.labels.W[k]}`, value: 5})
+viewof MP = Inputs.select(Object.keys(nu.params.MP).map(Number), {label: "MP", format: k => `${k} – ${nu.labels.MP[k]}`, value: 2})
+viewof WP = Inputs.select(Object.keys(nu.params.WP).map(Number), {label: "WP", format: k => `${k} – ${nu.labels.WP[k]}`, value: 2})
+```
+
+```{ojs}
+parts = [{part: "M", v: nu.params.M[M]}, {part: "W", v: nu.params.W[W]}, {part: "MP", v: nu.params.MP[MP]}, {part: "WP", v: nu.params.WP[WP]}]
+html`<div class="result-box">C = ${parts.map(d => `${d.v.toFixed(2)}`).join(" + ")} = <span class="big">${d3.sum(parts, d => d.v).toFixed(2)}</span></div>`
+```
+
+```{ojs}
+Plot.plot({height: 180, x: {label: "contribution to C"}, y: {label: null}, marks: [
+  Plot.barX(parts, {y: "part", x: "v", fill: d => d.v < 0 ? "#3AA600" : "#c0392b"}), Plot.ruleX([0])]})
+```

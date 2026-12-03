@@ -1,0 +1,45 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - "js/*.js"
+    - "data/*.csv"
+
+website:
+  title: "NUAR: equation and inputs"
+  repo-url: https://github.com/francagiannini/nuar-inputs
+  repo-actions: [issue]
+  page-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Equation
+      - href: examples.qmd
+        text: Worked examples
+      - text: Inputs
+        menu:
+          - inputs/nitrogen.qmd
+          - inputs/crop.qmd
+          - inputs/percolation.qmd
+          - inputs/soil.qmd
+          - inputs/measures.qmd
+      - href: calculator.qmd
+        text: Calculator
+      - href: open-issues.qmd
+        text: Open issues
+  page-footer:
+    center: "Research version for documentation. Not the official NUAR calculator."
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    mermaid:
+      theme: neutral
+    toc: true
+    number-sections: false
+    code-fold: true
+    code-summary: "Show code"
+
+execute:
+  echo: false

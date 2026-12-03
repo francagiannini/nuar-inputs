@@ -1,0 +1,58 @@
+---
+title: "Open issues and decisions"
+---
+
+**Sources and their roles**
+
+- **Calibration and crop codes:** the **original SAS run** (`Scenarier20190909B4.xls`, sheet PredB4). Its parameters and crop coefficients were recovered exactly from the output columns `Nitrogen`, `crop`, `Drain`, `Soil` and `PUdvaskF`, and the site reproduces `PUdvaskF` to within 0.0001 kg N/ha. The tests check this on the toy rows.
+- **Equation and definitions:** the NLES5 report (Børgesen et al. 2020, DCA report 163). Its printed final parameters are kept as `reportParams` / `report_params`, for comparison only.
+- **Coauthor dataset V3** (`NLES5_inputs_for_coauthors_V3.xlsx`) holds **corrected** codes and inputs. It belongs to the modified versions, not to this site.
+
+### Equation parameters
+
+| # | Item | SAS run PredB4 (**used**) | Report (Table 3.2) | Note |
+|---|---|---|---|---|
+| 1 | θ | θ₁ = 1, θ₂ = 1.205143909, by `Vafgr_Kappa` | Same (1.205144) | ✅ |
+| 2 | ρ | **1.0865**, multiplier | 1.085; eq. 1 writes it as an exponent on (PS) | ✅ Decision: SAS calibration |
+| 3 | μ, τ | 25.958150847, −0.1203842 | 23.51, −0.1108 | ✅ Decision: SAS calibration (Cal1). The report's values come from the final recalibration against the Cal2 data |
+| 4 | β~MNCS~ | 0.029126653 | 0.049570 | ✅ Same as #3 |
+| 5 | β for (F1+F2)/2 | 0.013746287 | 0.026499 (repeats β~m1~) | ✅ SAS; the report value looks like a copy error |
+| 6 | Other β, κ | 9 decimals | Same, rounded to 6 | ✅ |
+| 7 | *P* parameters | 9 decimals | Same, rounded to 6 | ✅ |
+
+On the toy rows, the report's final parameters would give 2–3 kg N/ha (about 4–6 %) more leaching than the SAS calibration.
+
+### Inputs
+
+| # | Item | Status |
+|---|---|---|
+| 8 | **Negative percolation** | ✅ Used as-is, as in SAS. Truncating at 0 does not reproduce SAS `Drain` |
+| 9 | **JB 2** | ✅ Loamy parameters. Sandy = JB 1 and JB 3 only (report p. 26; SAS `SoilG`) |
+| 10 | **Units of CU** | ✅ % clay in the topsoil (report) |
+| 11 | **AAa / AAb / APb** | ✅ AAa = `d1` (April–August), AAb = `d2 + d3` (September–March), APb = `p2 + p3` (previous September–March). Still to document: which months `d2`/`d3` and `p2`/`p3` cover |
+
+
+### Crop codes: known mistakes in the SAS coding, kept for now
+
+| # | Item | SAS coding | Report (Table 3.3) |
+|---|---|---|---|
+| 13 | Main-crop numbering | M 8 beet, M 9 maize/potato, M 10 winter rape, M 11–13 after grass, M 14 legume/spring rape (no M 7) | M 7 beet, M 8 maize/potato, M 9 winter rape, M 10–12 after grass, M 13 legume/spring rape |
+| 14 | W 8 | Labelled "winter cereal after grass" but carries −21.06 | −21.060 is W 8 **grass ploughed late** |
+| 15 | W 9 | Labelled "grass ploughed late autumn or winter"; coefficient **0** | W 7 winter cereal after grass = −1.049; no zero |
+| 16 | W 3 | "Autumn cultivation" (−0.456) | "Autumn cultivation". The NUAR memo uses W 3 = "bare soil after maize silage and potatoes" as the maize reference |
+| 17 | MP 12 | 4.0497, "spring/winter crops after grass" (204 rows); MP 4 = 1.16 (2 rows) | Only MP 4 = 1.160 |
+| 18 | M 10 + WP 8 | Always together; only the sum (0.094) is identified | M 9 −7.319, WP 8 7.413 (used for the split) |
+
+V3 corrects these codes: 46 M, 144 W and 283 WP codes differ from the SAS run, and so do 217 `Vafgr_Kappa` values. The V3 changes include swapping W 8 ↔ W 9 (43 rows) and introducing WP 11.
+
+## NUAR-specific (checked against the memo, 24 May 2024)
+
+The equation (eq. 8), the four *E* values and the full *F*~dato~ table (Table 1.7) match the memo. Still open:
+
+- ✅ **Year *Y***: the memo does not say which year NUAR uses. **Decision:** the observation's year, so the worked examples can be compared with measured leaching. The calculator lets users change *Y*.
+- **Catch crop N after-effect** (21 / 50 kg N/ha): the memo does not say which N input it enters. It is not included here.
+- **Seed grass continuing as a catch crop**: the memo's reference is "W8, grass and clover-grass ploughed late autumn or winter", in the report's numbering. Not implemented yet.
+- **Eligibility of crop codes 3 and 14** for precision farming is unclear. Both are excluded for now.
+- **Combination rule**: no cap on the sum of the relative effects. Catch crop vs intermediate crop/early sowing are treated as mutually exclusive.
+- **Potato** (moved to spring cereal) and **maize silage** (adjusted parameters) are preliminary NUAR changes that this site does not include.
+- **Data sharing**: the three toy rows come from the SAS data. Confirm they can be published before the repository is made public.

@@ -1,0 +1,59 @@
+---
+title: "Mitigation (virkemidler)"
+subtitle: "NUAR's relative effects of mitigation measures"
+---
+
+$$
+L_{\text{NUAR}} = L_{\text{base}} \times \big(1 - E_{EA}\,F_{\text{dato}} - E_{MA} - E_{TS}\big) \times \big(1 - E_{PJ}\big)
+$$
+
+These terms are what turn NLES5 into NUAR (Eriksen et al. 2024, eq. 4–8, p. 17–21). Each one is a **fraction** of the base leaching. A measure therefore removes more kg N/ha on a field that leaches more.
+
+| Measure | Symbol | Value | Applies to | NLES5 reference for the base | How to build the input |
+|---|---|---|---|---|---|
+| Catch crop (efterafgrøde), incl. N-fixing | *E*~EA~ | 0.45 | Any main crop followed by a **spring crop** | W = 5 (weeds/volunteers); W = 3 after maize silage or potato | Yes/no, plus the **later of sowing date and main-crop harvest date** → *F*~dato~ |
+| Date factor | *F*~dato~ | 1.16 → 0.01 | With a catch crop | – | Table 1.7 (below). 1.00 on 20 Aug |
+| Intermediate crop (mellemafgrøde) | *E*~MA~ | 0.20 | Oil radish or white mustard (sown 20 July), or seed grass, followed by **winter cereal** | Winter cereal sown at normal time (W = 1) | Yes/no. No date differentiation |
+| Early sowing of winter cereal | *E*~TS~ | 0.20 | Winter cereal as the following crop | Winter cereal sown at normal time (W = 1) | Yes/no |
+| Precision farming | *E*~PJ~ | 0.04 | Cereals and rapeseed only | – | Yes/no |
+
+All four *E* values are **preliminary** in the memo. *E*~PJ~ is set to 1/11 of *E*~EA~.
+
+::: {.callout-important}
+## The catch-crop recode
+A catch crop changes two inputs:
+
+1. **W** goes from the catch-crop code (4) back to the reference cover: **5** (weeds/volunteers), or **3** (bare soil after maize silage/potato).
+2. ***E*~EA~ · *F*~dato~** is subtracted in the relative bracket.
+
+Leaving W = 4 *and* applying *E*~EA~ counts the catch crop twice.
+:::
+
+**How the measures combine.** Catch crop, intermediate crop and early sowing are **additive** inside one bracket. Precision farming **multiplies** on top. On one field in one autumn, a catch crop (spring crop next) and an intermediate crop or early sowing (winter cereal next) exclude each other. The calculator warns if both are switched on. The memo sets no cap on the bracket.
+
+## The date factor
+
+```{ojs}
+nu = import(new URL("../js/nuar.js", document.baseURI).href)
+dates = d3.range(0, 80).map(i => { const d = new Date(2001, 7, 9 + i); return {date: d, F: nu.fdato(d.getDate(), d.getMonth() + 1)}; })
+viewof pick = Inputs.date({label: "Sowing / harvest date", value: "2001-08-20", min: "2001-08-01", max: "2001-10-31"})
+Fsel = nu.fdato(pick.getUTCDate(), pick.getUTCMonth() + 1)
+html`<div class="result-box">F<sub>dato</sub> = <span class="big">${Fsel.toFixed(2)}</span> → effective catch-crop reduction E<sub>EA</sub>·F = <b>${(100 * 0.45 * Fsel).toFixed(1)} %</b></div>`
+```
+
+```{ojs}
+Plot.plot({height: 260, grid: true, x: {type: "utc", label: null}, y: {label: "F_dato"},
+  marks: [Plot.areaY(dates.filter(d => d.date <= new Date(2001, 8, 7)), {x: "date", y: "F", fill: "#ddeedd"}),
+          Plot.line(dates, {x: "date", y: "F", stroke: "#3AA600"}),
+          Plot.ruleX([pick], {strokeDasharray: "3,3"}),
+          Plot.text([{x: new Date(2001, 7, 23), y: 0.25}], {x: "x", y: "y", text: () => "verified up to 7 Sept"}),
+          Plot.text([{x: new Date(2001, 9, 1), y: 0.6}], {x: "x", y: "y", text: () => "after 7 Sept: maize silage only"})]})
+```
+
+The default is a catch crop established, or a main crop harvested, by **20 Aug** (*F*~dato~ = 1.00). Maize silage is assumed harvested on 20 Sept (*F*~dato~ = 0.55). After 7 Sept the memo applies the table to maize silage only, and that part of the curve has not been tested in field trials.
+
+## Not (yet) in the formula
+
+- **N after-effect of the catch crop**: 21 kg N/ha (the mean of today's 17 and 25), or 50 kg N/ha for N-fixing catch crops. The memo gives the values but not the NLES5 input they enter.
+- **Seed grass continuing as a catch crop**: the reference is "grass and clover-grass ploughed late autumn or winter", coded W = 8 in the memo. In the dataset that description is W = 9. Not implemented yet.
+- **Potatoes** are moved to the spring cereal group in NUAR. **Maize silage** gets adjusted parameters, so a catch crop after maize does not increase leaching. Both changes are preliminary and not included here, since this site uses the classical NLES5 crop codes.

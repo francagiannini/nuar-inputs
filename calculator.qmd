@@ -1,0 +1,137 @@
+---
+title: "Calculator"
+subtitle: "Edit any input; start from one of the worked examples"
+page-layout: full
+toc: false
+---
+
+$$
+L_{\text{NUAR}} = \Big[\underbrace{{\color{#c78800}\tau\,(Y-1991)}}_{{\color{#c78800}\text{trend}}} + \big(\mu + \underbrace{{\color{#377eb8}\theta N}}_{{\color{#377eb8}\text{nitrogen}}} + \underbrace{{\color{#3AA600}C}}_{{\color{#3AA600}\text{crop}}}\big)^{\kappa}\;\underbrace{{\color{#985aa1}P}}_{{\color{#985aa1}\text{percolation}}}\;\underbrace{{\color{#e45a3d}S}}_{{\color{#e45a3d}\text{soil}}}\;\rho\,\Big] \times \underbrace{{\color{#00897b}\big(1 - E_{EA}F_{\text{dato}} - E_{MA} - E_{TS}\big)\big(1 - E_{PJ}\big)}}_{{\color{#00897b}\text{mitigation (virkemidler)}}}
+$$
+
+::: {.callout-note collapse="true"}
+## Abbreviations (click to open)
+
+| Symbol | Meaning | Unit | Term |
+|---|---|---|---|
+| *Y* | Harvest year | year | [trend]{.term-Y} |
+| JB | Danish soil class (JB 1–7); JB 1 and 3 use the sandy percolation parameters | class | [percolation *P*]{.term-P} |
+| AAa | Percolation, April–August of the leaching year (SAS `d1`) | mm | [percolation *P*]{.term-P} |
+| AAb | Percolation, September–March of the leaching year (`d2 + d3`) | mm | [percolation *P*]{.term-P} |
+| APb | Percolation, September–March of the previous leaching year (`p2 + p3`) | mm | [percolation *P*]{.term-P} |
+| CU | Clay content of the topsoil | % | [soil *S*]{.term-S} |
+| M | Main crop in the harvest year (SAS `Mau`) | code | [crop *C*]{.term-C} |
+| W | Winter cover after the main crop (`Vau`) | code | [crop *C*]{.term-C} |
+| MP | Main crop of the previous year (`Mfu`) | code | [crop *C*]{.term-C} |
+| WP | Winter cover after the previous main crop (`Vfu`) | code | [crop *C*]{.term-C} |
+| Vafgr_Kappa | Winter vegetation class: 1 = WC1 (θ = 1), 2 = WC2 (θ = 1.205) | class | [nitrogen θ*N*]{.term-N} |
+| NT | Total N in the topsoil, 0–25 cm | t N/ha | [nitrogen θ*N*]{.term-N} |
+| MNCS | Mineral fertiliser N, spring of the harvest year | kg N/ha | [nitrogen θ*N*]{.term-N} |
+| MNCA | Mineral fertiliser N, autumn of the harvest year | kg N/ha | [nitrogen θ*N*]{.term-N} |
+| MNudb | N deposited by grazing animals in the harvest year | kg N/ha | [nitrogen θ*N*]{.term-N} |
+| M1, M2 | Mineral N to the crops 1 and 2 years before | kg N/ha | [nitrogen θ*N*]{.term-N} |
+| F0, F1, F2 | N fixation in the harvest year, 1 and 2 years before | kg N/ha | [nitrogen θ*N*]{.term-N} |
+| G0, G1, G2 | Organic (manure) N in the harvest year, 1 and 2 years before | kg N/ha | [nitrogen θ*N*]{.term-N} |
+| *E*~EA~ | Catch crop (efterafgrøde): relative effect 0.45 | – | [mitigation]{.term-E} |
+| *F*~dato~ | Date factor for the catch crop (1.00 on 20 Aug) | – | [mitigation]{.term-E} |
+| *E*~MA~ | Intermediate crop (mellemafgrøde): 0.20 | – | [mitigation]{.term-E} |
+| *E*~TS~ | Early sowing of winter cereal (tidlig såning): 0.20 | – | [mitigation]{.term-E} |
+| *E*~PJ~ | Precision agriculture (præcisionsjordbrug): 0.04 | – | [mitigation]{.term-E} |
+| $L_{\text{base}}$ | NUAR leaching before the relative effects (NLES5 without the catch crop) | kg N/ha | – |
+| $L_{\text{NUAR}}$ | NUAR leaching | kg N/ha | – |
+
+τ, μ, κ, ρ and θ are model parameters; see the [Equation](index.qmd) page.
+:::
+
+```{ojs}
+nu = import(new URL("./js/nuar.js", document.baseURI).href)
+toy = FileAttachment("data/toy_examples.csv").csv({typed: true})
+viewof start = Inputs.select(toy, {label: "Start from", format: d => `Example ${d.example}: ${nu.labels.M[d.M]}, JB${d.jbnr}`})
+```
+
+:::: {.columns}
+::: {.column width="34%"}
+#### [Trend]{.term-Y}
+```{ojs}
+viewof Y = Inputs.range([1991, 2030], {value: start.Year, step: 1, label: "Year Y"})
+```
+#### [Percolation, *P*]{.term-P}
+```{ojs}
+viewof jbnr = Inputs.select([1,2,3,4,5,6,7], {value: start.jbnr, label: "JB class"})
+viewof AAa = Inputs.range([-50, 250], {value: Math.round(start.AAa), step: 1, label: "AAa (mm)"})
+viewof AAb = Inputs.range([0, 850], {value: Math.round(start.AAb), step: 1, label: "AAb (mm)"})
+viewof APb = Inputs.range([-20, 850], {value: Math.round(start.APb), step: 1, label: "APb (mm)"})
+```
+#### [Soil, *S*]{.term-S}
+```{ojs}
+viewof CU = Inputs.range([0, 25], {value: start.CU, step: 0.1, label: "Clay CU (%)"})
+```
+#### [Crop sequence, *C*]{.term-C}
+```{ojs}
+sel = (k) => Inputs.select(Object.keys(nu.params[k]).map(Number), {label: k, value: start[k], format: c => `${c} – ${nu.labels[k][c]}`})
+viewof M = sel("M")
+viewof W = sel("W")
+viewof MP = sel("MP")
+viewof WP = sel("WP")
+```
+:::
+
+::: {.column width="33%"}
+#### [Nitrogen, θ*N*]{.term-N} (kg N/ha)
+```{ojs}
+viewof Vafgr_Kappa = Inputs.radio(new Map([["1: WC1 (grass, grass-clover, beets, winter rape)", 1], ["2: WC2 (all other covers)", 2]]), {label: "Winter vegetation class (Vafgr_Kappa → θ)", value: start.Vafgr_Kappa})
+rng = (k, max, step = 1, lab = k) => Inputs.range([0, max], {value: start[k], step, label: lab})
+viewof NT = rng("NT", 9, 0.05, "NT (t N/ha)")
+viewof MNCS = rng("MNCS", 500)
+viewof MNCA = rng("MNCA", 160)
+viewof MNudb = rng("MNudb", 450)
+viewof M1 = rng("M1", 580)
+viewof M2 = rng("M2", 580)
+viewof F0 = rng("F0", 800)
+viewof F1 = rng("F1", 800)
+viewof F2 = rng("F2", 800)
+viewof G0 = rng("G0", 400)
+viewof G1 = rng("G1", 400)
+viewof G2 = rng("G2", 400)
+```
+:::
+
+::: {.column width="33%"}
+#### [Mitigation (virkemidler)]{.term-E}
+```{ojs}
+x = ({Y, jbnr, CU, AAa, AAb, APb, M, W, MP, WP, Vafgr_Kappa, NT, MNCS, MNCA, MNudb, M1, M2, F0, F1, F2, G0, G1, G2})
+el = nu.eligibility(x)
+viewof catchCrop = Inputs.toggle({label: "Catch crop", value: W === 4})
+viewof ccDate = Inputs.date({label: "Sowing/harvest date (later of)", value: "2001-08-20", min: "2001-08-01", max: "2001-10-31", disabled: !catchCrop})
+viewof intermediate = Inputs.toggle({label: "Intermediate crop (winter cereal next)", disabled: !el.intermediate})
+viewof earlySowing = Inputs.toggle({label: "Early sowing of winter cereal (W = 1 or 8)", disabled: !el.earlySowing})
+viewof precision = Inputs.toggle({label: "Precision farming", disabled: !el.precision})
+```
+
+```{ojs}
+m = ({catchCrop, day: ccDate.getUTCDate(), month: ccDate.getUTCMonth() + 1, intermediate: intermediate && el.intermediate,
+      earlySowing: earlySowing && el.earlySowing, precision: precision && el.precision})
+n = nu.nles5(x)
+u = nu.nuar(x, m)
+html`<div class="result-box">
+  <div>NLES5 with inputs as entered: <b>${n.L.toFixed(1)}</b> kg N/ha</div>
+  ${u.Wref ? html`<div>NUAR base (W ${W} → ${u.Wref}): <b>${u.base.L.toFixed(1)}</b></div>` : ""}
+  <div>Relative factor: (1 − ${u.rEEA.toFixed(3)} − ${u.rEMA} − ${u.rETS}) × (1 − ${u.rEPJ}) = <b>${u.factor.toFixed(3)}</b></div>
+  <div style="margin-top:.4rem">L<sub>NUAR</sub> = <span class="big">${u.L.toFixed(1)}</span> kg N/ha</div>
+  ${u.warning ? html`<div class="warn">${u.warning}</div>` : ""}
+</div>`
+```
+
+```{ojs}
+terms = [{term: "τ(Y−1991)", v: u.base.trend}, {term: "μ", v: nu.params.mu}, {term: "θN", v: u.base.thetaN}, {term: "C", v: u.base.C}]
+Plot.plot({height: 170, marginLeft: 80, x: {label: "inside (μ + θN + C), and the trend", grid: true}, y: {label: null},
+  marks: [Plot.barX(terms, {y: "term", x: "v", fill: d => ({"θN": "#377eb8", "C": "#3AA600", "μ": "#999", "τ(Y−1991)": "#c78800"})[d.term]}), Plot.ruleX([0])]})
+```
+
+```{ojs}
+md`θ = ${u.base.theta} · P = ${u.base.P.toFixed(3)} · S = ${u.base.S.toFixed(4)} · ρ = ${nu.params.rho}`
+```
+:::
+::::
+
+Inputs follow the definitions on the Inputs pages ([nitrogen](inputs/nitrogen.qmd), [crop](inputs/crop.qmd), [percolation](inputs/percolation.qmd), [soil](inputs/soil.qmd), [mitigation](inputs/measures.qmd)). With **Catch crop** on, the base is computed with the reference cover (W = 5, or W = 3 after maize/potato). Leave W at the value describing the cover *without* the catch crop, or at 4: either way it is replaced.
