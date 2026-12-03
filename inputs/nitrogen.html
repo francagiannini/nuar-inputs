@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Nitrogen inputs (N term) – NUAR: equation and inputs</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">NUAR: equation and inputs</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Equation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../examples.html"> 
+<span class="menu-text">Worked examples</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-inputs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Inputs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-inputs">    
+        <li>
+    <a class="dropdown-item" href="../inputs/nitrogen.html">
+ <span class="dropdown-text">Nitrogen inputs (N term)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../inputs/crop.html">
+ <span class="dropdown-text">Crop sequence (C term)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../inputs/percolation.html">
+ <span class="dropdown-text">Percolation and soil class (P term)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../inputs/soil.html">
+ <span class="dropdown-text">Clay content (S term)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../inputs/measures.html">
+ <span class="dropdown-text">Mitigation (virkemidler)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../calculator.html"> 
+<span class="menu-text">Calculator</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../open-issues.html"> 
+<span class="menu-text">Open issues</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#inputs" id="toc-inputs" class="nav-link active" data-scroll-target="#inputs">Inputs</a></li>
+  <li><a href="#weights" id="toc-weights" class="nav-link" data-scroll-target="#weights">Weights</a></li>
+  <li><a href="#explore" id="toc-explore" class="nav-link" data-scroll-target="#explore">Explore</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/francagiannini/nuar-inputs/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Nitrogen inputs (N term)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span class="math display">\[
+N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
++ \beta_{m}\tfrac{M1+M2}{2} + \beta_{f0} F0 + \beta_{f1}\tfrac{F1+F2}{2}
++ \beta_{g0} G0 + \beta_{g1}\tfrac{G1+G2}{2}
+\]</span></p>
+<p>The term enters the equation as θ<em><sub>i</sub></em>N. θ depends on the <strong>winter vegetation class</strong> (Børgesen et al.&nbsp;2020, p.&nbsp;36), which is an input of its own: the SAS column <code>Vafgr_Kappa</code>.</p>
+<ul>
+<li><strong>WC1</strong> (<code>Vafgr_Kappa</code> = 1): grass-clover, grass, beets and winter oilseed rape as winter vegetation. θ₁ = 1</li>
+<li><strong>WC2</strong> (<code>Vafgr_Kappa</code> = 2): all other winter covers, including bare soil and catch crops. θ₂ = 1.205144</li>
+</ul>
+<p>It can’t be derived from the W code alone. In the SAS data, W = 6 is WC1 under grass and beets, but mostly WC2 under spring cereal (presumably undersown grass). NUAR does not change the N term.</p>
+<section id="inputs" class="level2">
+<h2 class="anchored" data-anchor-id="inputs">Inputs</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Dataset column</th>
+<th>Meaning</th>
+<th>Unit</th>
+<th>How to build it</th>
+<th>Range in data</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NT</td>
+<td><code>TN</code></td>
+<td>Total N in topsoil, 0–25 cm</td>
+<td>t N/ha</td>
+<td>From the soil map/soil sample: N % × bulk density × 0.25 m</td>
+<td>0.1 – 8.9</td>
+</tr>
+<tr class="even">
+<td>MNCS</td>
+<td><code>NS</code></td>
+<td>Mineral fertiliser N applied in spring of the harvest year</td>
+<td>kg N/ha</td>
+<td>Sum of mineral N applications in spring for the main crop</td>
+<td>0 – 509</td>
+</tr>
+<tr class="odd">
+<td>MNCA</td>
+<td><code>NA</code></td>
+<td>Mineral N applied in autumn of the harvest year</td>
+<td>kg N/ha</td>
+<td>Usually 0; autumn N to winter rape, etc.</td>
+<td>0 – 153</td>
+</tr>
+<tr class="even">
+<td>MNudb</td>
+<td><code>Nudb</code></td>
+<td>N deposited by grazing animals in the harvest year</td>
+<td>kg N/ha</td>
+<td>Livestock units × grazing days × excretion norm</td>
+<td>0 – 438</td>
+</tr>
+<tr class="odd">
+<td>M1, M2</td>
+<td><code>nlevelMin1</code>, <code>nlevelMin2</code></td>
+<td>Mineral N to the crops 1 and 2 years before</td>
+<td>kg N/ha</td>
+<td>Same as MNCS + MNCA, for the previous years</td>
+<td>0 – 573</td>
+</tr>
+<tr class="even">
+<td>F0</td>
+<td><code>NlevelFix0</code></td>
+<td>N fixed by legumes in the harvest year</td>
+<td>kg N/ha</td>
+<td>Fixation norm for the crop × clover share/yield</td>
+<td>0 – 799</td>
+</tr>
+<tr class="odd">
+<td>F1, F2</td>
+<td><code>NlevelFix1</code>, <code>NlevelFix2</code></td>
+<td>N fixation 1 and 2 years before</td>
+<td>kg N/ha</td>
+<td>As F0</td>
+<td>0 – 799</td>
+</tr>
+<tr class="even">
+<td>G0</td>
+<td><code>NlevelGod0</code></td>
+<td>Organic N (manure) applied in the harvest year</td>
+<td>kg N/ha</td>
+<td><strong>Total N</strong> in manure, not the plant-available fraction</td>
+<td>0 – 379</td>
+</tr>
+<tr class="odd">
+<td>G1, G2</td>
+<td><code>NlevelGod1</code>, <code>NlevelGod2</code></td>
+<td>Organic N 1 and 2 years before</td>
+<td>kg N/ha</td>
+<td>As G0</td>
+<td>0 – 366</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why the previous two years matter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Previous years enter as an <strong>average</strong>, (X1 + X2)/2. A single heavy manure application two years ago therefore counts half as much as the same amount applied last year <em>and</em> the year before.</p>
+</div>
+</div>
+</section>
+<section id="weights" class="level2">
+<h2 class="anchored" data-anchor-id="weights">Weights</h2>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="40" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 39;"><span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>nu <span class="op">=</span> <span class="im">import</span>(<span class="kw">new</span> <span class="fu">URL</span>(<span class="st">"../js/nuar.js"</span><span class="op">,</span> <span class="bu">document</span><span class="op">.</span><span class="at">baseURI</span>)<span class="op">.</span><span class="at">href</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">entries</span>(nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">beta</span>)<span class="op">.</span><span class="fu">map</span>(([k<span class="op">,</span> v]) <span class="kw">=&gt;</span> ({<span class="dt">input</span><span class="op">:</span> k<span class="op">,</span> <span class="dt">beta</span><span class="op">:</span> v<span class="op">,</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="st">"added to θN per 100 units, WC1"</span><span class="op">:</span> <span class="op">+</span>(<span class="dv">100</span> <span class="op">*</span> v <span class="op">*</span> nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">theta1</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="st">"added to θN per 100 units, WC2"</span><span class="op">:</span> <span class="op">+</span>(<span class="dv">100</span> <span class="op">*</span> v <span class="op">*</span> nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">theta2</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)}))<span class="op">,</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">format</span><span class="op">:</span> {<span class="dt">beta</span><span class="op">:</span> v <span class="kw">=&gt;</span> <span class="bu">String</span>(v)}})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>The last two columns show how much 100 units of each input (kg N/ha, or t N/ha for NT) add to θN in each winter cover class. Before the nonlinear transformation it is the easiest way to compare inputs.</p>
+</section>
+<section id="explore" class="level2">
+<h2 class="anchored" data-anchor-id="explore">Explore</h2>
+<p>Each line is one of the three <a href="../examples.html">worked examples</a>: the selected input varies along the x-axis, and everything else stays at the example’s own values. The dot marks the example’s actual value.</p>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="54" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 53;"><span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>toy <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"../data/toy_examples.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>viewof which <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="st">"MNCS"</span><span class="op">,</span> <span class="st">"G0"</span><span class="op">,</span> <span class="st">"F0"</span><span class="op">,</span> <span class="st">"NT"</span><span class="op">,</span> <span class="st">"MNCA"</span><span class="op">,</span> <span class="st">"MNudb"</span>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Vary N term input"</span>})</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>viewof lmode <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(<span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"L_NUAR, with the assumed mitigation"</span><span class="op">,</span> <span class="st">"nuar"</span>]<span class="op">,</span> [<span class="st">"L_base, NUAR without relative effects"</span><span class="op">,</span> <span class="st">"base"</span>]])<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Leaching shown"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"nuar"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="60" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 59;"><span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>maxv <span class="op">=</span> ({<span class="dt">MNCS</span><span class="op">:</span> <span class="dv">300</span><span class="op">,</span> <span class="dt">G0</span><span class="op">:</span> <span class="dv">300</span><span class="op">,</span> <span class="dt">F0</span><span class="op">:</span> <span class="dv">300</span><span class="op">,</span> <span class="dt">NT</span><span class="op">:</span> <span class="dv">9</span><span class="op">,</span> <span class="dt">MNCA</span><span class="op">:</span> <span class="dv">150</span><span class="op">,</span> <span class="dt">MNudb</span><span class="op">:</span> <span class="dv">300</span>})[which]</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>fieldN <span class="op">=</span> r <span class="kw">=&gt;</span> ({<span class="op">...</span>r<span class="op">,</span> <span class="dt">Y</span><span class="op">:</span> r<span class="op">.</span><span class="at">Year</span>})</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>Lof <span class="op">=</span> (r<span class="op">,</span> over <span class="op">=</span> {}) <span class="kw">=&gt;</span> nu<span class="op">.</span><span class="fu">leaching</span>({<span class="op">...</span><span class="fu">fieldN</span>(r)<span class="op">,</span> <span class="op">...</span>over}<span class="op">,</span> nu<span class="op">.</span><span class="at">toyScenarios</span>[r<span class="op">.</span><span class="at">example</span>]<span class="op">,</span> lmode)</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>curvesN <span class="op">=</span> toy<span class="op">.</span><span class="fu">flatMap</span>(r <span class="kw">=&gt;</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">0</span><span class="op">,</span> maxv <span class="op">+</span> <span class="fl">1e-9</span><span class="op">,</span> maxv <span class="op">/</span> <span class="dv">60</span>)<span class="op">.</span><span class="fu">map</span>(v <span class="kw">=&gt;</span> ({<span class="dt">example</span><span class="op">:</span> r<span class="op">.</span><span class="at">example</span><span class="op">,</span> v<span class="op">,</span> <span class="dt">L</span><span class="op">:</span> <span class="fu">Lof</span>(r<span class="op">,</span> {[which]<span class="op">:</span> v})})))</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>actualN <span class="op">=</span> toy<span class="op">.</span><span class="fu">map</span>(r <span class="kw">=&gt;</span> ({<span class="dt">example</span><span class="op">:</span> r<span class="op">.</span><span class="at">example</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> r[which]<span class="op">,</span> <span class="dt">L</span><span class="op">:</span> <span class="fu">Lof</span>(r)}))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="67" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 66;"><span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>  <span class="dt">height</span><span class="op">:</span> <span class="dv">320</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> {<span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="st">"A"</span><span class="op">,</span> <span class="st">"B"</span><span class="op">,</span> <span class="st">"C"</span>]<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [<span class="st">"A"</span><span class="op">,</span> <span class="st">"B"</span><span class="op">,</span> <span class="st">"C"</span>]<span class="op">.</span><span class="fu">map</span>(k <span class="kw">=&gt;</span> nu<span class="op">.</span><span class="at">exampleColors</span>[k])}<span class="op">,</span></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>which<span class="sc">}</span><span class="vs"> →`</span>}<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> lmode <span class="op">===</span> <span class="st">"nuar"</span> <span class="op">?</span> <span class="st">"↑ L_NUAR (kg N/ha)"</span> <span class="op">:</span> <span class="st">"↑ L_base (kg N/ha)"</span><span class="op">,</span> <span class="dt">zero</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [Plot<span class="op">.</span><span class="fu">line</span>(curvesN<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"v"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"L"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"example"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span>})<span class="op">,</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>          Plot<span class="op">.</span><span class="fu">dot</span>(actualN<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">v</span> <span class="op">&lt;=</span> maxv)<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"v"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"L"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"example"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">tip</span><span class="op">:</span> <span class="kw">true</span>})<span class="op">,</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>          Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>])]</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="77" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 76;"><span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(toy<span class="op">.</span><span class="fu">map</span>(r <span class="kw">=&gt;</span> {</span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> n <span class="op">=</span> nu<span class="op">.</span><span class="fu">nles5</span>(<span class="fu">fieldN</span>(r))<span class="op">,</span> u <span class="op">=</span> nu<span class="op">.</span><span class="fu">nuar</span>(<span class="fu">fieldN</span>(r)<span class="op">,</span> nu<span class="op">.</span><span class="at">toyScenarios</span>[r<span class="op">.</span><span class="at">example</span>])<span class="op">;</span></span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {<span class="dt">example</span><span class="op">:</span> r<span class="op">.</span><span class="at">example</span><span class="op">,</span> [which]<span class="op">:</span> r[which]<span class="op">,</span> <span class="st">"θ"</span><span class="op">:</span> n<span class="op">.</span><span class="at">theta</span><span class="op">,</span> <span class="st">"θN"</span><span class="op">:</span> <span class="op">+</span>n<span class="op">.</span><span class="at">thetaN</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span></span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a>          <span class="st">"L_base"</span><span class="op">:</span> <span class="op">+</span>u<span class="op">.</span><span class="at">base</span><span class="op">.</span><span class="at">L</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">,</span> <span class="st">"L_NUAR"</span><span class="op">:</span> <span class="op">+</span>u<span class="op">.</span><span class="at">L</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)}<span class="op">;</span></span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a>})<span class="op">,</span> {<span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> {<span class="st">"θ"</span><span class="op">:</span> v <span class="kw">=&gt;</span> <span class="bu">String</span>(v)}})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>The curves bend upwards because N enters inside (μ + θN + C)^1.5. A kilogram of N therefore leaches more on a field that already leaches a lot: compare the slopes of the three examples.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im51ID0gaW1wb3J0KG5ldyBVUkwoXCIuLi9qcy9udWFyLmpzXCIsIGRvY3VtZW50LmJhc2VVUkkpLmhyZWYpXHJcbklucHV0cy50YWJsZShPYmplY3QuZW50cmllcyhudS5wYXJhbXMuYmV0YSkubWFwKChbaywgdl0pID0+ICh7aW5wdXQ6IGssIGJldGE6IHYsXHJcbiAgXCJhZGRlZCB0byDOuE4gcGVyIDEwMCB1bml0cywgV0MxXCI6ICsoMTAwICogdiAqIG51LnBhcmFtcy50aGV0YTEpLnRvRml4ZWQoMiksXHJcbiAgXCJhZGRlZCB0byDOuE4gcGVyIDEwMCB1bml0cywgV0MyXCI6ICsoMTAwICogdiAqIG51LnBhcmFtcy50aGV0YTIpLnRvRml4ZWQoMil9KSksXHJcbiAge2Zvcm1hdDoge2JldGE6IHYgPT4gU3RyaW5nKHYpfX0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRveSA9IEZpbGVBdHRhY2htZW50KFwiLi4vZGF0YS90b3lfZXhhbXBsZXMuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxyXG52aWV3b2Ygd2hpY2ggPSBJbnB1dHMuc2VsZWN0KFtcIk1OQ1NcIiwgXCJHMFwiLCBcIkYwXCIsIFwiTlRcIiwgXCJNTkNBXCIsIFwiTU51ZGJcIl0sIHtsYWJlbDogXCJWYXJ5IE4gdGVybSBpbnB1dFwifSlcclxudmlld29mIGxtb2RlID0gSW5wdXRzLnJhZGlvKG5ldyBNYXAoW1tcIkxfTlVBUiwgd2l0aCB0aGUgYXNzdW1lZCBtaXRpZ2F0aW9uXCIsIFwibnVhclwiXSwgW1wiTF9iYXNlLCBOVUFSIHdpdGhvdXQgcmVsYXRpdmUgZWZmZWN0c1wiLCBcImJhc2VcIl1dKSwge2xhYmVsOiBcIkxlYWNoaW5nIHNob3duXCIsIHZhbHVlOiBcIm51YXJcIn0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im1heHYgPSAoe01OQ1M6IDMwMCwgRzA6IDMwMCwgRjA6IDMwMCwgTlQ6IDksIE1OQ0E6IDE1MCwgTU51ZGI6IDMwMH0pW3doaWNoXVxyXG5maWVsZE4gPSByID0+ICh7Li4uciwgWTogci5ZZWFyfSlcclxuTG9mID0gKHIsIG92ZXIgPSB7fSkgPT4gbnUubGVhY2hpbmcoey4uLmZpZWxkTihyKSwgLi4ub3Zlcn0sIG51LnRveVNjZW5hcmlvc1tyLmV4YW1wbGVdLCBsbW9kZSlcclxuY3VydmVzTiA9IHRveS5mbGF0TWFwKHIgPT4gZDMucmFuZ2UoMCwgbWF4diArIDFlLTksIG1heHYgLyA2MCkubWFwKHYgPT4gKHtleGFtcGxlOiByLmV4YW1wbGUsIHYsIEw6IExvZihyLCB7W3doaWNoXTogdn0pfSkpKVxyXG5hY3R1YWxOID0gdG95Lm1hcChyID0+ICh7ZXhhbXBsZTogci5leGFtcGxlLCB2OiByW3doaWNoXSwgTDogTG9mKHIpfSkpXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlBsb3QucGxvdCh7XHJcbiAgaGVpZ2h0OiAzMjAsIGdyaWQ6IHRydWUsIGNvbG9yOiB7bGVnZW5kOiB0cnVlLCBkb21haW46IFtcIkFcIiwgXCJCXCIsIFwiQ1wiXSwgcmFuZ2U6IFtcIkFcIiwgXCJCXCIsIFwiQ1wiXS5tYXAoayA9PiBudS5leGFtcGxlQ29sb3JzW2tdKX0sXHJcbiAgeDoge2xhYmVsOiBgJHt3aGljaH0g4oaSYH0sIHk6IHtsYWJlbDogbG1vZGUgPT09IFwibnVhclwiID8gXCLihpEgTF9OVUFSIChrZyBOL2hhKVwiIDogXCLihpEgTF9iYXNlIChrZyBOL2hhKVwiLCB6ZXJvOiB0cnVlfSxcclxuICBtYXJrczogW1Bsb3QubGluZShjdXJ2ZXNOLCB7eDogXCJ2XCIsIHk6IFwiTFwiLCBzdHJva2U6IFwiZXhhbXBsZVwiLCBzdHJva2VXaWR0aDogMn0pLFxyXG4gICAgICAgICAgUGxvdC5kb3QoYWN0dWFsTi5maWx0ZXIoZCA9PiBkLnYgPD0gbWF4diksIHt4OiBcInZcIiwgeTogXCJMXCIsIGZpbGw6IFwiZXhhbXBsZVwiLCByOiA2LCBzdHJva2U6IFwid2hpdGVcIiwgdGlwOiB0cnVlfSksXHJcbiAgICAgICAgICBQbG90LnJ1bGVZKFswXSldXHJcbn0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IklucHV0cy50YWJsZSh0b3kubWFwKHIgPT4ge1xyXG4gIGNvbnN0IG4gPSBudS5ubGVzNShmaWVsZE4ocikpLCB1ID0gbnUubnVhcihmaWVsZE4ociksIG51LnRveVNjZW5hcmlvc1tyLmV4YW1wbGVdKTtcclxuICByZXR1cm4ge2V4YW1wbGU6IHIuZXhhbXBsZSwgW3doaWNoXTogclt3aGljaF0sIFwizrhcIjogbi50aGV0YSwgXCLOuE5cIjogK24udGhldGFOLnRvRml4ZWQoMiksXHJcbiAgICAgICAgICBcIkxfYmFzZVwiOiArdS5iYXNlLkwudG9GaXhlZCgxKSwgXCJMX05VQVJcIjogK3UuTC50b0ZpeGVkKDEpfTtcclxufSksIHtsYXlvdXQ6IFwiYXV0b1wiLCBmb3JtYXQ6IHtcIs64XCI6IHYgPT4gU3RyaW5nKHYpfX0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnd2hpY2gnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbG1vZGUnKSJ9XX0=
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../inputs";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Research version for documentation. Not the official NUAR calculator.</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/francagiannini/nuar-inputs/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
