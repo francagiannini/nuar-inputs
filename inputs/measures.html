@@ -441,7 +441,7 @@ L_{\text{NUAR}} = L_{\text{base}} \times \big(1 - E_{EA}\,F_{\text{dato}} - E_{M
 <p><strong>Why it is not in the calculation yet.</strong> The residual N belongs to the <strong>following</strong> year. It would change that year’s N inputs, and so that year’s leaching, not the leaching in the year the catch crop is grown. NLES5 has no input for “N from last year’s catch crop”, and the memo gives the values without saying how they enter NLES5. Possible readings:</p>
 <ol type="1">
 <li><strong>As a cut in the next crop’s fertilisation</strong>, i.e.&nbsp;lower MNCS in the following year, mirroring the quota reduction.</li>
-<li><strong>As extra N available to the next crop</strong>, counted with one of the existing N inputs of the following year, e.g.&nbsp;organic N (G0), or fixation (F0) for N-fixing catch crops.</li>
+<li><strong>As extra N available to the next crop</strong>, counted with one of the existing N inputs of the following year: with the mineral N (MNCS), since it is released as mineral N; with the organic part of manure (G0); or with fixation (F0) for N-fixing catch crops.</li>
 <li><strong>As both at once</strong>: the quota cut and the extra N largely offset each other in the N supplied to the crop, but in NLES5 only the fertiliser change is visible, because the residual N has no input of its own.</li>
 </ol>
 <p>Until this is settled, the site leaves the residual effect out. A single year’s <span class="math inline">\(L_{\text{NUAR}}\)</span> therefore shows the catch crop’s effect only in the year it is grown.</p>
@@ -944,7 +944,7 @@ window._ojs.runtime.interpretFromScriptTags();
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Research version for documentation. Not the official NUAR calculator. Built with AI assistance (Claude, Anthropic): see <a href="index.qmd#about-this-site">About this site</a>.</p>
+<p>Research version for documentation. Not the official NUAR calculator.</p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/francagiannini/nuar-inputs/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;

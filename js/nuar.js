@@ -21,14 +21,14 @@ export const params = {
   // --- N term: weights on the N inputs -----------------------------------
   beta: {
     NT: 0.456792604,    // total N in topsoil 0-25 cm (t N/ha)
-    MNCS: 0.029126653,  // mineral N, spring, harvest year             (report: 0.049570, Cal2)
-    MNCA: 0.157043718,  // mineral N, autumn, harvest year
-    MNudb: 0.038245009, // N deposited by grazing animals, harvest year
-    M12: 0.026498471,   // mineral N, mean of previous two years (M1+M2)/2
+    MNCS: 0.029126653,  // mineral N, spring, harvest year: fertiliser + mineral part of manure             (report: 0.049570, Cal2)
+    MNCA: 0.157043718,  // mineral N, autumn, harvest year: fertiliser + mineral part of manure
+    MNudb: 0.038245009, // mineral part (60 %) of the N deposited by grazing, harvest year
+    M12: 0.026498471,   // mineral part of all N sources (fertiliser, manure, grazing), mean of previous two years (M1+M2)/2
     F0: 0.016313998,    // N fixation, harvest year
     F12: 0.013746287,   // N fixation, mean of previous two years       (report table: 0.026499)
-    G0: 0.014098889,    // organic N (manure), spring harvest year
-    G12: 0.026498471    // organic N, mean of previous two years
+    G0: 0.014098889,    // organic part of manure N (total minus mineral part), harvest year
+    G12: 0.026498471    // organic part of manure N, mean of previous two years (G1+G2)/2
   },
 
   // --- C term: SAS crop codes ---------------------------------------------
