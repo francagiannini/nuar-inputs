@@ -264,12 +264,13 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 <h2 class="anchored" data-anchor-id="inputs">Inputs</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -279,6 +280,7 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 <th>Unit</th>
 <th>How to build it</th>
 <th>Range in data</th>
+<th>NLES5 report</th>
 </tr>
 </thead>
 <tbody>
@@ -289,6 +291,7 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 <td>t N/ha</td>
 <td>From the soil map/soil sample: N % × bulk density × 0.25 m</td>
 <td>0.1 – 8.9</td>
+<td></td>
 </tr>
 <tr class="even">
 <td>MNCS</td>
@@ -297,6 +300,7 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 <td>kg N/ha</td>
 <td>Mineral fertiliser N + mineral N in manure (often equal to NH<sub>4</sub>-N) applied in spring</td>
 <td>0 – 509</td>
+<td>p.&nbsp;27; Fig. 2.4, p.&nbsp;31</td>
 </tr>
 <tr class="odd">
 <td>MNCA</td>
@@ -305,14 +309,16 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 <td>kg N/ha</td>
 <td>As MNCS, for autumn applications; usually 0 (e.g.&nbsp;autumn N to winter rape)</td>
 <td>0 – 153</td>
+<td>p.&nbsp;27; Fig. 2.4, p.&nbsp;31</td>
 </tr>
 <tr class="even">
 <td>MNudb</td>
 <td><code>Nudb</code></td>
 <td><strong>Mineral part</strong> of the N deposited by grazing animals in the harvest year</td>
 <td>kg N/ha</td>
-<td>60 % of the total N deposited during grazing (total deposit = livestock units × grazing days × excretion norm)</td>
+<td>60 % of the total N deposited during grazing (total deposit = livestock units × grazing days × excretion norm). The 60 % is the value used in practice; the report gives no percentage</td>
 <td>0 – 438</td>
+<td>p.&nbsp;27, p.&nbsp;37; Table 3.2</td>
 </tr>
 <tr class="odd">
 <td>M1, M2</td>
@@ -321,6 +327,7 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 <td>kg N/ha</td>
 <td>Built like MNCS + MNCA + MNudb, for each previous year</td>
 <td>0 – 573</td>
+<td>p.&nbsp;37; Table 3.2</td>
 </tr>
 <tr class="even">
 <td>F0</td>
@@ -329,6 +336,7 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 <td>kg N/ha</td>
 <td>Fixation norm for the crop × clover share/yield</td>
 <td>0 – 799</td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>F1, F2</td>
@@ -337,6 +345,7 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 <td>kg N/ha</td>
 <td>As F0</td>
 <td>0 – 799</td>
+<td></td>
 </tr>
 <tr class="even">
 <td>G0</td>
@@ -345,6 +354,7 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 <td>kg N/ha</td>
 <td>Total N in manure <strong>minus</strong> its mineral part (the mineral part goes into MNCS/MNCA)</td>
 <td>0 – 379</td>
+<td>p.&nbsp;27; Fig. 2.5, pp.&nbsp;31–32</td>
 </tr>
 <tr class="odd">
 <td>G1, G2</td>
@@ -353,6 +363,7 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 <td>kg N/ha</td>
 <td>As G0, for each previous year</td>
 <td>0 – 366</td>
+<td>p.&nbsp;37</td>
 </tr>
 </tbody>
 </table>
@@ -371,9 +382,9 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 <li>its <strong>mineral part</strong> (often equal to NH<sub>4</sub>-N) is added to the mineral N of the season it is applied in: <strong>MNCS</strong> (spring) or <strong>MNCA</strong> (autumn);</li>
 <li>the rest, <strong>total N minus the mineral part</strong>, is the organic N in <strong>G0</strong>.</li>
 </ul>
-<p>Grazing N works the same way: only the <strong>mineral part, 60 % of the total N deposited</strong>, enters <strong>MNudb</strong>.</p>
-<p>The <strong>previous years</strong> follow the same split: <strong>M1 and M2</strong> hold the mineral part of all sources (fertiliser, manure and grazing), and <strong>G1 and G2</strong> the organic part of the manure. No N is counted twice.</p>
-<p><em>Definitions corrected after feedback from Peter.</em> Still to confirm: whether the remaining 40 % of the grazing N enters any input.</p>
+<p>Grazing N works the same way: only the <strong>mineral part</strong> enters <strong>MNudb</strong>, in practice 60 % of the total N deposited. The organic part of the grazing N (the remaining 40 %) does not enter any input of the N term: the report mentions both mineral and organic N from grazing animals (p.&nbsp;7), but no term of the equation includes the organic part.</p>
+<p>The <strong>previous years</strong> follow the same split: <strong>M1 and M2</strong> hold the mineral part of all sources (fertiliser, manure and grazing), and <strong>G1 and G2</strong> the organic part of the manure. No N is counted twice. M1/M2 and G1/G2 share one weight, β<sub>m1</sub> (report p.&nbsp;38).</p>
+<p>One ambiguity in the report: its text defines M1 and M2 as “the mineral N in fertilizers and manure” of the previous years (p.&nbsp;37), without grazing, while Table 3.2 describes the same weight as including N deposited by grazing animals. The site follows the table.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
