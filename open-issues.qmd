@@ -50,7 +50,7 @@ V3 corrects these codes: 46 M, 144 W and 283 WP codes differ from the SAS run, a
 The equation (eq. 8), the four *E* values and the full *F*~dato~ table (Table 1.7) match the memo. Still open:
 
 - ✅ **Year *Y***: the memo does not say which year NUAR uses. **Decision:** the observation's year, so the worked examples can be compared with measured leaching. The calculator lets users change *Y*.
-- **Catch crop N after-effect** (21 / 50 kg N/ha): the memo does not say which N input it enters. It is not included here.
+- **Residual N effect of the catch crop (*eftervirkning*)** (21 / 50 kg N/ha): the memo does not say which NLES5 input it enters. It is not included here; see [Mitigation](inputs/measures.qmd#residual-n-effect-of-the-catch-crop-eftervirkning) for the possible readings.
 - **Seed grass continuing as a catch crop**: the memo's reference is "W8, grass and clover-grass ploughed late autumn or winter", in the report's numbering. Not implemented yet.
 - **Eligibility of crop codes 3 and 14** for precision farming is unclear. Both are excluded for now.
 - **Combination rule**: no cap on the sum of the relative effects. Catch crop vs intermediate crop/early sowing are treated as mutually exclusive.

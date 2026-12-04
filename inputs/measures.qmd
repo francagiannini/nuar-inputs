@@ -54,6 +54,23 @@ The default is a catch crop established, or a main crop harvested, by **20 Aug**
 
 ## Not (yet) in the formula
 
-- **N after-effect of the catch crop**: 21 kg N/ha (the mean of today's 17 and 25), or 50 kg N/ha for N-fixing catch crops. The memo gives the values but not the NLES5 input they enter.
+- **Residual N effect of the catch crop (*eftervirkning*)**: see the section below.
 - **Seed grass continuing as a catch crop**: the reference is "grass and clover-grass ploughed late autumn or winter", coded W = 8 in the memo. In the dataset that description is W = 9. Not implemented yet.
 - **Potatoes** are moved to the spring cereal group in NUAR. **Maize silage** gets adjusted parameters, so a catch crop after maize does not increase leaching. Both changes are preliminary and not included here, since this site uses the classical NLES5 crop codes.
+
+## Residual N effect of the catch crop (*eftervirkning*) {#residual-n-effect-of-the-catch-crop-eftervirkning}
+
+A catch crop takes up nitrogen in the autumn that would otherwise leach. When it is incorporated, part of that N is mineralised the following spring and becomes available to the next crop. Danish regulation treats this **residual effect** (*eftervirkning*) as N the next crop receives for free, so the farm's fertiliser quota for that crop is reduced by the same amount.
+
+| Catch crop | Current regulation | NUAR (Eriksen et al. 2024, p. 19) |
+|---|---|---|
+| Non-fixing | 17 kg N/ha with less than 80 kg N/ha in organic fertiliser; 25 kg N/ha above | **21 kg N/ha**, regardless of fertilisation (the mean of 17 and 25) |
+| N-fixing (with legumes) | 50 kg N/ha | **50 kg N/ha** |
+
+**Why it is not in the calculation yet.** The residual N belongs to the **following** year. It would change that year's N inputs, and so that year's leaching, not the leaching in the year the catch crop is grown. NLES5 has no input for "N from last year's catch crop", and the memo gives the values without saying how they enter NLES5. Possible readings:
+
+1. **As a cut in the next crop's fertilisation**, i.e. lower MNCS in the following year, mirroring the quota reduction.
+2. **As extra N available to the next crop**, counted with one of the existing N inputs of the following year, e.g. organic N (G0), or fixation (F0) for N-fixing catch crops.
+3. **As both at once**: the quota cut and the extra N largely offset each other in the N supplied to the crop, but in NLES5 only the fertiliser change is visible, because the residual N has no input of its own.
+
+Until this is settled, the site leaves the residual effect out. A single year's $L_{\text{NUAR}}$ therefore shows the catch crop's effect only in the year it is grown.

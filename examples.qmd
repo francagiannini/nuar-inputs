@@ -90,14 +90,6 @@ $L_{\text{base}}$ **is** NLES5, but calculated for the field **without its catch
 Without a catch crop, $L_{\text{base}}$ equals NLES5 exactly (example B). See [Mitigation (virkemidler)](inputs/measures.qmd).
 :::
 
-```{ojs}
-//| label: base-vs-nles5
-html`<p style="font-size:0.9rem;color:#444;margin-top:-0.5rem">Example ${cur.r.example}: NLES5 as recorded (W = ${cur.r.W}) = <b>${cur.n.L.toFixed(1)}</b> kg N/ha;
-  ${cur.u.Wref
-    ? html`L<sub>base</sub> with W ${cur.r.W} → ${cur.u.Wref} = <b>${cur.u.base.L.toFixed(1)}</b> kg N/ha (+${(cur.u.base.L - cur.n.L).toFixed(1)}).`
-    : html`no catch crop, so L<sub>base</sub> = NLES5.`}</p>`
-```
-
 ## What to notice
 
 - **A.** NLES5 with W = 4 gives about 46 kg N/ha. NUAR first *removes* the catch crop (W = 5), which raises the base to about 76. It then takes 45 % off for a catch crop established by 20 Aug, plus 4 % for precision farming, ending at about 40. The catch-crop effect now scales with the base and the date.
