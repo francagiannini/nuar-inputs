@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -73,14 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -144,19 +145,18 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">NUAR: equation and inputs</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -208,6 +208,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -216,7 +217,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -227,7 +228,7 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.com/francagiannini/nuar-inputs/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -437,20 +438,6 @@ window.Quarto = {
 <p>Without a catch crop, <span class="math inline">\(L_{\text{base}}\)</span> equals NLES5 exactly (example B). See <a href="./inputs/measures.html">Mitigation (virkemidler)</a>.</p>
 </div>
 </div>
-<div class="cell">
-<details class="code-fold hidden">
-<summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="94" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 93;"><span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p style="font-size:0.9rem;color:#444;margin-top:-0.5rem"&gt;Example </span><span class="sc">${</span>cur<span class="op">.</span><span class="at">r</span><span class="op">.</span><span class="at">example</span><span class="sc">}</span><span class="vs">: NLES5 as recorded (W = </span><span class="sc">${</span>cur<span class="op">.</span><span class="at">r</span><span class="op">.</span><span class="at">W</span><span class="sc">}</span><span class="vs">) = &lt;b&gt;</span><span class="sc">${</span>cur<span class="op">.</span><span class="at">n</span><span class="op">.</span><span class="at">L</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt; kg N/ha;</span></span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span>cur<span class="op">.</span><span class="at">u</span><span class="op">.</span><span class="at">Wref</span></span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>    <span class="op">?</span> <span class="fu">html</span><span class="vs">`L&lt;sub&gt;base&lt;/sub&gt; with W </span><span class="sc">${</span>cur<span class="op">.</span><span class="at">r</span><span class="op">.</span><span class="at">W</span><span class="sc">}</span><span class="vs"> → </span><span class="sc">${</span>cur<span class="op">.</span><span class="at">u</span><span class="op">.</span><span class="at">Wref</span><span class="sc">}</span><span class="vs"> = &lt;b&gt;</span><span class="sc">${</span>cur<span class="op">.</span><span class="at">u</span><span class="op">.</span><span class="at">base</span><span class="op">.</span><span class="at">L</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt; kg N/ha (+</span><span class="sc">${</span>(cur<span class="op">.</span><span class="at">u</span><span class="op">.</span><span class="at">base</span><span class="op">.</span><span class="at">L</span> <span class="op">-</span> cur<span class="op">.</span><span class="at">n</span><span class="op">.</span><span class="at">L</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">).`</span></span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>    <span class="op">:</span> <span class="fu">html</span><span class="vs">`no catch crop, so L&lt;sub&gt;base&lt;/sub&gt; = NLES5.`</span><span class="sc">}</span><span class="vs">&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div id="base-vs-nles5" class="cell-output cell-output-display">
-<div id="ojs-cell-4" data-nodetype="expression">
-
-</div>
-</div>
-</div>
 <section id="what-to-notice" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-notice">What to notice</h2>
 <ul>
@@ -464,13 +451,13 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="109" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 108;"><span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(all<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="dt">example</span><span class="op">:</span> d<span class="op">.</span><span class="at">r</span><span class="op">.</span><span class="at">example</span><span class="op">,</span> <span class="dt">crop</span><span class="op">:</span> nu<span class="op">.</span><span class="at">labels</span><span class="op">.</span><span class="at">M</span>[d<span class="op">.</span><span class="at">r</span><span class="op">.</span><span class="at">M</span>]<span class="op">,</span> <span class="dt">JB</span><span class="op">:</span> d<span class="op">.</span><span class="at">r</span><span class="op">.</span><span class="at">jbnr</span><span class="op">,</span></span>
-<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a>  <span class="st">"θN"</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">n</span><span class="op">.</span><span class="at">thetaN</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span> <span class="dt">C</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">n</span><span class="op">.</span><span class="at">C</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span> <span class="dt">P</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">n</span><span class="op">.</span><span class="at">P</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="op">,</span> <span class="dt">S</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">n</span><span class="op">.</span><span class="at">S</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="op">,</span></span>
-<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>  <span class="st">"L NLES5"</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">n</span><span class="op">.</span><span class="at">L</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">,</span> <span class="st">"L base"</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">u</span><span class="op">.</span><span class="at">base</span><span class="op">.</span><span class="at">L</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">,</span> <span class="dt">factor</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">u</span><span class="op">.</span><span class="at">factor</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="op">,</span></span>
-<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>  <span class="st">"L NUAR"</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">u</span><span class="op">.</span><span class="at">L</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">,</span> <span class="dt">measured</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">r</span><span class="op">.</span><span class="at">Udvask</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)}))<span class="op">,</span> {<span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="101" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 100;"><span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(all<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="dt">example</span><span class="op">:</span> d<span class="op">.</span><span class="at">r</span><span class="op">.</span><span class="at">example</span><span class="op">,</span> <span class="dt">crop</span><span class="op">:</span> nu<span class="op">.</span><span class="at">labels</span><span class="op">.</span><span class="at">M</span>[d<span class="op">.</span><span class="at">r</span><span class="op">.</span><span class="at">M</span>]<span class="op">,</span> <span class="dt">JB</span><span class="op">:</span> d<span class="op">.</span><span class="at">r</span><span class="op">.</span><span class="at">jbnr</span><span class="op">,</span></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>  <span class="st">"θN"</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">n</span><span class="op">.</span><span class="at">thetaN</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span> <span class="dt">C</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">n</span><span class="op">.</span><span class="at">C</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span> <span class="dt">P</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">n</span><span class="op">.</span><span class="at">P</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="op">,</span> <span class="dt">S</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">n</span><span class="op">.</span><span class="at">S</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="op">,</span></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>  <span class="st">"L NLES5"</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">n</span><span class="op">.</span><span class="at">L</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">,</span> <span class="st">"L base"</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">u</span><span class="op">.</span><span class="at">base</span><span class="op">.</span><span class="at">L</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">,</span> <span class="dt">factor</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">u</span><span class="op">.</span><span class="at">factor</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="op">,</span></span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>  <span class="st">"L NUAR"</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">u</span><span class="op">.</span><span class="at">L</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">,</span> <span class="dt">measured</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">r</span><span class="op">.</span><span class="at">Udvask</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)}))<span class="op">,</span> {<span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
-<div id="ojs-cell-5" data-nodetype="expression">
+<div id="ojs-cell-4" data-nodetype="expression">
 
 </div>
 </div>
@@ -485,7 +472,7 @@ window.Quarto = {
 
 </main> <!-- /main -->
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im51ID0gaW1wb3J0KG5ldyBVUkwoXCIuL2pzL251YXIuanNcIiwgZG9jdW1lbnQuYmFzZVVSSSkuaHJlZilcclxudG95ID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL3RveV9leGFtcGxlcy5jc3ZcIikuY3N2KHt0eXBlZDogdHJ1ZX0pXHJcbnNjZW4gPSBudS50b3lTY2VuYXJpb3NcclxuZm10ID0gKHYsIGQgPSAyKSA9PiAodHlwZW9mIHYgPT09IFwibnVtYmVyXCIgPyB2LnRvRml4ZWQoZCkgOiB2KVxyXG5zdGVwcyA9IChyKSA9PiB7XHJcbiAgY29uc3QgeCA9IHsuLi5yLCBZOiByLlllYXJ9O1xyXG4gIGNvbnN0IG4gPSBudS5ubGVzNSh4KSwgdSA9IG51Lm51YXIoeCwgc2NlbltyLmV4YW1wbGVdKSwgZWwgPSBudS5lbGlnaWJpbGl0eSh4KTtcclxuICByZXR1cm4ge3IsIHgsIG4sIHUsIGVsLCByb3dzOiBbXHJcbiAgICB7c3RlcDogXCIxIFJhdyDihpIgTiBpbnB1dHNcIiwgZGV0YWlsOiBgTlQgJHtmbXQoci5OVCl9IHQvaGE7IE1OQ1MgJHtmbXQoci5NTkNTLDEpfTsgRzAgJHtmbXQoci5HMCwxKX07IChNMStNMikvMiAke2ZtdCgoci5NMStyLk0yKS8yLDEpfTsgKEcxK0cyKS8yICR7Zm10KChyLkcxK3IuRzIpLzIsMSl9OyBGMC4uRjIgJHtyLkYwfS8ke3IuRjF9LyR7ci5GMn1gLCB2YWx1ZTogYFxcXFx0aGV0YSBOID0gJHtmbXQobi50aGV0YU4pfWB9LFxyXG4gICAge3N0ZXA6IFwiMiBDcm9wIGNvZGVzXCIsIGRldGFpbDogYE0gJHtyLk19ICgke251LmxhYmVscy5NW3IuTV19KSwgVyAke3IuV30gKCR7bnUubGFiZWxzLldbci5XXX0pLCBNUCAke3IuTVB9LCBXUCAke3IuV1B9YCwgdmFsdWU6IGBDID0gJHtmbXQobi5DKX1gfSxcclxuICAgIHtzdGVwOiBcIjMgUGVyY29sYXRpb24gKyBKQlwiLCBkZXRhaWw6IGBBQWEgPSBkMSAke2ZtdChyLkFBYSwxKX07IEFBYiA9IGQyK2QzICR7Zm10KHIuZDIsMSl9KyR7Zm10KHIuZDMsMSl9ID0gJHtmbXQoci5BQWIsMSl9OyBBUGIgPSBwMitwMyAke2ZtdChyLnAyLDEpfSske2ZtdChyLnAzLDEpfSA9ICR7Zm10KHIuQVBiLDEpfSBtbTsgSkIke3IuamJucn0g4oaSICR7WzEsM10uaW5jbHVkZXMoci5qYm5yKSA/IFwic2FuZHlcIiA6IFwib3RoZXJcIn0gcGFyYW1ldGVyc2AsIHZhbHVlOiBgUCA9ICR7Zm10KG4uUCwzKX1gfSxcclxuICAgIHtzdGVwOiBcIjQgQ2xheVwiLCBkZXRhaWw6IGBDVSAke2ZtdChyLkNVLDEpfSAlYCwgdmFsdWU6IGBTID0gJHtmbXQobi5TLDQpfWB9LFxyXG4gICAge3N0ZXA6IFwiNSBOTEVTNSBhcyByZWNvcmRlZFwiLCBkZXRhaWw6IGDOuCA9ICR7bi50aGV0YX0gKFZhZmdyX0thcHBhICR7ci5WYWZncl9LYXBwYX0pOyAke2ZtdChuLnRyZW5kKX0gKyAoJHtudS5wYXJhbXMubXV9ICsgJHtmbXQobi50aGV0YU4pfSArICR7Zm10KG4uQyl9KV4ke251LnBhcmFtcy5rYXBwYX0gw5cgJHtmbXQobi5QLDMpfSDDlyAke2ZtdChuLlMsMyl9IMOXICR7bnUucGFyYW1zLnJob30gIChTQVMgUFVkdmFza0Y6ICR7Zm10KHIuU0FTX1BVZHZhc2tGKX0pYCwgdmFsdWU6IGBMX3tcXFxcdGV4dHtOTEVTNX19ID0gJHtmbXQobi5MLDEpfWB9LFxyXG4gICAge3N0ZXA6IFwiNiBOVUFSIGJhc2VcIiwgZGV0YWlsOiB1LldyZWYgPyBgQ2F0Y2ggY3JvcCDihpIgVyAke3IuV30gcmVwbGFjZWQgYnkgcmVmZXJlbmNlIFcgJHt1LldyZWZ9ICgke251LmxhYmVscy5XW3UuV3JlZl19KTsgQyBiZWNvbWVzICR7Zm10KHUuYmFzZS5DKX1gIDogXCJObyBjYXRjaCBjcm9wIOKGkiBiYXNlID0gTkxFUzVcIiwgdmFsdWU6IGBMX3tcXFxcdGV4dHtiYXNlfX0gPSAke2ZtdCh1LmJhc2UuTCwxKX1gfSxcclxuICAgIHtzdGVwOiBcIjcgUmVsYXRpdmUgZWZmZWN0c1wiLCBkZXRhaWw6IGBFX0VBwrdGID0gJHtmbXQodS5yRUVBLDMpfSAoRj0ke2ZtdCh1LkYpfSk7IEVfTUEgPSAke3UuckVNQX07IEVfVFMgPSAke3UuckVUU307IEVfUEogPSAke3UuckVQSn0keyhzY2VuW3IuZXhhbXBsZV0ucHJlY2lzaW9uICYmICFlbC5wcmVjaXNpb24pID8gXCIgKG5vdCBlbGlnaWJsZSlcIiA6IFwiXCJ9YCwgdmFsdWU6IGBcXFxcdGV4dHtmYWN0b3J9ID0gJHtmbXQodS5mYWN0b3IsMyl9YH0sXHJcbiAgICB7c3RlcDogXCI4IE5VQVJcIiwgZGV0YWlsOiBgTF9iYXNlIMOXIGZhY3RvciA9ICR7Zm10KHUuYmFzZS5MLDEpfSDDlyAke2ZtdCh1LmZhY3RvciwzKX1gLCB2YWx1ZTogYExfe1xcXFx0ZXh0e05VQVJ9fSA9ICR7Zm10KHUuTCwxKX1gfSxcclxuICAgIHtzdGVwOiBcIk1lYXN1cmVkXCIsIGRldGFpbDogXCJTdWN0aW9uLWN1cCBtZWFzdXJlbWVudCBmb3IgdGhpcyByb3cgKGBVZHZhc2tgKVwiLCB2YWx1ZTogYExfe1xcXFx0ZXh0e21lYXN1cmVkfX0gPSAke2ZtdChyLlVkdmFzaywxKX1gfVxyXG4gIF19O1xyXG59XHJcbmFsbCA9IHRveS5tYXAoc3RlcHMpXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBwaWNrRXggPSBJbnB1dHMucmFkaW8oW1wiQVwiLCBcIkJcIiwgXCJDXCJdLCB7bGFiZWw6IFwiRXhhbXBsZVwiLCB2YWx1ZTogXCJBXCJ9KVxyXG5jdXIgPSBhbGwuZmluZChkID0+IGQuci5leGFtcGxlID09PSBwaWNrRXgpXHJcbklucHV0cy50YWJsZShjdXIucm93cywge2xheW91dDogXCJhdXRvXCIsIHdpZHRoOiB7c3RlcDogMTYwLCBkZXRhaWw6IDUyMCwgdmFsdWU6IDE3MH0sIHJvd3M6IDEyLFxyXG4gIGZvcm1hdDoge3ZhbHVlOiB2ID0+IHRleGAke3Z9YH19KVxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJsb2xsaSA9IHtcclxuICBjb25zdCBzYyA9IHNjZW5bY3VyLnIuZXhhbXBsZV07XHJcbiAgY29uc3QgYXNzdW1lZCA9IFtcclxuICAgIHNjLmNhdGNoQ3JvcCA/IGBjYXRjaCBjcm9wICgke3NjLmRheX0vJHtzYy5tb250aH0sIEZfZGF0byA9ICR7Y3VyLnUuRi50b0ZpeGVkKDIpfSlgIDogbnVsbCxcclxuICAgIHNjLmludGVybWVkaWF0ZSAmJiBjdXIuZWwuaW50ZXJtZWRpYXRlID8gXCJpbnRlcm1lZGlhdGUgY3JvcFwiIDogbnVsbCxcclxuICAgIHNjLmVhcmx5U293aW5nICYmIGN1ci5lbC5lYXJseVNvd2luZyA/IFwiZWFybHkgc293aW5nIG9mIHdpbnRlciBjZXJlYWxcIiA6IG51bGwsXHJcbiAgICBzYy5wcmVjaXNpb24gJiYgY3VyLmVsLnByZWNpc2lvbiA/IFwicHJlY2lzaW9uIGFncmljdWx0dXJlXCIgOiBudWxsXHJcbiAgXS5maWx0ZXIoQm9vbGVhbikuam9pbihcIiArIFwiKSB8fCBcIm5vIGVsaWdpYmxlIG1lYXN1cmVcIjtcclxuICBjb25zdCByb3dzID0gW1xyXG4gICAge3N5bTogdGV4YExfe1xcdGV4dHtiYXNlfX1gLCBkZXNjOiBcIk5VQVIgd2l0aG91dCByZWxhdGl2ZSBlZmZlY3RzXCIsIHY6IGN1ci51LmJhc2UuTCwgY29sb3I6IFwiIzhjOGM4Y1wifSxcclxuICAgIHtzeW06IHRleGBMX3tcXHRleHR7TlVBUn19YCwgZGVzYzogYE5VQVIgd2l0aCB0aGUgYXNzdW1lZCBtaXRpZ2F0aW9uOiAke2Fzc3VtZWR9YCwgdjogY3VyLnUuTCwgY29sb3I6IFwiIzJjN2ZiOFwifSxcclxuICAgIHtzeW06IHRleGBMX3tcXHRleHR7bWVhc3VyZWR9fWAsIGRlc2M6IFwiTWVhc3VyZWQgbGVhY2hpbmcgKHN1Y3Rpb24gY3VwcywgVWR2YXNrKVwiLCB2OiBjdXIuci5VZHZhc2ssIGNvbG9yOiBcIiNlNDVhM2RcIn1cclxuICBdO1xyXG4gIGNvbnN0IFcgPSBNYXRoLm1heCgyNjAsIE1hdGgubWluKDU2MCwgd2lkdGggLSAzMDApKSwgSCA9IDM2O1xyXG4gIGNvbnN0IHhtYXggPSBkMy5tYXgoYWxsLCBkID0+IE1hdGgubWF4KGQudS5iYXNlLkwsIGQudS5MLCBkLnIuVWR2YXNrKSkgKiAxLjA4OyAgLy8gc2FtZSBzY2FsZSBmb3IgQSwgQiwgQ1xyXG4gIGNvbnN0IHggPSBkMy5zY2FsZUxpbmVhcihbMCwgeG1heF0sIFsxMCwgVyAtIDUwXSkubmljZSgpO1xyXG4gIGNvbnN0IHRpY2tzID0geC50aWNrcyg2KTtcclxuICBjb25zdCBncmlkID0gdGlja3MubWFwKHQgPT4gc3ZnYDxsaW5lIHgxPSR7eCh0KX0geDI9JHt4KHQpfSB5MT0wIHkyPSR7SH0gc3Ryb2tlPVwiI2U4ZThlOFwiLz5gKTtcclxuICBjb25zdCB0cmFjayA9IHIgPT4gc3ZnYDxzdmcgd2lkdGg9JHtXfSBoZWlnaHQ9JHtIfSBzdHlsZT1cImRpc3BsYXk6YmxvY2tcIj5cclxuICAgICR7Z3JpZH1cclxuICAgIDxsaW5lIHgxPSR7eCgwKX0geDI9JHt4KHIudil9IHkxPSR7SCAvIDJ9IHkyPSR7SCAvIDJ9IHN0cm9rZT0ke3IuY29sb3J9IHN0cm9rZS13aWR0aD0zLz5cclxuICAgIDxjaXJjbGUgY3g9JHt4KHIudil9IGN5PSR7SCAvIDJ9IHI9OCBmaWxsPSR7ci5jb2xvcn0vPlxyXG4gICAgPHRleHQgeD0ke3goci52KSArIDE0fSB5PSR7SCAvIDIgKyA1fSBmb250LXNpemU9MTQgZm9udC13ZWlnaHQ9NjAwIGZpbGw9XCIjMjIyXCI+JHtyLnYudG9GaXhlZCgxKX08L3RleHQ+XHJcbiAgPC9zdmc+YDtcclxuICBjb25zdCBheGlzID0gc3ZnYDxzdmcgd2lkdGg9JHtXfSBoZWlnaHQ9Mjggc3R5bGU9XCJkaXNwbGF5OmJsb2NrXCI+XHJcbiAgICA8bGluZSB4MT0ke3goMCl9IHgyPSR7eCh0aWNrc1t0aWNrcy5sZW5ndGggLSAxXSl9IHkxPTIgeTI9MiBzdHJva2U9XCIjOTk5XCIvPlxyXG4gICAgJHt0aWNrcy5tYXAodCA9PiBzdmdgPGc+PGxpbmUgeDE9JHt4KHQpfSB4Mj0ke3godCl9IHkxPTIgeTI9NyBzdHJva2U9XCIjOTk5XCIvPjx0ZXh0IHg9JHt4KHQpfSB5PTIwIGZvbnQtc2l6ZT0xMSBmaWxsPVwiIzU1NVwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCI+JHt0fTwvdGV4dD48L2c+YCl9XHJcbiAgPC9zdmc+YDtcclxuICByZXR1cm4gaHRtbGA8ZGl2IGNsYXNzPVwibG9sbGlcIj5cclxuICAgICR7cm93cy5tYXAociA9PiBodG1sYDxkaXYgY2xhc3M9XCJsb2xsaS1yb3dcIj48ZGl2IGNsYXNzPVwibG9sbGktbGFiZWxcIj48ZGl2IGNsYXNzPVwibG9sbGktc3ltXCI+JHtyLnN5bX08L2Rpdj48ZGl2IGNsYXNzPVwibG9sbGktZGVzY1wiPiR7ci5kZXNjfTwvZGl2PjwvZGl2PiR7dHJhY2socil9PC9kaXY+YCl9XHJcbiAgICA8ZGl2IGNsYXNzPVwibG9sbGktcm93XCI+PGRpdiBjbGFzcz1cImxvbGxpLWxhYmVsIGxvbGxpLXVuaXRcIj5rZyBOL2hhIHBlciB5ZWFyPC9kaXY+JHtheGlzfTwvZGl2PlxyXG4gIDwvZGl2PmA7XHJcbn1cclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbGA8cCBzdHlsZT1cImZvbnQtc2l6ZTowLjlyZW07Y29sb3I6IzQ0NDttYXJnaW4tdG9wOi0wLjVyZW1cIj5FeGFtcGxlICR7Y3VyLnIuZXhhbXBsZX06IE5MRVM1IGFzIHJlY29yZGVkIChXID0gJHtjdXIuci5XfSkgPSA8Yj4ke2N1ci5uLkwudG9GaXhlZCgxKX08L2I+IGtnIE4vaGE7XHJcbiAgJHtjdXIudS5XcmVmXHJcbiAgICA/IGh0bWxgTDxzdWI+YmFzZTwvc3ViPiB3aXRoIFcgJHtjdXIuci5XfSDihpIgJHtjdXIudS5XcmVmfSA9IDxiPiR7Y3VyLnUuYmFzZS5MLnRvRml4ZWQoMSl9PC9iPiBrZyBOL2hhICgrJHsoY3VyLnUuYmFzZS5MIC0gY3VyLm4uTCkudG9GaXhlZCgxKX0pLmBcclxuICAgIDogaHRtbGBubyBjYXRjaCBjcm9wLCBzbyBMPHN1Yj5iYXNlPC9zdWI+ID0gTkxFUzUuYH08L3A+YFxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJJbnB1dHMudGFibGUoYWxsLm1hcChkID0+ICh7ZXhhbXBsZTogZC5yLmV4YW1wbGUsIGNyb3A6IG51LmxhYmVscy5NW2Quci5NXSwgSkI6IGQuci5qYm5yLFxyXG4gIFwizrhOXCI6ICtkLm4udGhldGFOLnRvRml4ZWQoMiksIEM6ICtkLm4uQy50b0ZpeGVkKDIpLCBQOiArZC5uLlAudG9GaXhlZCgzKSwgUzogK2Qubi5TLnRvRml4ZWQoMyksXHJcbiAgXCJMIE5MRVM1XCI6ICtkLm4uTC50b0ZpeGVkKDEpLCBcIkwgYmFzZVwiOiArZC51LmJhc2UuTC50b0ZpeGVkKDEpLCBmYWN0b3I6ICtkLnUuZmFjdG9yLnRvRml4ZWQoMyksXHJcbiAgXCJMIE5VQVJcIjogK2QudS5MLnRvRml4ZWQoMSksIG1lYXN1cmVkOiArZC5yLlVkdmFzay50b0ZpeGVkKDEpfSkpLCB7bGF5b3V0OiBcImF1dG9cIn0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgncGlja0V4JykifV19
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im51ID0gaW1wb3J0KG5ldyBVUkwoXCIuL2pzL251YXIuanNcIiwgZG9jdW1lbnQuYmFzZVVSSSkuaHJlZilcbnRveSA9IEZpbGVBdHRhY2htZW50KFwiZGF0YS90b3lfZXhhbXBsZXMuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxuc2NlbiA9IG51LnRveVNjZW5hcmlvc1xuZm10ID0gKHYsIGQgPSAyKSA9PiAodHlwZW9mIHYgPT09IFwibnVtYmVyXCIgPyB2LnRvRml4ZWQoZCkgOiB2KVxuc3RlcHMgPSAocikgPT4ge1xuICBjb25zdCB4ID0gey4uLnIsIFk6IHIuWWVhcn07XG4gIGNvbnN0IG4gPSBudS5ubGVzNSh4KSwgdSA9IG51Lm51YXIoeCwgc2NlbltyLmV4YW1wbGVdKSwgZWwgPSBudS5lbGlnaWJpbGl0eSh4KTtcbiAgcmV0dXJuIHtyLCB4LCBuLCB1LCBlbCwgcm93czogW1xuICAgIHtzdGVwOiBcIjEgUmF3IOKGkiBOIGlucHV0c1wiLCBkZXRhaWw6IGBOVCAke2ZtdChyLk5UKX0gdC9oYTsgTU5DUyAke2ZtdChyLk1OQ1MsMSl9OyBHMCAke2ZtdChyLkcwLDEpfTsgKE0xK00yKS8yICR7Zm10KChyLk0xK3IuTTIpLzIsMSl9OyAoRzErRzIpLzIgJHtmbXQoKHIuRzErci5HMikvMiwxKX07IEYwLi5GMiAke3IuRjB9LyR7ci5GMX0vJHtyLkYyfWAsIHZhbHVlOiBgXFxcXHRoZXRhIE4gPSAke2ZtdChuLnRoZXRhTil9YH0sXG4gICAge3N0ZXA6IFwiMiBDcm9wIGNvZGVzXCIsIGRldGFpbDogYE0gJHtyLk19ICgke251LmxhYmVscy5NW3IuTV19KSwgVyAke3IuV30gKCR7bnUubGFiZWxzLldbci5XXX0pLCBNUCAke3IuTVB9LCBXUCAke3IuV1B9YCwgdmFsdWU6IGBDID0gJHtmbXQobi5DKX1gfSxcbiAgICB7c3RlcDogXCIzIFBlcmNvbGF0aW9uICsgSkJcIiwgZGV0YWlsOiBgQUFhID0gZDEgJHtmbXQoci5BQWEsMSl9OyBBQWIgPSBkMitkMyAke2ZtdChyLmQyLDEpfSske2ZtdChyLmQzLDEpfSA9ICR7Zm10KHIuQUFiLDEpfTsgQVBiID0gcDIrcDMgJHtmbXQoci5wMiwxKX0rJHtmbXQoci5wMywxKX0gPSAke2ZtdChyLkFQYiwxKX0gbW07IEpCJHtyLmpibnJ9IOKGkiAke1sxLDNdLmluY2x1ZGVzKHIuamJucikgPyBcInNhbmR5XCIgOiBcIm90aGVyXCJ9IHBhcmFtZXRlcnNgLCB2YWx1ZTogYFAgPSAke2ZtdChuLlAsMyl9YH0sXG4gICAge3N0ZXA6IFwiNCBDbGF5XCIsIGRldGFpbDogYENVICR7Zm10KHIuQ1UsMSl9ICVgLCB2YWx1ZTogYFMgPSAke2ZtdChuLlMsNCl9YH0sXG4gICAge3N0ZXA6IFwiNSBOTEVTNSBhcyByZWNvcmRlZFwiLCBkZXRhaWw6IGDOuCA9ICR7bi50aGV0YX0gKFZhZmdyX0thcHBhICR7ci5WYWZncl9LYXBwYX0pOyAke2ZtdChuLnRyZW5kKX0gKyAoJHtudS5wYXJhbXMubXV9ICsgJHtmbXQobi50aGV0YU4pfSArICR7Zm10KG4uQyl9KV4ke251LnBhcmFtcy5rYXBwYX0gw5cgJHtmbXQobi5QLDMpfSDDlyAke2ZtdChuLlMsMyl9IMOXICR7bnUucGFyYW1zLnJob30gIChTQVMgUFVkdmFza0Y6ICR7Zm10KHIuU0FTX1BVZHZhc2tGKX0pYCwgdmFsdWU6IGBMX3tcXFxcdGV4dHtOTEVTNX19ID0gJHtmbXQobi5MLDEpfWB9LFxuICAgIHtzdGVwOiBcIjYgTlVBUiBiYXNlXCIsIGRldGFpbDogdS5XcmVmID8gYENhdGNoIGNyb3Ag4oaSIFcgJHtyLld9IHJlcGxhY2VkIGJ5IHJlZmVyZW5jZSBXICR7dS5XcmVmfSAoJHtudS5sYWJlbHMuV1t1LldyZWZdfSk7IEMgYmVjb21lcyAke2ZtdCh1LmJhc2UuQyl9YCA6IFwiTm8gY2F0Y2ggY3JvcCDihpIgYmFzZSA9IE5MRVM1XCIsIHZhbHVlOiBgTF97XFxcXHRleHR7YmFzZX19ID0gJHtmbXQodS5iYXNlLkwsMSl9YH0sXG4gICAge3N0ZXA6IFwiNyBSZWxhdGl2ZSBlZmZlY3RzXCIsIGRldGFpbDogYEVfRUHCt0YgPSAke2ZtdCh1LnJFRUEsMyl9IChGPSR7Zm10KHUuRil9KTsgRV9NQSA9ICR7dS5yRU1BfTsgRV9UUyA9ICR7dS5yRVRTfTsgRV9QSiA9ICR7dS5yRVBKfSR7KHNjZW5bci5leGFtcGxlXS5wcmVjaXNpb24gJiYgIWVsLnByZWNpc2lvbikgPyBcIiAobm90IGVsaWdpYmxlKVwiIDogXCJcIn1gLCB2YWx1ZTogYFxcXFx0ZXh0e2ZhY3Rvcn0gPSAke2ZtdCh1LmZhY3RvciwzKX1gfSxcbiAgICB7c3RlcDogXCI4IE5VQVJcIiwgZGV0YWlsOiBgTF9iYXNlIMOXIGZhY3RvciA9ICR7Zm10KHUuYmFzZS5MLDEpfSDDlyAke2ZtdCh1LmZhY3RvciwzKX1gLCB2YWx1ZTogYExfe1xcXFx0ZXh0e05VQVJ9fSA9ICR7Zm10KHUuTCwxKX1gfSxcbiAgICB7c3RlcDogXCJNZWFzdXJlZFwiLCBkZXRhaWw6IFwiU3VjdGlvbi1jdXAgbWVhc3VyZW1lbnQgZm9yIHRoaXMgcm93IChgVWR2YXNrYClcIiwgdmFsdWU6IGBMX3tcXFxcdGV4dHttZWFzdXJlZH19ID0gJHtmbXQoci5VZHZhc2ssMSl9YH1cbiAgXX07XG59XG5hbGwgPSB0b3kubWFwKHN0ZXBzKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHBpY2tFeCA9IElucHV0cy5yYWRpbyhbXCJBXCIsIFwiQlwiLCBcIkNcIl0sIHtsYWJlbDogXCJFeGFtcGxlXCIsIHZhbHVlOiBcIkFcIn0pXG5jdXIgPSBhbGwuZmluZChkID0+IGQuci5leGFtcGxlID09PSBwaWNrRXgpXG5JbnB1dHMudGFibGUoY3VyLnJvd3MsIHtsYXlvdXQ6IFwiYXV0b1wiLCB3aWR0aDoge3N0ZXA6IDE2MCwgZGV0YWlsOiA1MjAsIHZhbHVlOiAxNzB9LCByb3dzOiAxMixcbiAgZm9ybWF0OiB7dmFsdWU6IHYgPT4gdGV4YCR7dn1gfX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJsb2xsaSA9IHtcbiAgY29uc3Qgc2MgPSBzY2VuW2N1ci5yLmV4YW1wbGVdO1xuICBjb25zdCBhc3N1bWVkID0gW1xuICAgIHNjLmNhdGNoQ3JvcCA/IGBjYXRjaCBjcm9wICgke3NjLmRheX0vJHtzYy5tb250aH0sIEZfZGF0byA9ICR7Y3VyLnUuRi50b0ZpeGVkKDIpfSlgIDogbnVsbCxcbiAgICBzYy5pbnRlcm1lZGlhdGUgJiYgY3VyLmVsLmludGVybWVkaWF0ZSA/IFwiaW50ZXJtZWRpYXRlIGNyb3BcIiA6IG51bGwsXG4gICAgc2MuZWFybHlTb3dpbmcgJiYgY3VyLmVsLmVhcmx5U293aW5nID8gXCJlYXJseSBzb3dpbmcgb2Ygd2ludGVyIGNlcmVhbFwiIDogbnVsbCxcbiAgICBzYy5wcmVjaXNpb24gJiYgY3VyLmVsLnByZWNpc2lvbiA/IFwicHJlY2lzaW9uIGFncmljdWx0dXJlXCIgOiBudWxsXG4gIF0uZmlsdGVyKEJvb2xlYW4pLmpvaW4oXCIgKyBcIikgfHwgXCJubyBlbGlnaWJsZSBtZWFzdXJlXCI7XG4gIGNvbnN0IHJvd3MgPSBbXG4gICAge3N5bTogdGV4YExfe1xcdGV4dHtiYXNlfX1gLCBkZXNjOiBcIk5VQVIgd2l0aG91dCByZWxhdGl2ZSBlZmZlY3RzXCIsIHY6IGN1ci51LmJhc2UuTCwgY29sb3I6IFwiIzhjOGM4Y1wifSxcbiAgICB7c3ltOiB0ZXhgTF97XFx0ZXh0e05VQVJ9fWAsIGRlc2M6IGBOVUFSIHdpdGggdGhlIGFzc3VtZWQgbWl0aWdhdGlvbjogJHthc3N1bWVkfWAsIHY6IGN1ci51LkwsIGNvbG9yOiBcIiMyYzdmYjhcIn0sXG4gICAge3N5bTogdGV4YExfe1xcdGV4dHttZWFzdXJlZH19YCwgZGVzYzogXCJNZWFzdXJlZCBsZWFjaGluZyAoc3VjdGlvbiBjdXBzLCBVZHZhc2spXCIsIHY6IGN1ci5yLlVkdmFzaywgY29sb3I6IFwiI2U0NWEzZFwifVxuICBdO1xuICBjb25zdCBXID0gTWF0aC5tYXgoMjYwLCBNYXRoLm1pbig1NjAsIHdpZHRoIC0gMzAwKSksIEggPSAzNjtcbiAgY29uc3QgeG1heCA9IGQzLm1heChhbGwsIGQgPT4gTWF0aC5tYXgoZC51LmJhc2UuTCwgZC51LkwsIGQuci5VZHZhc2spKSAqIDEuMDg7ICAvLyBzYW1lIHNjYWxlIGZvciBBLCBCLCBDXG4gIGNvbnN0IHggPSBkMy5zY2FsZUxpbmVhcihbMCwgeG1heF0sIFsxMCwgVyAtIDUwXSkubmljZSgpO1xuICBjb25zdCB0aWNrcyA9IHgudGlja3MoNik7XG4gIGNvbnN0IGdyaWQgPSB0aWNrcy5tYXAodCA9PiBzdmdgPGxpbmUgeDE9JHt4KHQpfSB4Mj0ke3godCl9IHkxPTAgeTI9JHtIfSBzdHJva2U9XCIjZThlOGU4XCIvPmApO1xuICBjb25zdCB0cmFjayA9IHIgPT4gc3ZnYDxzdmcgd2lkdGg9JHtXfSBoZWlnaHQ9JHtIfSBzdHlsZT1cImRpc3BsYXk6YmxvY2tcIj5cbiAgICAke2dyaWR9XG4gICAgPGxpbmUgeDE9JHt4KDApfSB4Mj0ke3goci52KX0geTE9JHtIIC8gMn0geTI9JHtIIC8gMn0gc3Ryb2tlPSR7ci5jb2xvcn0gc3Ryb2tlLXdpZHRoPTMvPlxuICAgIDxjaXJjbGUgY3g9JHt4KHIudil9IGN5PSR7SCAvIDJ9IHI9OCBmaWxsPSR7ci5jb2xvcn0vPlxuICAgIDx0ZXh0IHg9JHt4KHIudikgKyAxNH0geT0ke0ggLyAyICsgNX0gZm9udC1zaXplPTE0IGZvbnQtd2VpZ2h0PTYwMCBmaWxsPVwiIzIyMlwiPiR7ci52LnRvRml4ZWQoMSl9PC90ZXh0PlxuICA8L3N2Zz5gO1xuICBjb25zdCBheGlzID0gc3ZnYDxzdmcgd2lkdGg9JHtXfSBoZWlnaHQ9Mjggc3R5bGU9XCJkaXNwbGF5OmJsb2NrXCI+XG4gICAgPGxpbmUgeDE9JHt4KDApfSB4Mj0ke3godGlja3NbdGlja3MubGVuZ3RoIC0gMV0pfSB5MT0yIHkyPTIgc3Ryb2tlPVwiIzk5OVwiLz5cbiAgICAke3RpY2tzLm1hcCh0ID0+IHN2Z2A8Zz48bGluZSB4MT0ke3godCl9IHgyPSR7eCh0KX0geTE9MiB5Mj03IHN0cm9rZT1cIiM5OTlcIi8+PHRleHQgeD0ke3godCl9IHk9MjAgZm9udC1zaXplPTExIGZpbGw9XCIjNTU1XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIj4ke3R9PC90ZXh0PjwvZz5gKX1cbiAgPC9zdmc+YDtcbiAgcmV0dXJuIGh0bWxgPGRpdiBjbGFzcz1cImxvbGxpXCI+XG4gICAgJHtyb3dzLm1hcChyID0+IGh0bWxgPGRpdiBjbGFzcz1cImxvbGxpLXJvd1wiPjxkaXYgY2xhc3M9XCJsb2xsaS1sYWJlbFwiPjxkaXYgY2xhc3M9XCJsb2xsaS1zeW1cIj4ke3Iuc3ltfTwvZGl2PjxkaXYgY2xhc3M9XCJsb2xsaS1kZXNjXCI+JHtyLmRlc2N9PC9kaXY+PC9kaXY+JHt0cmFjayhyKX08L2Rpdj5gKX1cbiAgICA8ZGl2IGNsYXNzPVwibG9sbGktcm93XCI+PGRpdiBjbGFzcz1cImxvbGxpLWxhYmVsIGxvbGxpLXVuaXRcIj5rZyBOL2hhIHBlciB5ZWFyPC9kaXY+JHtheGlzfTwvZGl2PlxuICA8L2Rpdj5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiSW5wdXRzLnRhYmxlKGFsbC5tYXAoZCA9PiAoe2V4YW1wbGU6IGQuci5leGFtcGxlLCBjcm9wOiBudS5sYWJlbHMuTVtkLnIuTV0sIEpCOiBkLnIuamJucixcbiAgXCLOuE5cIjogK2Qubi50aGV0YU4udG9GaXhlZCgyKSwgQzogK2Qubi5DLnRvRml4ZWQoMiksIFA6ICtkLm4uUC50b0ZpeGVkKDMpLCBTOiArZC5uLlMudG9GaXhlZCgzKSxcbiAgXCJMIE5MRVM1XCI6ICtkLm4uTC50b0ZpeGVkKDEpLCBcIkwgYmFzZVwiOiArZC51LmJhc2UuTC50b0ZpeGVkKDEpLCBmYWN0b3I6ICtkLnUuZmFjdG9yLnRvRml4ZWQoMyksXG4gIFwiTCBOVUFSXCI6ICtkLnUuTC50b0ZpeGVkKDEpLCBtZWFzdXJlZDogK2Quci5VZHZhc2sudG9GaXhlZCgxKX0pKSwge2xheW91dDogXCJhdXRvXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdwaWNrRXgnKSJ9XX0=
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -568,12 +555,13 @@ window._ojs.runtime.interpretFromScriptTags();
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/francagiannini\.github\.io\/nuar-inputs\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -582,8 +570,69 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -597,6 +646,7 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -759,44 +809,54 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -894,6 +954,9 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">
