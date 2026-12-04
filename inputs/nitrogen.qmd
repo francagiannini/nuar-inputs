@@ -17,17 +17,17 @@ It can't be derived from the W code alone. In the SAS data, W = 6 is WC1 under g
 
 ## Inputs
 
-| Symbol | Dataset column | Meaning | Unit | How to build it | Range in data |
-|---|---|---|---|---|---|
-| NT | `TN` | Total N in topsoil, 0–25 cm | t N/ha | From the soil map/soil sample: N % × bulk density × 0.25 m | 0.1 – 8.9 |
-| MNCS | `NS` | Mineral N applied in spring of the harvest year: mineral fertiliser **plus the mineral part of manure** | kg N/ha | Mineral fertiliser N + mineral N in manure (often equal to NH~4~-N) applied in spring | 0 – 509 |
-| MNCA | `NA` | Mineral N applied in autumn of the harvest year: mineral fertiliser **plus the mineral part of manure** | kg N/ha | As MNCS, for autumn applications; usually 0 (e.g. autumn N to winter rape) | 0 – 153 |
-| MNudb | `Nudb` | **Mineral part** of the N deposited by grazing animals in the harvest year | kg N/ha | 60 % of the total N deposited during grazing (total deposit = livestock units × grazing days × excretion norm) | 0 – 438 |
-| M1, M2 | `nlevelMin1`, `nlevelMin2` | **Mineral part of all N sources** 1 and 2 years before: mineral fertiliser, mineral part of manure and mineral part of grazing N | kg N/ha | Built like MNCS + MNCA + MNudb, for each previous year | 0 – 573 |
-| F0 | `NlevelFix0` | N fixed by legumes in the harvest year | kg N/ha | Fixation norm for the crop × clover share/yield | 0 – 799 |
-| F1, F2 | `NlevelFix1`, `NlevelFix2` | N fixation 1 and 2 years before | kg N/ha | As F0 | 0 – 799 |
-| G0 | `NlevelGod0` | **Organic part** of the manure N applied in the harvest year | kg N/ha | Total N in manure **minus** its mineral part (the mineral part goes into MNCS/MNCA) | 0 – 379 |
-| G1, G2 | `NlevelGod1`, `NlevelGod2` | **Organic part** of the manure N 1 and 2 years before | kg N/ha | As G0, for each previous year | 0 – 366 |
+| Symbol | Dataset column | Meaning | Unit | How to build it | Range in data | NLES5 report |
+|---|---|---|---|---|---|---|
+| NT | `TN` | Total N in topsoil, 0–25 cm | t N/ha | From the soil map/soil sample: N % × bulk density × 0.25 m | 0.1 – 8.9 | |
+| MNCS | `NS` | Mineral N applied in spring of the harvest year: mineral fertiliser **plus the mineral part of manure** | kg N/ha | Mineral fertiliser N + mineral N in manure (often equal to NH~4~-N) applied in spring | 0 – 509 | p. 27; Fig. 2.4, p. 31 |
+| MNCA | `NA` | Mineral N applied in autumn of the harvest year: mineral fertiliser **plus the mineral part of manure** | kg N/ha | As MNCS, for autumn applications; usually 0 (e.g. autumn N to winter rape) | 0 – 153 | p. 27; Fig. 2.4, p. 31 |
+| MNudb | `Nudb` | **Mineral part** of the N deposited by grazing animals in the harvest year | kg N/ha | 60 % of the total N deposited during grazing (total deposit = livestock units × grazing days × excretion norm). The 60 % is the value used in practice; the report gives no percentage | 0 – 438 | p. 27, p. 37; Table 3.2 |
+| M1, M2 | `nlevelMin1`, `nlevelMin2` | **Mineral part of all N sources** 1 and 2 years before: mineral fertiliser, mineral part of manure and mineral part of grazing N | kg N/ha | Built like MNCS + MNCA + MNudb, for each previous year | 0 – 573 | p. 37; Table 3.2 |
+| F0 | `NlevelFix0` | N fixed by legumes in the harvest year | kg N/ha | Fixation norm for the crop × clover share/yield | 0 – 799 | |
+| F1, F2 | `NlevelFix1`, `NlevelFix2` | N fixation 1 and 2 years before | kg N/ha | As F0 | 0 – 799 | |
+| G0 | `NlevelGod0` | **Organic part** of the manure N applied in the harvest year | kg N/ha | Total N in manure **minus** its mineral part (the mineral part goes into MNCS/MNCA) | 0 – 379 | p. 27; Fig. 2.5, pp. 31–32 |
+| G1, G2 | `NlevelGod1`, `NlevelGod2` | **Organic part** of the manure N 1 and 2 years before | kg N/ha | As G0, for each previous year | 0 – 366 | p. 37 |
 
 ::: {.callout-important}
 ## How manure and grazing N are split
@@ -36,11 +36,11 @@ Manure N is **split in two**, and each part goes to a different input:
 - its **mineral part** (often equal to NH~4~-N) is added to the mineral N of the season it is applied in: **MNCS** (spring) or **MNCA** (autumn);
 - the rest, **total N minus the mineral part**, is the organic N in **G0**.
 
-Grazing N works the same way: only the **mineral part, 60 % of the total N deposited**, enters **MNudb**.
+Grazing N works the same way: only the **mineral part** enters **MNudb**, in practice 60 % of the total N deposited. The organic part of the grazing N (the remaining 40 %) does not enter any input of the N term: the report mentions both mineral and organic N from grazing animals (p. 7), but no term of the equation includes the organic part.
 
-The **previous years** follow the same split: **M1 and M2** hold the mineral part of all sources (fertiliser, manure and grazing), and **G1 and G2** the organic part of the manure. No N is counted twice.
+The **previous years** follow the same split: **M1 and M2** hold the mineral part of all sources (fertiliser, manure and grazing), and **G1 and G2** the organic part of the manure. No N is counted twice. M1/M2 and G1/G2 share one weight, β~m1~ (report p. 38).
 
-*Definitions corrected after feedback from Peter.* Still to confirm: whether the remaining 40 % of the grazing N enters any input.
+One ambiguity in the report: its text defines M1 and M2 as "the mineral N in fertilizers and manure" of the previous years (p. 37), without grazing, while Table 3.2 describes the same weight as including N deposited by grazing animals. The site follows the table.
 :::
 
 ::: {.callout-note}
