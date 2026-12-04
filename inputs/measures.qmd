@@ -70,7 +70,7 @@ A catch crop takes up nitrogen in the autumn that would otherwise leach. When it
 **Why it is not in the calculation yet.** The residual N belongs to the **following** year. It would change that year's N inputs, and so that year's leaching, not the leaching in the year the catch crop is grown. NLES5 has no input for "N from last year's catch crop", and the memo gives the values without saying how they enter NLES5. Possible readings:
 
 1. **As a cut in the next crop's fertilisation**, i.e. lower MNCS in the following year, mirroring the quota reduction.
-2. **As extra N available to the next crop**, counted with one of the existing N inputs of the following year, e.g. organic N (G0), or fixation (F0) for N-fixing catch crops.
+2. **As extra N available to the next crop**, counted with one of the existing N inputs of the following year: with the mineral N (MNCS), since it is released as mineral N; with the organic part of manure (G0); or with fixation (F0) for N-fixing catch crops.
 3. **As both at once**: the quota cut and the extra N largely offset each other in the N supplied to the crop, but in NLES5 only the fertiliser change is visible, because the residual N has no input of its own.
 
 Until this is settled, the site leaves the residual effect out. A single year's $L_{\text{NUAR}}$ therefore shows the catch crop's effect only in the year it is grown.

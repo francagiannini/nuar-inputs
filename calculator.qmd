@@ -26,12 +26,12 @@ $$
 | WP | Winter cover after the previous main crop (`Vfu`) | code | [crop *C*]{.term-C} |
 | Vafgr_Kappa | Winter vegetation class: 1 = WC1 (θ = 1), 2 = WC2 (θ = 1.205) | class | [nitrogen θ*N*]{.term-N} |
 | NT | Total N in the topsoil, 0–25 cm | t N/ha | [nitrogen θ*N*]{.term-N} |
-| MNCS | Mineral fertiliser N, spring of the harvest year | kg N/ha | [nitrogen θ*N*]{.term-N} |
-| MNCA | Mineral fertiliser N, autumn of the harvest year | kg N/ha | [nitrogen θ*N*]{.term-N} |
-| MNudb | N deposited by grazing animals in the harvest year | kg N/ha | [nitrogen θ*N*]{.term-N} |
-| M1, M2 | Mineral N to the crops 1 and 2 years before | kg N/ha | [nitrogen θ*N*]{.term-N} |
+| MNCS | Mineral N in spring of the harvest year: mineral fertiliser + mineral part of manure (≈ NH~4~-N) | kg N/ha | [nitrogen θ*N*]{.term-N} |
+| MNCA | Mineral N in autumn of the harvest year: mineral fertiliser + mineral part of manure | kg N/ha | [nitrogen θ*N*]{.term-N} |
+| MNudb | Mineral part (60 %) of the N deposited by grazing animals in the harvest year | kg N/ha | [nitrogen θ*N*]{.term-N} |
+| M1, M2 | Mineral part of all N sources (fertiliser, manure, grazing) 1 and 2 years before | kg N/ha | [nitrogen θ*N*]{.term-N} |
 | F0, F1, F2 | N fixation in the harvest year, 1 and 2 years before | kg N/ha | [nitrogen θ*N*]{.term-N} |
-| G0, G1, G2 | Organic (manure) N in the harvest year, 1 and 2 years before | kg N/ha | [nitrogen θ*N*]{.term-N} |
+| G0, G1, G2 | Organic part of manure N (total N minus mineral part) in the harvest year, 1 and 2 years before | kg N/ha | [nitrogen θ*N*]{.term-N} |
 | *E*~EA~ | Catch crop (efterafgrøde): relative effect 0.45 | – | [mitigation]{.term-E} |
 | *F*~dato~ | Date factor for the catch crop (1.00 on 20 Aug) | – | [mitigation]{.term-E} |
 | *E*~MA~ | Intermediate crop (mellemafgrøde): 0.20 | – | [mitigation]{.term-E} |

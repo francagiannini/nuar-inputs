@@ -24,7 +24,7 @@ $$
 | Term | What it represents | Built from | Page |
 |---|---|---|---|
 | [τ(Y − 1991)]{.term-Y} | Time trend | Harvest year *Y* | – |
-| [θN]{.term-N} | Nitrogen inputs, weighted | Topsoil N, mineral/organic/fixed N, this year and the previous two | [Nitrogen](inputs/nitrogen.qmd) |
+| [θN]{.term-N} | Nitrogen inputs, weighted | Topsoil N; mineral N (fertiliser plus the mineral part of manure and grazing N); the organic part of manure; fixed N. This year and the previous two | [Nitrogen](inputs/nitrogen.qmd) |
 | [C]{.term-C} | Crop sequence effect | Four crop codes: M, W, MP, WP | [Crop](inputs/crop.qmd) |
 | [P]{.term-P} | Percolation (water flux) | Percolation in three periods + soil class (JB) | [Percolation](inputs/percolation.qmd) |
 | [S]{.term-S} | Soil (clay) | Clay content of the topsoil | [Soil](inputs/soil.qmd) |

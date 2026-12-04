@@ -9,9 +9,9 @@ The three examples come from the original SAS run (`Scenarier20190909B4.xls`, sh
 
 | | Field | What it demonstrates |
 |---|---|---|
-| **A** | Station 203, 2000. Spring cereal with a catch crop, sandy soil (JB 1), 27 kg manure N, catch crop also the previous winter (WP 4) | Catch-crop recode W 4 → 5, *E*~EA~ at 20 Aug, precision farming |
-| **B** | Station 2803, 2017. Winter cereal → winter cereal, loamy soil (JB 6), mineral N only | All-reference crop sequence (C = 0), loamy *P*, early sowing + precision farming |
-| **C** | Station 201, 2014. Maize with heavy manure (225 kg N/ha) and a catch crop, sandy soil (JB 3) | Maize reference W 4 → 3, late harvest (20 Sept → *F*~dato~ = 0.55), measure not eligible |
+| **A** | Station 203, 2000. Spring cereal with a catch crop, sandy soil (JB 1), manure with 27 kg N/ha of organic N (G0), catch crop also the previous winter (WP 4) | Catch-crop recode W 4 → 5, *E*~EA~ at 20 Aug, precision farming |
+| **B** | Station 2803, 2017. Winter cereal → winter cereal, loamy soil (JB 6), mineral fertiliser only, no manure (G0 = 0) | All-reference crop sequence (C = 0), loamy *P*, early sowing + precision farming |
+| **C** | Station 201, 2014. Maize with heavy manure (225 kg N/ha of organic N, G0) and a catch crop, sandy soil (JB 3) | Maize reference W 4 → 3, late harvest (20 Sept → *F*~dato~ = 0.55), measure not eligible |
 
 All three have `Vafgr_Kappa` = 2, so θ = 1.205144. The mitigation measures for each example are a **toy scenario**. The dataset does not record sowing dates or precision farming.
 
