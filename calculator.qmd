@@ -58,9 +58,9 @@ viewof Y = Inputs.range([1991, 2030], {value: start.Year, step: 1, label: "Year 
 #### [Percolation, *P*]{.term-P}
 ```{ojs}
 viewof jbnr = Inputs.select([1,2,3,4,5,6,7], {value: start.jbnr, label: "JB class"})
-viewof AAa = Inputs.range([-50, 250], {value: Math.round(start.AAa), step: 1, label: "AAa (mm)"})
-viewof AAb = Inputs.range([0, 850], {value: Math.round(start.AAb), step: 1, label: "AAb (mm)"})
-viewof APb = Inputs.range([-20, 850], {value: Math.round(start.APb), step: 1, label: "APb (mm)"})
+viewof AAa = Inputs.range([-50, 250], {value: start.AAa, step: 0.1, label: "AAa (mm)"})
+viewof AAb = Inputs.range([0, 850], {value: start.AAb, step: 0.1, label: "AAb (mm)"})
+viewof APb = Inputs.range([-20, 850], {value: start.APb, step: 0.1, label: "APb (mm)"})
 ```
 #### [Soil, *S*]{.term-S}
 ```{ojs}
@@ -101,16 +101,28 @@ viewof G2 = rng("G2", 400)
 ```{ojs}
 x = ({Y, jbnr, CU, AAa, AAb, APb, M, W, MP, WP, Vafgr_Kappa, NT, MNCS, MNCA, MNudb, M1, M2, F0, F1, F2, G0, G1, G2})
 el = nu.eligibility(x)
-viewof catchCrop = Inputs.toggle({label: "Catch crop", value: W === 4})
-viewof ccDate = Inputs.date({label: "Sowing/harvest date (later of)", value: "2001-08-20", min: "2001-08-01", max: "2001-10-31", disabled: !catchCrop})
-viewof intermediate = Inputs.toggle({label: "Intermediate crop (winter cereal next)", disabled: !el.intermediate})
-viewof earlySowing = Inputs.toggle({label: "Early sowing of winter cereal (W = 1 or 8)", disabled: !el.earlySowing})
-viewof precision = Inputs.toggle({label: "Precision farming", disabled: !el.precision})
+viewof catchCrop = Inputs.toggle({label: "Catch crop", value: start.W === 4})
+viewof ccDate = Inputs.date({label: "Sowing/harvest date (later of)", value: "2001-08-20", min: "2001-08-01", max: "2001-10-31"})
+viewof intermediate = Inputs.toggle({label: "Intermediate crop (winter cereal next)"})
+viewof earlySowing = Inputs.toggle({label: "Early sowing of winter cereal (W = 1 or 8)"})
+viewof precision = Inputs.toggle({label: "Precision agriculture"})
 ```
 
 ```{ojs}
-m = ({catchCrop, day: ccDate.getUTCDate(), month: ccDate.getUTCMonth() + 1, intermediate: intermediate && el.intermediate,
-      earlySowing: earlySowing && el.earlySowing, precision: precision && el.precision})
+notEligible = [
+  intermediate && !el.intermediate ? "intermediate crop (needs winter cereal next, W = 1 or 8)" : null,
+  earlySowing && !el.earlySowing ? "early sowing (needs winter cereal next, W = 1 or 8)" : null,
+  precision && !el.precision ? "precision agriculture (cereals and rapeseed only)" : null,
+  intermediate && catchCrop ? "intermediate crop together with a catch crop" : null,
+  earlySowing && catchCrop ? "early sowing together with a catch crop" : null
+].filter(Boolean)
+notEligible.length ? html`<div class="warn" style="font-size:0.85rem">Not applied for this field: ${notEligible.join("; ")}.</div>` : html``
+```
+
+```{ojs}
+m = ({catchCrop, day: ccDate.getUTCDate(), month: ccDate.getUTCMonth() + 1,
+      intermediate: intermediate && el.intermediate && !catchCrop,
+      earlySowing: earlySowing && el.earlySowing && !catchCrop, precision: precision && el.precision})
 n = nu.nles5(x)
 u = nu.nuar(x, m)
 html`<div class="result-box">

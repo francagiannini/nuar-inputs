@@ -28,7 +28,7 @@ website:
       - href: open-issues.qmd
         text: Open issues
   page-footer:
-    center: "Research version for documentation. Not the official NUAR calculator."
+    center: "Research version for documentation. Not the official NUAR calculator. Built with AI assistance (Claude, Anthropic): see [About this site](index.qmd#about-this-site)."
 
 format:
   html:

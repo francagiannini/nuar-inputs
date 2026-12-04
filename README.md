@@ -42,6 +42,10 @@ Rscript tests/check_r.R # check the R mirror
 3. Under Settings → Pages, set the source to the `gh-pages` branch.
 4. After that, `.github/workflows/publish.yml` re-renders and publishes on every push to `main`.
 
+## AI disclaimer
+
+This site was compiled by Franca Giannini-Kurina with the assistance of an AI assistant: predominantly **Claude Opus 5.5** (Anthropic), used through a paid Claude subscription. The assistant was used to write the Quarto pages and the interactive code, and to cross-check the implementation against the NLES5 report, the NUAR memo and the original SAS output. All equations, parameter values and decisions were reviewed by the author, and the calculation is tested automatically against the original SAS run (see `tests/`). Responsibility for the content lies with the author.
+
 ## References
 
 - Børgesen et al. (2020). NLES5. DCA report 163, Aarhus University.

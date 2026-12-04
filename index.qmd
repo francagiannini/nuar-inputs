@@ -114,6 +114,10 @@ Inputs.table([
 
 The NLES5 calibration is that of the **original SAS run** (PredB4), recovered from its output: the site reproduces SAS `PUdvaskF` exactly. It is the Cal1 calibration, so μ, τ, β~MNCS~ and ρ differ from the final values printed in the NLES5 report (Børgesen et al. 2020, Table 3.2). Crop codes follow the same SAS coding, mistakes included. The four *E* values are marked as **preliminary** in the NUAR memo. See [Open issues](open-issues.qmd).
 
+## About this site {#about-this-site}
+
+This site was compiled by Franca Giannini-Kurina with the assistance of an AI assistant: predominantly **Claude Opus 5.5** (Anthropic), used through a paid Claude subscription. The assistant was used to write the Quarto pages and the interactive code, and to cross-check the implementation against the NLES5 report, the NUAR memo and the original SAS output. All equations, parameter values and decisions were reviewed by the author, and the calculation is tested automatically against the original SAS run (see the `tests` folder). Responsibility for the content lies with the author.
+
 ## References
 
 - Børgesen, C.D. et al. (2020). *NLES5 – An empirical model for predicting nitrate leaching from the root zone of agricultural land in Denmark.* DCA report 163, Aarhus University. [PDF](https://dcapub.au.dk/djfpublikation/djfpdf/aa_DCArapport163.pdf)
