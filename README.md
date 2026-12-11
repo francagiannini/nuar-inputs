@@ -1,6 +1,6 @@
 # NUAR: equation and inputs
 
-An interactive Quarto website that documents the NUAR leaching calculation. NUAR is the classical NLES5 (Cal2) base leaching multiplied by NUAR's relative measure effects. The site focuses on **how each input is defined and built**, and follows three observations from the NLES5 dataset all the way through.
+An interactive Quarto website that documents the NUAR leaching calculation. NUAR is the classical NLES5 base leaching multiplied by NUAR's relative measure effects. The site focuses on **how each input is defined and built**, and follows three observations from the NLES5 dataset all the way through.
 
 ⚠️ Research and documentation version. This is not the official NUAR calculator.
 
@@ -17,10 +17,11 @@ inputs/
   measures.qmd         NUAR relative effects, F_dato table
 examples.qmd           three worked examples, step by step
 calculator.qmd         full interactive calculator
-open-issues.qmd        discrepancies found and decisions to make
+glossary.qmd           Danish–English terms
+references.qmd         NLES5 and NUAR notes and reports
 js/nuar.js             single source of truth for the calculation (used by every page)
 R/nuar.R               R mirror of js/nuar.js
-data/toy_examples.csv  the three observations, from the original SAS run (Scenarier20190909B4.xls, PredB4)
+data/toy_examples.csv  three anonymised observations from the NLES5 data
 tests/check_js.mjs     JS vs dataset check (runs in CI)
 tests/check_r.R        R vs dataset + JS check
 ```
@@ -44,7 +45,7 @@ Rscript tests/check_r.R # check the R mirror
 
 ## AI disclaimer
 
-This site was compiled by Franca Giannini-Kurina with the assistance of an AI assistant: predominantly **Claude Opus 5.5** (Anthropic), used through a paid Claude subscription. The assistant was used to write the Quarto pages and the interactive code, and to cross-check the implementation against the NLES5 report, the NUAR memo and the original SAS output. All equations, parameter values and decisions were reviewed by the author, and the calculation is tested automatically against the original SAS run (see `tests/`). Responsibility for the content lies with the author.
+This site was compiled by Franca Giannini-Kurina with the assistance of an AI assistant: predominantly **Claude Opus 5.5** (Anthropic), used through a paid Claude subscription. The assistant was used to write the Quarto pages and the interactive code, and to cross-check the implementation against the NLES5 report, the NUAR memo and the original NLES5 calculation. All equations, parameter values and decisions were reviewed by the author, and the calculation is tested automatically against the original NLES5 calculation (see `tests/`). Responsibility for the content lies with the author.
 
 ## References
 

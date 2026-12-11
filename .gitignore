@@ -5,3 +5,6 @@
 
 **/*.quarto_ipynb
 README.html
+
+# Internal register (not published)
+_open-issues.qmd

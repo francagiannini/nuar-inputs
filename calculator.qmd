@@ -16,15 +16,15 @@ $$
 |---|---|---|---|
 | *Y* | Harvest year | year | [trend]{.term-Y} |
 | JB | Danish soil class (JB 1–7); JB 1 and 3 use the sandy percolation parameters | class | [percolation *P*]{.term-P} |
-| AAa | Percolation, April–August of the leaching year (SAS `d1`) | mm | [percolation *P*]{.term-P} |
-| AAb | Percolation, September–March of the leaching year (`d2 + d3`) | mm | [percolation *P*]{.term-P} |
-| APb | Percolation, September–March of the previous leaching year (`p2 + p3`) | mm | [percolation *P*]{.term-P} |
+| AAa | Percolation, April–August of the leaching year | mm | [percolation *P*]{.term-P} |
+| AAb | Percolation, September–March of the leaching year | mm | [percolation *P*]{.term-P} |
+| APb | Percolation, September–March of the previous leaching year | mm | [percolation *P*]{.term-P} |
 | CU | Clay content of the topsoil | % | [soil *S*]{.term-S} |
-| M | Main crop in the harvest year (SAS `Mau`) | code | [crop *C*]{.term-C} |
-| W | Winter cover after the main crop (`Vau`) | code | [crop *C*]{.term-C} |
-| MP | Main crop of the previous year (`Mfu`) | code | [crop *C*]{.term-C} |
-| WP | Winter cover after the previous main crop (`Vfu`) | code | [crop *C*]{.term-C} |
-| Vafgr_Kappa | Winter vegetation class: 1 = WC1 (θ = 1), 2 = WC2 (θ = 1.205) | class | [nitrogen θ*N*]{.term-N} |
+| M | Main crop in the harvest year (NLES5 report, Table 3.3) | code | [crop *C*]{.term-C} |
+| W | Winter cover after the main crop | code | [crop *C*]{.term-C} |
+| MP | Main crop of the previous year | code | [crop *C*]{.term-C} |
+| WP | Winter cover after the previous main crop | code | [crop *C*]{.term-C} |
+| WC | Winter vegetation class: WC1 (θ = 1) or WC2 (θ = 1.205) | class | [nitrogen θ*N*]{.term-N} |
 | NT | Total N in the topsoil, 0–25 cm | t N/ha | [nitrogen θ*N*]{.term-N} |
 | MNCS | Mineral N in spring of the harvest year: mineral fertiliser + mineral part of manure (≈ NH~4~-N) | kg N/ha | [nitrogen θ*N*]{.term-N} |
 | MNCA | Mineral N in autumn of the harvest year: mineral fertiliser + mineral part of manure | kg N/ha | [nitrogen θ*N*]{.term-N} |
@@ -79,7 +79,7 @@ viewof WP = sel("WP")
 ::: {.column width="33%"}
 #### [Nitrogen, θ*N*]{.term-N} (kg N/ha)
 ```{ojs}
-viewof Vafgr_Kappa = Inputs.radio(new Map([["1: WC1 (grass, grass-clover, beets, winter rape)", 1], ["2: WC2 (all other covers)", 2]]), {label: "Winter vegetation class (Vafgr_Kappa → θ)", value: start.Vafgr_Kappa})
+viewof Vafgr_Kappa = Inputs.radio(new Map([["1: WC1 (grass, grass-clover, beets, winter rape)", 1], ["2: WC2 (all other covers)", 2]]), {label: "Winter vegetation class (sets θ)", value: start.Vafgr_Kappa})
 rng = (k, max, step = 1, lab = k) => Inputs.range([0, max], {value: start[k], step, label: lab})
 viewof NT = rng("NT", 9, 0.05, "NT (t N/ha)")
 viewof MNCS = rng("MNCS", 500)
@@ -102,16 +102,16 @@ viewof G2 = rng("G2", 400)
 x = ({Y, jbnr, CU, AAa, AAb, APb, M, W, MP, WP, Vafgr_Kappa, NT, MNCS, MNCA, MNudb, M1, M2, F0, F1, F2, G0, G1, G2})
 el = nu.eligibility(x)
 viewof catchCrop = Inputs.toggle({label: "Catch crop", value: start.W === 4})
-viewof ccDate = Inputs.date({label: "Sowing/harvest date (later of)", value: "2001-08-20", min: "2001-08-01", max: "2001-10-31"})
+viewof ccDate = Inputs.date({label: "Establishment date (sowing, or main-crop harvest if undersown)", value: "2001-08-20", min: "2001-08-01", max: "2001-10-31"})
 viewof intermediate = Inputs.toggle({label: "Intermediate crop (winter cereal next)"})
-viewof earlySowing = Inputs.toggle({label: "Early sowing of winter cereal (W = 1 or 8)"})
+viewof earlySowing = Inputs.toggle({label: "Early sowing of winter cereal (W = 1 or 7)"})
 viewof precision = Inputs.toggle({label: "Precision agriculture"})
 ```
 
 ```{ojs}
 notEligible = [
-  intermediate && !el.intermediate ? "intermediate crop (needs winter cereal next, W = 1 or 8)" : null,
-  earlySowing && !el.earlySowing ? "early sowing (needs winter cereal next, W = 1 or 8)" : null,
+  intermediate && !el.intermediate ? "intermediate crop (needs winter cereal next, W = 1 or 7)" : null,
+  earlySowing && !el.earlySowing ? "early sowing (needs winter cereal next, W = 1 or 7)" : null,
   precision && !el.precision ? "precision agriculture (cereals and rapeseed only)" : null,
   intermediate && catchCrop ? "intermediate crop together with a catch crop" : null,
   earlySowing && catchCrop ? "early sowing together with a catch crop" : null
@@ -146,4 +146,4 @@ md`θ = ${u.base.theta} · P = ${u.base.P.toFixed(3)} · S = ${u.base.S.toFixed(
 :::
 ::::
 
-Inputs follow the definitions on the Inputs pages ([nitrogen](inputs/nitrogen.qmd), [crop](inputs/crop.qmd), [percolation](inputs/percolation.qmd), [soil](inputs/soil.qmd), [mitigation](inputs/measures.qmd)). With **Catch crop** on, the base is computed with the reference cover (W = 5, or W = 3 after maize/potato). Leave W at the value describing the cover *without* the catch crop, or at 4: either way it is replaced.
+Inputs follow the definitions on the Inputs pages ([nitrogen](inputs/nitrogen.qmd), [crop](inputs/crop.qmd), [percolation](inputs/percolation.qmd), [soil](inputs/soil.qmd), [mitigation](inputs/measures.qmd)). With **Catch crop** on, the base is computed with the reference cover (W = 5, or W = 3 after silage maize/potato, M8, or maize after grass, M11). Leave W at the value describing the cover *without* the catch crop, or at 4: either way it is replaced.

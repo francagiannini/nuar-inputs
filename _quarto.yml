@@ -25,8 +25,10 @@ website:
           - inputs/measures.qmd
       - href: calculator.qmd
         text: Calculator
-      - href: open-issues.qmd
-        text: Open issues
+      - href: glossary.qmd
+        text: Glossary
+      - href: references.qmd
+        text: References
   page-footer:
     center: "Research version for documentation. Not the official NUAR calculator."
 

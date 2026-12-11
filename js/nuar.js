@@ -6,7 +6,7 @@
 // recovered exactly from the SAS output columns and reproduce SAS `PUdvaskF` to machine precision.
 // They are the Cal1 calibration: mu, tau and beta_MNCS differ from the final values in the NLES5
 // report (Børgesen et al. 2020, DCA report 163, Table 3.2), which are kept in `reportParams`.
-// Crop codes and coefficients follow the same SAS coding, mistakes included (see open-issues.qmd).
+// Crop codes follow the NLES5 report's numbering (Table 3.3), with the definitions revised in Sørensen (2026).
 // NUAR relative effects: Eriksen et al. (2024) NUAR-slutnotat, 24 May 2024, eq. 4-8.
 
 export const params = {
@@ -31,17 +31,15 @@ export const params = {
     G12: 0.026498471    // organic part of manure N, mean of previous two years (G1+G2)/2
   },
 
-  // --- C term: SAS crop codes ---------------------------------------------
-  // M = Mau (main crop), W = Vau (winter cover after it), MP = Mfu (previous main crop),
-  // WP = Vfu (winter cover after the previous crop). Recovered exactly from SAS column `crop`.
-  M:   {1: 0, 2: -6.743777, 3: -7.279353, 4: -13.493467, 5: -17.478335, 6: -11.192361,
-       8: -0.640013, 9: 3.534393, 10: -7.319, 11: -1.248418, 12: 19.523585, 13: -6.229303, 14: -2.866408},
-  W:   {1: 0, 2: -2.055338, 3: -0.455749, 4: -15.959175, 5: -3.791829, 6: -14.596205, 8: -21.05974, 9: 0},
-  MP:  {1: 0, 2: 2.846605, 3: 0.664262, 4: 1.160019, 12: 4.049684},
-  WP:  {1: 0, 2: 9.704245, 3: 10.600907, 4: 9.354423, 5: 13.241062, 6: 5.482658, 7: -1.57209,
+  // --- C term: crop-sequence lookup, NLES5 report numbering (Børgesen et al. 2020, Table 3.3) ----
+  // M = main crop, W = winter cover after it, MP = previous main crop, WP = winter cover after the
+  // previous crop. Values are the calibration values (they round to Table 3.3).
+  M:  {1: 0, 2: -6.743777, 3: -7.279353, 4: -13.493467, 5: -17.478335, 6: -11.192361,
+       7: -0.640013, 8: 3.534393, 9: -7.319, 10: -1.248418, 11: 19.523585, 12: -6.229303, 13: -2.866408},
+  W:  {1: 0, 2: -2.055338, 3: -0.455749, 4: -15.959175, 5: -3.791829, 6: -14.596205, 7: -1.049, 8: -21.05974},
+  MP: {1: 0, 2: 2.846605, 3: 0.664262, 4: 1.160019},
+  WP: {1: 0, 2: 9.704245, 3: 10.600907, 4: 9.354423, 5: 13.241062, 6: 5.482658, 7: -1.57209,
        8: 7.412882, 9: 7.395795, 10: 10.975118},
-  // M10 and WP8 always occur together in the SAS data, so only their sum (0.093882) is identified;
-  // M10 takes the report's value (-7.319) and WP8 the rest (report: 7.413).
 
   // --- P term: percolation (mm) -----------------------------------------
   P: {
@@ -62,19 +60,21 @@ export const params = {
 };
 
 export const labels = {
-  // Names as in the coauthor dataset (V3), which uses the SAS code numbers; WP 8-10 and MP 4 from the report.
-  M: {1: "Winter cereal", 2: "Spring cereal", 3: "Grain legume–cereal mix", 4: "Grass and grass-clover",
-      5: "Grass for seed", 6: "Set-aside", 8: "Beet and hemp", 9: "Maize and potato",
-      10: "Winter oilseed rape", 11: "Winter cereal after grass", 12: "Maize after grass",
-      13: "Spring cereal after grass", 14: "Grain legume and spring oilseed rape"},
-  W: {1: "Winter cereal", 2: "Bare soil", 3: "Autumn cultivation", 4: "Cover crop",
-      5: "Weeds, volunteers", 6: "Winter oilseed rape, grass-clover", 8: "Winter cereal after grass (SAS coefficient = grass ploughed late)",
-      9: "Grass ploughed late autumn or winter (SAS coefficient 0)"},
-  MP: {1: "Winter cereal", 2: "Other crops than winter cereal and grass/grass-clover", 3: "Grass or grass-clover",
-       4: "Spring/winter crops after grass", 12: "Spring or winter crops after grass or grass-clover"},
-  WP: {1: "Winter cereal and winter oilseed rape", 2: "Bare soil", 3: "Grass-clover and winter oilseed rape",
-       4: "Cover crop", 5: "Grass for seed and set-aside", 6: "Beets and hemp", 7: "Bare soil after maize and potato",
-       8: "Winter oilseed rape", 9: "After grass-clover ploughed in spring", 10: "After grass-clover ploughed in autumn"}
+  // NLES5 report, Table 3.3. M10-M12, WP9 and WP10 follow the revised definitions in Sørensen (2026).
+  M: {1: "Winter cereal", 2: "Spring cereal", 3: "Grain-legume mixtures", 4: "Grass or grass-clover",
+      5: "Grass for seed", 6: "Set-aside", 7: "Sugar beet, fodder beet", 8: "Silage maize and potato",
+      9: "Winter oilseed rape", 10: "Winter cereal after forage grass/grass-clover or grass for seed",
+      11: "Maize after forage grass/grass-clover", 12: "Spring cereal after forage grass/grass-clover",
+      13: "Grain legumes and spring oilseed rape"},
+  W: {1: "Winter cereal", 2: "Bare soil", 3: "Autumn cultivation", 4: "Cover crops, undersown grass and set-aside",
+      5: "Weeds and volunteers", 6: "Grass and grass-clover", 7: "Winter cereal after grass",
+      8: "Grass ploughed late autumn or winter"},
+  MP: {1: "Winter cereal", 2: "Other crops than winter cereals and grass or grass-clover (incl. set-aside and grass for seed)",
+       3: "Grass or grass-clover", 4: "Spring or winter crops after grass or grass-clover"},
+  WP: {1: "Winter cereal", 2: "Bare soil", 3: "Grass-clover", 4: "Cover crops", 5: "Grass for seed and set-aside",
+       6: "Beets and hemp", 7: "Bare soil after maize or potatoes", 8: "Winter oilseed rape",
+       9: "Winter cereal after ploughing of forage grass or grass for seed",
+       10: "Forage grass ploughed before a spring-sown crop"}
 };
 
 // Table 1.7 of the NUAR memo (p. 19): F_dato from 9 Aug to 27 Oct, one value per day
@@ -152,12 +152,12 @@ export const reportParams = {
  * groups cannot occur on the same field in the same autumn.
  */
 export function eligibility(x, m = {}) {
-  const winterCerealNext = [1, 8].includes(+x.W);
+  const winterCerealNext = [1, 7].includes(+x.W);   // W1 winter cereal, W7 winter cereal after grass
   return {
     catchCrop: !(m.intermediate || m.earlySowing),
     intermediate: winterCerealNext && !m.catchCrop,  // oil radish / white mustard, then winter cereal
     earlySowing: winterCerealNext && !m.catchCrop,   // early-sown winter cereal
-    precision: [1, 2, 10, 11, 13].includes(+x.M)     // cereals and rapeseed (codes 3 and 14 unclear)
+    precision: [1, 2, 9, 10, 12].includes(+x.M)      // cereals and winter rape (codes 3 and 13 unclear)
   };
 }
 
@@ -173,7 +173,7 @@ export function nuar(x, m, p = params) {
   let xb = {...x};
   let Wref = null;
   if (m.catchCrop) {
-    Wref = (+x.M === 9 || +x.M === 12) ? 3 : 5;
+    Wref = (+x.M === 8 || +x.M === 11) ? 3 : 5;   // maize/potato (M8) and maize after grass (M11)
     xb.W = Wref;
   }
   const base = nles5(xb, p);
@@ -188,7 +188,7 @@ export function nuar(x, m, p = params) {
   if (additive < 0) warnings.push("Sum of relative effects exceeds 1 (memo sets no cap).");
   if (m.catchCrop && (m.intermediate || m.earlySowing))
     warnings.push("Catch crop (spring crop next) and intermediate crop / early sowing (winter cereal next) exclude each other.");
-  if (m.catchCrop && after7Sept(m.day, m.month) && ![9, 12].includes(+x.M))
+  if (m.catchCrop && after7Sept(m.day, m.month) && ![8, 11].includes(+x.M))
     warnings.push("After 7 Sept the date table is only meant for maize silage (memo p. 18-19).");
   return {base, Wref, F, rEEA, rEMA, rETS, rEPJ, additive, factor,
           L: base.L * factor, warnings, warning: warnings.length ? warnings.join(" ") : null};

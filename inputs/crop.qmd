@@ -16,8 +16,8 @@ The crop term is a sum of four lookups. Each describes one *season* of the two-y
 | **WP** | Autumn/winter cover after the previous main crop | What covered the soil last winter? |
 
 ::: {.callout-note}
-## Original SAS codes
-The codes and coefficients follow the **original SAS coding** (`Mau`, `Vau`, `Mfu`, `Vfu` in `Scenarier20190909B4.xls`), mistakes included. They are not the numbering in the NLES5 report: the report has no M 7 gap, and its W 7/W 8 are winter cereal after grass and grass ploughed late. The known mistakes are listed on [Open issues](../open-issues.qmd).
+## Codes used on this site
+The codes and coefficients follow the **NLES5 report** (Børgesen et al. 2020, Table 3.3). For the crops that follow grass (M10–M12) and the winter cover after ploughed grass (WP9, WP10), the site uses the **revised definitions in Sørensen (2026)**; see [Grass, set-aside and grass for seed](#grass-set-aside-and-grass-for-seed) below. How the official crop codes (*afgrødekoder*) are translated into these categories is described in Sørensen et al. (2025); see [References](../references.qmd).
 :::
 
 The reference level is 0 for all four: winter cereal as main crop, followed by winter cereal. A field with C < 0 leaches less than that reference *before* the nonlinear transformation.
@@ -27,7 +27,7 @@ The reference level is 0 for all four: winter cereal as main crop, followed by w
 In NLES5 a catch crop is coded as **W = 4** (C~W~ = −15.96). In NUAR the catch crop is **not** coded in W. The base is computed with the reference cover:
 
 - **W = 5** (weeds and volunteers) for most main crops
-- **W = 3** when the main crop is maize or potato (M = 9, 12). The NUAR memo calls this cover "bare soil after maize silage and potatoes"; in the SAS coding, W 3 is labelled "autumn cultivation"
+- **W = 3** when the main crop is silage maize or potato (M = 8) or maize after grass (M = 11). The NUAR memo calls this reference "bare soil after maize silage and potatoes"; in the NLES5 report, W 3 is labelled "autumn cultivation"
 
 The catch-crop effect is then applied as a relative reduction (see [Mitigation](measures.qmd)).
 :::
@@ -58,10 +58,37 @@ Inputs.table(tbl("WP"), {layout: "auto", format: {coefficient: v => String(v)}})
 ```
 :::
 
-All coefficients were recovered exactly from the SAS output column `crop`. Two notes:
+The coefficients are the calibration values; rounded to three decimals they are the values of Table 3.3 in the NLES5 report.
 
-- **M 10 and WP 8** (winter oilseed rape) always occur together in the data, so only their sum (0.094) is fixed by the SAS output. The split uses the report's values.
-- **W 9 is 0** in the SAS output, and W 8 has the report's coefficient for grass ploughed late (−21.06). See [Open issues](../open-issues.qmd).
+## Grass, set-aside and grass for seed {#grass-set-aside-and-grass-for-seed}
+
+A recheck of the NLES5 calibration data (Sørensen 2026) clarified how crop sequences with grass, set-aside (*brak*) and grass for seed (*frøgræs*) should be coded. The site follows these definitions.
+
+**Set-aside and grass for seed as previous crop are MP2**, not MP3 ("grass or grass-clover"). In the calibration they were coded as MP2, most often together with WP5. Because MP2 (2.847) is higher than MP3 (0.664), this gives higher leaching than the earlier MP3 interpretation. For grass for seed as previous crop, the winter cover after it can be grass for seed (WP5) or a newly sown winter crop (WP1 winter cereal, WP8 winter oilseed rape), and the choice matters: WP5 = 13.241 against WP1 = 0.
+
+**Winter cover after ploughed grass (WP9, WP10):**
+
+| Code | Definition (Sørensen 2026) | Previous crop (MP) | Main crop this year (M) |
+|---|---|---|---|
+| WP9 | Winter cereal sown right after ploughing forage grass or grass for seed | Forage grass (MP3) or grass for seed (MP2) | Always M10, winter cereal after grass |
+| WP10 | Forage grass ploughed before a spring-sown crop | Forage grass (MP3) | M12 spring cereal after grass, M11 maize after grass, or another spring-sown crop |
+
+"Forage grass" (*fodergræs*) means all grass and grass-clover except set-aside and grass for seed. The calibration data hold no information on the date the grass was ploughed.
+
+**Main crops after grass (M10–M12):**
+
+| Code | Use only when the previous crop is |
+|---|---|
+| M10, winter cereal after grass | forage grass/grass-clover **or grass for seed** |
+| M11, maize after grass | forage grass/grass-clover |
+| M12, spring cereal after grass | forage grass/grass-clover |
+
+After **set-aside**, none of the three applies, and after **grass for seed**, only M10 does. The largest effect is for maize after set-aside or grass for seed: it is coded M8 (3.534), not M11 (19.524).
+
+::: {.callout-note}
+## Set-aside versus unfertilised grass
+With these codes, permanent set-aside (M6 + W4 + MP2 + WP5 = −11.06) leaches more than permanent unfertilised grass (M4 + W6 + MP3 + WP3 = −16.82). Only 7 observations with set-aside as main crop were in the calibration, against 322 with grass and grass-clover, so set-aside could not be split by duration. Sørensen (2026) suggests considering whether multi-year set-aside should use the parameters of unfertilised grass.
+:::
 
 ## Build the crop term
 

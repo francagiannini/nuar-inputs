@@ -1,0 +1,71 @@
+---
+title: "Glossary"
+subtitle: "Danish terms used in NUAR and NLES5, in English"
+---
+
+The NUAR notes and the calculator use many Danish terms. This page gives the English term used on this site and a short explanation.
+
+## Regulation and models
+
+| Danish | English | Explanation |
+|---|---|---|
+| **NUAR** – *Ny Udledningsbaseret Arealregulering* | New emission-based land regulation | The new Danish regulation of nitrogen from agriculture, based on each field's calculated discharge to the coast. |
+| **NUAR-beregneren** | The NUAR calculator | The official tool that calculates root-zone nitrate leaching for each field. It is built on NLES5. |
+| **NLES5** | Nitrogen Leaching EStimator, version 5 | Empirical model that estimates annual nitrate leaching from the root zone from crops, nitrogen inputs, soil and percolation (Børgesen et al. 2020). |
+| *Udvaskning* | Leaching | Nitrate that leaves the root zone with percolating water, in kg N/ha per year. |
+| *Udledning (til kyst)* | Discharge (to the coast) | The part of the leached nitrogen that reaches the sea. |
+| *Retention* | Retention | Nitrogen removed on its way from the root zone to the coast. Udledning = udvaskning − retention. |
+| *Kvælstofretentionskort* | Nitrogen retention map | Map of retention used to go from leaching to discharge. |
+| *Udledningskvote* | Discharge quota | The amount of nitrogen a farm may discharge under NUAR. |
+| *Kvælstofkvote* | Nitrogen quota | The amount of fertiliser N a farm may apply. |
+| *Rådgivningsnotat* | Advisory note | Research-based note from Aarhus University (DCA) to a ministry or agency. |
+| **DCA** | Danish Centre for Food and Agriculture | The centre at Aarhus University that delivers the NUAR advisory notes. |
+| **SGAV** | Danish Agency for Green Land Conversion and Aquatic Environment | The agency that orders the notes and runs the regulation. |
+| *Fællesskema* | Single application | The annual form in which farmers report their fields and crops. |
+| *Sugeceller* | Suction cups | Ceramic cups in the soil used to sample soil water and measure nitrate leaching; the source of the measured leaching in the examples. |
+
+## Mitigation measures (*virkemidler*)
+
+| Danish | English | Explanation |
+|---|---|---|
+| *Virkemidler* | Mitigation measures | Practices that reduce leaching. In NUAR their effect is a **relative reduction** of the base leaching; see [Mitigation](inputs/measures.qmd). |
+| *Efterafgrøde* | Catch crop | A crop sown in or after the main crop to take up nitrogen in autumn and winter. Relative effect *E*~EA~ = 0.45 at 20 August. |
+| *F*~dato~ | Date factor | Scales the catch-crop effect by its establishment date: the catch crop's sowing date, or the main crop's harvest date for an undersown catch crop. 1.00 on 20 August, lower later. |
+| *Kvælstoffikserende efterafgrøde* | N-fixing catch crop | A catch crop with legumes. Same leaching effect, larger residual N effect. |
+| *Mellemafgrøde* | Intermediate crop | A short crop (e.g. oil radish, white mustard) grown between harvest and the sowing of winter cereal. *E*~MA~ = 0.20. |
+| *Tidlig såning af vintersæd* | Early sowing of winter cereal | Sowing winter cereal earlier so it takes up more nitrogen before winter. *E*~TS~ = 0.20. |
+| *Præcisionsjordbrug* | Precision agriculture | Site-specific fertilisation in cereals and rapeseed. *E*~PJ~ = 0.04. |
+| *Eftervirkning* | Residual N effect | Nitrogen from an incorporated catch crop that becomes available to the next crop; see [Mitigation](inputs/measures.qmd#residual-n-effect-of-the-catch-crop-eftervirkning). |
+| *Minivådområde* | Mini-wetland | Small constructed wetland that removes nitrogen from drainage water. |
+
+## Crops and crop sequence
+
+| Danish | English | Explanation |
+|---|---|---|
+| *Afgrødekode* | Crop code | Official code for each crop in the single application; translated into NLES5 crop categories (Sørensen et al. 2025). |
+| *Hovedafgrøde* | Main crop | The crop harvested in the harvest year: code **M**. |
+| *Forfrugt* | Previous crop | The main crop of the year before: code **MP**. |
+| *Vinterplantedække* | Winter vegetation cover | What covers the soil over winter: **W** after the main crop, **WP** after the previous crop. |
+| *Vintersæd* / *vårsæd* | Winter cereal / spring cereal | Cereals sown in autumn / in spring. |
+| *Vinterhvede*, *vårbyg* | Winter wheat, spring barley | The most common cereals. |
+| *Vinterraps* | Winter oilseed rape | |
+| *Majshelsæd* | Silage maize | |
+| *Kløvergræs* | Grass-clover | |
+| *Fodergræs* | Forage grass | All grass and grass-clover except set-aside and grass for seed. |
+| *Frøgræs* | Grass for seed | Grass grown for seed production. |
+| *Brak*, *slåningsbrak* | Set-aside, mown set-aside | Land taken out of production. |
+| *Ompløjning* | Ploughing in (of grass) | Ploughing a grass field before the next crop. |
+
+## Soil, water and nitrogen
+
+| Danish | English | Explanation |
+|---|---|---|
+| *JB-nummer* | Danish soil class (JB 1–12) | Classification by texture. In NLES5, JB 1 and 3 count as sandy soils. |
+| *Lerindhold* | Clay content | % clay in the topsoil (0–25 cm). |
+| *Perkolation* | Percolation | Water moving down below the root zone, in mm. |
+| *Afstrømning* | Runoff | Water leaving the field by drains or groundwater. |
+| *Handelsgødning* | Mineral fertiliser | |
+| *Husdyrgødning* | Manure | Split into a mineral part and an organic part; see [Nitrogen](inputs/nitrogen.qmd). |
+| *Ammonium-N* (NH~4~-N) | Ammonium N | Usually taken as the mineral part of manure. |
+| *Kvælstoffiksering* | Nitrogen fixation | Nitrogen taken from the air by legumes. |
+| *Afgræsning*, *græssende dyr* | Grazing, grazing animals | Nitrogen deposited on the field by animals. |

@@ -1,7 +1,7 @@
 # NUAR = classical NLES5 base leaching x relative measure effects.
 # R mirror of js/nuar.js (same parameter values; keep the two in sync).
 # NLES5 calibration: original SAS run PredB4, recovered exactly from its output.
-# Crop codes: ORIGINAL SAS coding (Scenarier20190909B4.xls: Mau/Vau/Mfu/Vfu), mistakes included.
+# Crop codes: NLES5 report numbering (Table 3.3), definitions revised in Sørensen (2026).
 # NUAR: Eriksen et al. (2024) NUAR-slutnotat, eq. 4-8.
 
 nles5_params <- list(
@@ -10,9 +10,9 @@ nles5_params <- list(
   theta1 = 1, theta2 = 1.205143909,                          # by Vafgr_Kappa (1 = WC1, 2 = WC2)
   beta = c(NT = 0.456792604, MNCS = 0.029126653, MNCA = 0.157043718, MNudb = 0.038245009,
            M12 = 0.026498471, F0 = 0.016313998, F12 = 0.013746287, G0 = 0.014098889, G12 = 0.026498471),
-  M = c(`1` = 0, `2` = -6.743777, `3` = -7.279353, `4` = -13.493467, `5` = -17.478335, `6` = -11.192361, `8` = -0.640013, `9` = 3.534393, `10` = -7.319, `11` = -1.248418, `12` = 19.523585, `13` = -6.229303, `14` = -2.866408),
-  W = c(`1` = 0, `2` = -2.055338, `3` = -0.455749, `4` = -15.959175, `5` = -3.791829, `6` = -14.596205, `8` = -21.05974, `9` = 0),
-  MP = c(`1` = 0, `2` = 2.846605, `3` = 0.664262, `4` = 1.160019, `12` = 4.049684),
+  M = c(`1` = 0, `2` = -6.743777, `3` = -7.279353, `4` = -13.493467, `5` = -17.478335, `6` = -11.192361, `7` = -0.640013, `8` = 3.534393, `9` = -7.319, `10` = -1.248418, `11` = 19.523585, `12` = -6.229303, `13` = -2.866408),
+  W = c(`1` = 0, `2` = -2.055338, `3` = -0.455749, `4` = -15.959175, `5` = -3.791829, `6` = -14.596205, `7` = -1.049, `8` = -21.05974),
+  MP = c(`1` = 0, `2` = 2.846605, `3` = 0.664262, `4` = 1.160019),
   WP = c(`1` = 0, `2` = 9.704245, `3` = 10.600907, `4` = 9.354423, `5` = 13.241062, `6` = 5.482658, `7` = -1.57209, `8` = 7.412882, `9` = 7.395795, `10` = 10.975118),
   # full precision recovered from SAS `Drain`
   P_sandy = c(d1 = 0.001193876, d2 = 0.001107434, n2 = 0.000855805),   # JB1, JB3
@@ -74,20 +74,20 @@ nles5 <- function(x, p = nles5_params) {
 }
 
 # Eligibility (memo p. 17-21): intermediate crop and early sowing need winter cereal next
-# (W = 1 or 8) and exclude a catch crop; precision farming only for cereals and rapeseed.
+# (W = 1 or 7) and exclude a catch crop; precision farming only for cereals and rapeseed.
 eligibility <- function(x, m = list()) {
-  wc_next <- x$W %in% c(1, 8)
+  wc_next <- x$W %in% c(1, 7)
   list(catchCrop = !(isTRUE(m$intermediate) || isTRUE(m$earlySowing)),
        intermediate = wc_next && !isTRUE(m$catchCrop),
        earlySowing = wc_next && !isTRUE(m$catchCrop),
-       precision = x$M %in% c(1, 2, 10, 11, 13))
+       precision = x$M %in% c(1, 2, 9, 10, 12))
 }
 
 # m: list(catchCrop, day, month, intermediate, earlySowing, precision)
 nuar <- function(x, m, p = nles5_params) {
   flag <- function(k) isTRUE(m[[k]])
   xb <- x
-  if (flag("catchCrop")) xb$W <- if (x$M %in% c(9, 12)) 3 else 5
+  if (flag("catchCrop")) xb$W <- if (x$M %in% c(8, 11)) 3 else 5
   base <- nles5(xb, p)
   F <- if (flag("catchCrop")) fdato(m$day, m$month) else 0
   additive <- 1 - p$EEA * F - p$EMA * flag("intermediate") - p$ETS * flag("earlySowing")
@@ -96,7 +96,7 @@ nuar <- function(x, m, p = nles5_params) {
   if (additive < 0) warnings <- c(warnings, "Sum of relative effects exceeds 1 (memo sets no cap).")
   if (flag("catchCrop") && (flag("intermediate") || flag("earlySowing")))
     warnings <- c(warnings, "Catch crop and intermediate crop / early sowing exclude each other.")
-  if (flag("catchCrop") && (m$month > 9 || (m$month == 9 && m$day > 7)) && !(x$M %in% c(9, 12)))
+  if (flag("catchCrop") && (m$month > 9 || (m$month == 9 && m$day > 7)) && !(x$M %in% c(8, 11)))
     warnings <- c(warnings, "After 7 Sept the date table is only meant for maize silage (memo p. 18-19).")
   if (length(warnings)) warning(paste(warnings, collapse = " "))
   list(base = base, Wref = xb$W, F = F, additive = additive, factor = factor,

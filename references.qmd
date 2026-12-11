@@ -1,0 +1,74 @@
+---
+title: "NLES5 and NUAR references"
+subtitle: "Reports, advisory notes and background on the model behind the NUAR calculator"
+---
+
+DCA collects the advisory notes on the new nitrogen calculator on its page **[Ny kvælstofberegner](https://dca.au.dk/vidensdeling/ny-kvaelstofberegner)**. Not every NUAR-related note is listed there yet, so this page gathers what we have found, grouped by topic. Links go to the notes in AU's publication database (Pure) or to the PDF.
+
+Most notes are *rådgivningsnotater* (advisory notes) from DCA – Nationalt Center for Fødevarer og Jordbrug, Aarhus University, written for the Danish Agency for Green Land Conversion and Aquatic Environment (SGAV). Dates are delivery dates where known.
+
+::: {.callout-note}
+## Incomplete entries
+Entries marked † could not yet be checked against the note itself; their title is given as described on the DCA page, in English. They will be completed with the exact Danish title and authors.
+:::
+
+## The models
+
+- Børgesen, C.D., Sørensen, P., Blicher-Mathiesen, G., Kristensen, M.K., Pullens, J.W.M., Zhao, J. & Olesen, J.E. (2020). *NLES5 – An empirical model for predicting nitrate leaching from the root zone of agricultural land in Denmark.* DCA report 163, Aarhus University. [PDF](https://dcapub.au.dk/djfpublikation/djfpdf/aa_DCArapport163.pdf)
+- Børgesen, C.D. et al. (2022). NLES5 – An empirical model for estimating nitrate leaching from the root zone of agricultural land. *European Journal of Agronomy* 134, 126465. [doi:10.1016/j.eja.2022.126465](https://doi.org/10.1016/j.eja.2022.126465)
+- Eriksen, J. (ed.), Ørum, J.E., Hvid, S.K., Olsen, J.V., Hansen, E.M., Larsen, S.U., Giannini-Kurina, F. & Thomsen, I.K. (2024). *Ny Udledningsbaseret Arealregulering for kvælstof (NUAR) – analyse af metode, kvotetildelingsmodeller og omkostninger.* Delivered 24.05.2024. [PDF](https://pure.au.dk/ws/portalfiles/portal/379114234/NUAR-slutnotat_24._maj_2024.pdf)
+
+## Crop parameterisation and crop codes
+
+- Sørensen, P., Børgesen, C.D., Larsen, S.U., Jørgensen, U., Rasmussen, J., Kristensen, H.L. & Værbak, S. (2025). *Afgrødeparametrisering i NUAR-beregneren.* Delivered 02.05.2025, revised 12.09.2025. Translates the official crop codes (*afgrødekoder*) into NLES5 crop categories. [Pure](https://pure.au.dk/portal/da/publications/afgr%C3%B8deparametrisering-i-nuar-beregneren/) · [PDF](https://pure.au.dk/portal/files/436147256/Levering_Afgr_deparametrisering_i_NUAR-beregneren_REVIDERET_120925.pdf)
+- Sørensen, P. (2026). *Afklaring af forfrugt parameterværdier for brak og frøgræs samt beskrivelse af parameterværdierne WP9, WP10, M10, M11 og M12 i NUAR.* Delivered 05.11.2026. Used on the [Crop sequence](inputs/crop.qmd) page.
+- *Afklaringer omkring afgrøder i NUAR-beregneren* (2025). [Pure](https://pure.au.dk/portal/da/publications/afklaringer-omkring-afgr%C3%B8der-i-nuar-beregneren/) †
+- Update of the crop parameterisation and other clarifications on crops in NUAR (2026). [Pure](https://pure.au.dk/portal/da/publications/opdatering-af-afgr%C3%B8deparametrisering-samt-%C3%B8vrige-afklaringer-omkr/) †
+
+## Nitrogen inputs
+
+- Sørensen, P. & Børgesen, C.D. (2025). *Håndtering af kvælstof i NUAR-beregneren.* Delivered 11.04.2025. [Pure](https://pure.au.dk/portal/da/publications/h%C3%A5ndtering-af-kv%C3%A6lstof-i-nuar-beregneren/) · [PDF](https://pure.au.dk/portal/files/424929865/Levering_H_ndtering_af_N_i_NUAR.pdf)
+- Sørensen, P. (2026). *Opfølgende spørgsmål omkring ammonium-andele i gødninger i NUAR.* Delivered 03.02.2026. [Pure](https://pure.au.dk/portal/da/publications/opf%C3%B8lgende-sp%C3%B8rgsm%C3%A5l-omkring-ammonium-andele-i-g%C3%B8dninger-i-nuar/) · [PDF](https://pure.au.dk/portal/files/455561063/Andre_g_dninger_i_NUAR_2026_levering.pdf)
+- *Korrektion af visse gødningstyper i NUAR-beregneren* (2026). [Pure](https://pure.au.dk/portal/da/publications/korrektion-af-visse-g%C3%B8dningstyper-i-nuar-beregneren/) †
+- Eriksen, J., Jensen, J.L., Martins, J.T., Sørensen, P., Hutchings, N. & Rasmussen, J. (2026). *Kvælstoffiksering i NUAR-beregneren.* Delivered 11.06.2026. [Pure](https://pure.au.dk/portal/da/publications/kv%C3%A6lstoffiksering-i-nuar-beregneren/) · [PDF](https://pure.au.dk/portal/files/466441875/Levering_Kv_lstoffiksering_i_NUAR-beregneren_11062026.pdf)
+- *Håndtering af græssende dyr i NUAR* (2025). [Pure](https://pure.au.dk/portal/da/publications/h%C3%A5ndtering-af-gr%C3%A6ssende-dyr-i-nuar/) †
+
+## Soil, runoff and percolation
+
+- Børgesen, C.D. (2025). *Leverance af afstrømningsdata til NUAR modelberegneren.* Delivered 11.02.2025. [Pure](https://pure.au.dk/portal/da/publications/leverance-af-afstr%C3%B8mningsdata-til-nuar-modelberegneren/) · [PDF](https://pure.au.dk/portal/files/420203089/Notat_Afstr_mningsdata_1102_2025.pdf)
+- Børgesen, C.D., Bach, E.O., Greve, M.B. & Gomes, L. (2026). *Parameterværdier for afstrømning, jordens ler- og organiske N indhold i overjorden til NUAR modelberegneren.* Delivered 03.08.2026. [Pure](https://pure.au.dk/portal/da/publications/parameterv%C3%A6rdier-for-afstr%C3%B8mning-jordens-ler-og-organiske-n-indho/) · [PDF](https://pure.au.dk/portal/files/471797117/Levering_Parameterv_rdier_for_afstr_mning_03082026.pdf)
+- Thorsen, M. (2026). *Perkolation fra græs til differentiering af kvælstofeffekt af virkemidler.* Delivered 15.05.2026. [Pure](https://pure.au.dk/portal/da/publications/perkolation-fra-gr%C3%A6s-til-differentiering-af-kv%C3%A6lstofeffekt-af-vir/) · [PDF](https://pure.au.dk/portal/files/463602323/Levering_Perkolationsdata_15052026.pdf)
+
+## Mitigation measures (*virkemidler*)
+
+- Rolighed, J., Thers, H., Larsen, S.U., Blicher-Mathiesen, G. & Eriksen, J. (2025). *Differentieret effekt af kvælstofvirkemidler.* Completed 25.06.2025; revised version 2026. [Pure](https://pure.au.dk/portal/da/publications/differentieret-effekt-af-kv%C3%A6lstofvirkemidler/) · [PDF](https://pure.au.dk/portal/files/455508758/DCA_Levering_Diff_effekt_kv_lstofvirkemidler_270326_REVISION_2.pdf)
+- Handling of set-aside (mown set-aside) after catch crops in the NUAR calculator (2026). [Pure](https://pure.au.dk/portal/da/publications/h%C3%A5ndtering-af-brak-sl%C3%A5ningsbrak-efter-efterafgr%C3%B8der-i-nuar-beregn/) †
+- First-year results of the FLEKS trial on flexible destruction of catch crops, 2024–25 (2025). [Pure](https://pure.au.dk/portal/da/publications/f%C3%B8rste-%C3%A5rs-resultater-af-fleks-fors%C3%B8g-om-fleksibel-destruktion-af/) †
+- Assessment of ribwort plantain and caraway as permitted catch-crop species (2025). [Pure](https://pure.au.dk/portal/da/publications/vurdering-af-lancet-vejbred-og-kommen-som-tilladte-efterafgr%C3%B8dear/) †
+
+## Behaviour of the calculator
+
+- Giannini-Kurina, F., Larsen, S.U. & Eriksen, J. (2025). *Sensitivity Analysis of the NLES5 Model for the NUAR Calculator.* Delivered 18.06.2025. [Pure](https://pure.au.dk/portal/da/publications/sensitivity-analysis-of-the-nles5-model-for-the-nuar-calculator/) · [PDF](https://pure.au.dk/portal/files/430525174/Levering_F_lsomhedsanalyseNUAR_DCA_180625.pdf)
+- Giannini-Kurina, F. & Pullens, J.W.M. (2026). *Sensitivity of clay content and soil type category in the NUAR calculator.* Delivered 30.03.2026. [Pure](https://pure.au.dk/portal/da/publications/sensitivity-of-clay-content-and-soil-type-category-in-the-nuar-ca/) · [PDF](https://pure.au.dk/portal/files/455513295/Levering_SensSoilNUAR_30.03.2026.pdf)
+- Børgesen, C.D., Bach, E.O., Uldall-Jessen, L., Greve, M.B. & Gomes, L. (2026). *Nitratudvaskning beregnet med NUAR for arealer dyrket med vårbyg med efterafgrøde og vinterhvede.* Delivered 03.08.2026. [Pure](https://pure.au.dk/portal/da/publications/nitratudvaskning-beregnet-med-nuar-for-arealer-dyrket-med-v%C3%A5rbyg-/) · [PDF](https://pure.au.dk/portal/files/471797608/Levering_Nitratudvaskningen_for_Vinterhvede_og_v_rbyg_med_efterafgr_de_03.08.2026.pdf)
+
+## Retention and mini-wetlands
+
+These notes concern the step from root-zone leaching to discharge at the coast, which is outside this site.
+
+- Description of the nitrogen retention map, version 2025 (2025). [Pure](https://pure.au.dk/portal/da/publications/beskrivelse-af-kv%C3%A6lstofretentionskort-version-2025-til-anvendelse/) †
+- Børgesen, C.D., Bach, E.O. & Iversen, B.V. (2026). Nitrate leaching and discharge to the sea calculated for small catchments, for screening the nitrogen effect of mini-wetlands. Delivered 06.07.2026. [Pure](https://pure.au.dk/portal/da/publications/nitratudvaskning-og-udledning-til-havet-beregnet-p%C3%A5-sm%C3%A5-oplande-t/) · [PDF](https://pure.au.dk/portal/files/469280661/Levering_Neffekt_beregningsmodel_Miniv_domr_deordning.pdf)
+- Maintenance of mini-wetlands over time (2025). [Pure](https://pure.au.dk/portal/en/publications/vedligeholdelse-af-miniv%C3%A5domr%C3%A5der-over-tid/) †
+- Potential for further development of mini-wetlands with filter matrices (2025). [Pure](https://pure.au.dk/portal/en/publications/potentialet-for-videreudvikling-af-miniv%C3%A5domr%C3%A5der-med-filtermatri/) †
+- Update of the potential map for the mini-wetland scheme (2024). [Pure](https://pure.au.dk/portal/da/publications/opdatering-af-miniv%C3%A5domr%C3%A5deordningens-potentialekort/) †
+
+## Background and explainers (DCA)
+
+- *NLES5 – baggrunden for NUAR* (revised 21.10.2026). [Web page](https://dca.au.dk/vidensdeling/ny-kvaelstofregulering/nles5-baggrunden-for-nuar)
+- *Fra mark til kyst: Sådan indgår NUAR i den nye kvælstofregulering.* [Web page](https://dca.au.dk/aktuelt/nyheder/vis/artikel/fra-mark-til-kyst-saadan-indgaar-nuar-i-den-nye-kvaelstofregulering)
+- *Beregningsværktøj bidrager til ny kvælstofregulering* (interview). [Web page](https://dca.au.dk/aktuelt/nyheder/vis/artikel/beregningsvaerktoej-bidrager-til-ny-kvaelstofregulering)
+- *Nyt projekt på 16 mio. skal hjælpe landbruget i den nye kvælstofregulering* (news). [Web page](https://dca.au.dk/aktuelt/nyheder/vis/artikel/nyt-projekt-paa-16-mio-skal-hjaelpe-landbruget-i-den-nye-kvaelstofregulering)
+
+## Other
+
+- SEGES Innovation (2026). *Beregning af kvælstofudvaskning i majs efter kløvergræs med NUAR-beregneren.* Note of 22 January 2026. [PDF](https://www.landbrugsinfo.dk/-/media/landbrugsinfo/public/d/9/2/beregning_kvalstofudvaskning_majs.pdf)

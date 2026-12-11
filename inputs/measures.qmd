@@ -11,7 +11,7 @@ These terms are what turn NLES5 into NUAR (Eriksen et al. 2024, eq. 4–8, p. 17
 
 | Measure | Symbol | Value | Applies to | NLES5 reference for the base | How to build the input |
 |---|---|---|---|---|---|
-| Catch crop (efterafgrøde), incl. N-fixing | *E*~EA~ | 0.45 | Any main crop followed by a **spring crop** | W = 5 (weeds/volunteers); W = 3 after maize silage or potato | Yes/no, plus the **later of sowing date and main-crop harvest date** → *F*~dato~ |
+| Catch crop (efterafgrøde), incl. N-fixing | *E*~EA~ | 0.45 | Any main crop followed by a **spring crop** | W = 5 (weeds/volunteers); W = 3 after maize silage or potato | Yes/no, plus the **establishment date** → *F*~dato~: the catch crop's sowing date, or the main crop's harvest date for an undersown catch crop |
 | Date factor | *F*~dato~ | 1.16 → 0.01 | With a catch crop | – | Table 1.7 (below). 1.00 on 20 Aug |
 | Intermediate crop (mellemafgrøde) | *E*~MA~ | 0.20 | Oil radish or white mustard (sown 20 July), or seed grass, followed by **winter cereal** | Winter cereal sown at normal time (W = 1) | Yes/no. No date differentiation |
 | Early sowing of winter cereal | *E*~TS~ | 0.20 | Winter cereal as the following crop | Winter cereal sown at normal time (W = 1) | Yes/no |
@@ -36,7 +36,7 @@ Leaving W = 4 *and* applying *E*~EA~ counts the catch crop twice.
 ```{ojs}
 nu = import(new URL("../js/nuar.js", document.baseURI).href)
 dates = d3.range(0, 80).map(i => { const d = new Date(2001, 7, 9 + i); return {date: d, F: nu.fdato(d.getDate(), d.getMonth() + 1)}; })
-viewof pick = Inputs.date({label: "Sowing / harvest date", value: "2001-08-20", min: "2001-08-01", max: "2001-10-31"})
+viewof pick = Inputs.date({label: "Establishment date", value: "2001-08-20", min: "2001-08-01", max: "2001-10-31"})
 Fsel = nu.fdato(pick.getUTCDate(), pick.getUTCMonth() + 1)
 html`<div class="result-box">F<sub>dato</sub> = <span class="big">${Fsel.toFixed(2)}</span> → effective catch-crop reduction E<sub>EA</sub>·F = <b>${(100 * 0.45 * Fsel).toFixed(1)} %</b></div>`
 ```
@@ -55,7 +55,7 @@ The default is a catch crop established, or a main crop harvested, by **20 Aug**
 ## Not (yet) in the formula
 
 - **Residual N effect of the catch crop (*eftervirkning*)**: see the section below.
-- **Seed grass continuing as a catch crop**: the reference is "grass and clover-grass ploughed late autumn or winter", coded W = 8 in the memo. In the dataset that description is W = 9. Not implemented yet.
+- **Seed grass continuing as a catch crop**: the reference is "grass and clover-grass ploughed late autumn or winter", W = 8 in the NLES5 report and the memo. Not implemented yet.
 - **Potatoes** are moved to the spring cereal group in NUAR. **Maize silage** gets adjusted parameters, so a catch crop after maize does not increase leaching. Both changes are preliminary and not included here, since this site uses the classical NLES5 crop codes.
 
 ## Residual N effect of the catch crop (*eftervirkning*) {#residual-n-effect-of-the-catch-crop-eftervirkning}
