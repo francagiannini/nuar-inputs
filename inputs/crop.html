@@ -201,8 +201,12 @@ window.Quarto = {
 <span class="menu-text">Calculator</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../open-issues.html"> 
-<span class="menu-text">Open issues</span></a>
+    <a class="nav-link" href="../glossary.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../references.html"> 
+<span class="menu-text">References</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -222,6 +226,7 @@ window.Quarto = {
    
   <ul>
   <li><a href="#lookup-tables" id="toc-lookup-tables" class="nav-link active" data-scroll-target="#lookup-tables">Lookup tables</a></li>
+  <li><a href="#grass-set-aside-and-grass-for-seed" id="toc-grass-set-aside-and-grass-for-seed" class="nav-link" data-scroll-target="#grass-set-aside-and-grass-for-seed">Grass, set-aside and grass for seed</a></li>
   <li><a href="#build-the-crop-term" id="toc-build-the-crop-term" class="nav-link" data-scroll-target="#build-the-crop-term">Build the crop term</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/francagiannini/nuar-inputs/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
@@ -294,11 +299,11 @@ C = C_M + C_W + C_{MP} + C_{WP}
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Original SAS codes
+<span class="screen-reader-only">Note</span>Codes used on this site
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The codes and coefficients follow the <strong>original SAS coding</strong> (<code>Mau</code>, <code>Vau</code>, <code>Mfu</code>, <code>Vfu</code> in <code>Scenarier20190909B4.xls</code>), mistakes included. They are not the numbering in the NLES5 report: the report has no M 7 gap, and its W 7/W 8 are winter cereal after grass and grass ploughed late. The known mistakes are listed on <a href="../open-issues.html">Open issues</a>.</p>
+<p>The codes and coefficients follow the <strong>NLES5 report</strong> (Børgesen et al.&nbsp;2020, Table 3.3). For the crops that follow grass (M10–M12) and the winter cover after ploughed grass (WP9, WP10), the site uses the <strong>revised definitions in Sørensen (2026)</strong>; see <a href="#grass-set-aside-and-grass-for-seed">Grass, set-aside and grass for seed</a> below. How the official crop codes (<em>afgrødekoder</em>) are translated into these categories is described in Sørensen et al.&nbsp;(2025); see <a href="../references.html">References</a>.</p>
 </div>
 </div>
 <p>The reference level is 0 for all four: winter cereal as main crop, followed by winter cereal. A field with C &lt; 0 leaches less than that reference <em>before</em> the nonlinear transformation.</p>
@@ -315,7 +320,7 @@ C = C_M + C_W + C_{MP} + C_{WP}
 <p>In NLES5 a catch crop is coded as <strong>W = 4</strong> (C<sub>W</sub> = −15.96). In NUAR the catch crop is <strong>not</strong> coded in W. The base is computed with the reference cover:</p>
 <ul>
 <li><strong>W = 5</strong> (weeds and volunteers) for most main crops</li>
-<li><strong>W = 3</strong> when the main crop is maize or potato (M = 9, 12). The NUAR memo calls this cover “bare soil after maize silage and potatoes”; in the SAS coding, W 3 is labelled “autumn cultivation”</li>
+<li><strong>W = 3</strong> when the main crop is silage maize or potato (M = 8) or maize after grass (M = 11). The NUAR memo calls this reference “bare soil after maize silage and potatoes”; in the NLES5 report, W 3 is labelled “autumn cultivation”</li>
 </ul>
 <p>The catch-crop effect is then applied as a relative reduction (see <a href="../inputs/measures.html">Mitigation</a>).</p>
 </div>
@@ -400,21 +405,95 @@ C = C_M + C_W + C_{MP} + C_{WP}
 </div>
 </div>
 </div>
-<p>All coefficients were recovered exactly from the SAS output column <code>crop</code>. Two notes:</p>
-<ul>
-<li><strong>M 10 and WP 8</strong> (winter oilseed rape) always occur together in the data, so only their sum (0.094) is fixed by the SAS output. The split uses the report’s values.</li>
-<li><strong>W 9 is 0</strong> in the SAS output, and W 8 has the report’s coefficient for grass ploughed late (−21.06). See <a href="../open-issues.html">Open issues</a>.</li>
-</ul>
+<p>The coefficients are the calibration values; rounded to three decimals they are the values of Table 3.3 in the NLES5 report.</p>
+</section>
+<section id="grass-set-aside-and-grass-for-seed" class="level2">
+<h2 class="anchored" data-anchor-id="grass-set-aside-and-grass-for-seed">Grass, set-aside and grass for seed</h2>
+<p>A recheck of the NLES5 calibration data (Sørensen 2026) clarified how crop sequences with grass, set-aside (<em>brak</em>) and grass for seed (<em>frøgræs</em>) should be coded. The site follows these definitions.</p>
+<p><strong>Set-aside and grass for seed as previous crop are MP2</strong>, not MP3 (“grass or grass-clover”). In the calibration they were coded as MP2, most often together with WP5. Because MP2 (2.847) is higher than MP3 (0.664), this gives higher leaching than the earlier MP3 interpretation. For grass for seed as previous crop, the winter cover after it can be grass for seed (WP5) or a newly sown winter crop (WP1 winter cereal, WP8 winter oilseed rape), and the choice matters: WP5 = 13.241 against WP1 = 0.</p>
+<p><strong>Winter cover after ploughed grass (WP9, WP10):</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Definition (Sørensen 2026)</th>
+<th>Previous crop (MP)</th>
+<th>Main crop this year (M)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>WP9</td>
+<td>Winter cereal sown right after ploughing forage grass or grass for seed</td>
+<td>Forage grass (MP3) or grass for seed (MP2)</td>
+<td>Always M10, winter cereal after grass</td>
+</tr>
+<tr class="even">
+<td>WP10</td>
+<td>Forage grass ploughed before a spring-sown crop</td>
+<td>Forage grass (MP3)</td>
+<td>M12 spring cereal after grass, M11 maize after grass, or another spring-sown crop</td>
+</tr>
+</tbody>
+</table>
+<p>“Forage grass” (<em>fodergræs</em>) means all grass and grass-clover except set-aside and grass for seed. The calibration data hold no information on the date the grass was ploughed.</p>
+<p><strong>Main crops after grass (M10–M12):</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Use only when the previous crop is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M10, winter cereal after grass</td>
+<td>forage grass/grass-clover <strong>or grass for seed</strong></td>
+</tr>
+<tr class="even">
+<td>M11, maize after grass</td>
+<td>forage grass/grass-clover</td>
+</tr>
+<tr class="odd">
+<td>M12, spring cereal after grass</td>
+<td>forage grass/grass-clover</td>
+</tr>
+</tbody>
+</table>
+<p>After <strong>set-aside</strong>, none of the three applies, and after <strong>grass for seed</strong>, only M10 does. The largest effect is for maize after set-aside or grass for seed: it is coded M8 (3.534), not M11 (19.524).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Set-aside versus unfertilised grass
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>With these codes, permanent set-aside (M6 + W4 + MP2 + WP5 = −11.06) leaches more than permanent unfertilised grass (M4 + W6 + MP3 + WP3 = −16.82). Only 7 observations with set-aside as main crop were in the calibration, against 322 with grass and grass-clover, so set-aside could not be split by duration. Sørensen (2026) suggests considering whether multi-year set-aside should use the parameters of unfertilised grass.</p>
+</div>
+</div>
 </section>
 <section id="build-the-crop-term" class="level2">
 <h2 class="anchored" data-anchor-id="build-the-crop-term">Build the crop term</h2>
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="69" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 68;"><span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a>viewof M <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">M</span>)<span class="op">.</span><span class="fu">map</span>(<span class="bu">Number</span>)<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"M"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> k <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>k<span class="sc">}</span><span class="vs"> – </span><span class="sc">${</span>nu<span class="op">.</span><span class="at">labels</span><span class="op">.</span><span class="at">M</span>[k]<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">2</span>})</span>
-<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a>viewof W <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">W</span>)<span class="op">.</span><span class="fu">map</span>(<span class="bu">Number</span>)<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"W"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> k <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>k<span class="sc">}</span><span class="vs"> – </span><span class="sc">${</span>nu<span class="op">.</span><span class="at">labels</span><span class="op">.</span><span class="at">W</span>[k]<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">5</span>})</span>
-<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a>viewof MP <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">MP</span>)<span class="op">.</span><span class="fu">map</span>(<span class="bu">Number</span>)<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"MP"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> k <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>k<span class="sc">}</span><span class="vs"> – </span><span class="sc">${</span>nu<span class="op">.</span><span class="at">labels</span><span class="op">.</span><span class="at">MP</span>[k]<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">2</span>})</span>
-<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a>viewof WP <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">WP</span>)<span class="op">.</span><span class="fu">map</span>(<span class="bu">Number</span>)<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"WP"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> k <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>k<span class="sc">}</span><span class="vs"> – </span><span class="sc">${</span>nu<span class="op">.</span><span class="at">labels</span><span class="op">.</span><span class="at">WP</span>[k]<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">2</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="96" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 95;"><span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a>viewof M <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">M</span>)<span class="op">.</span><span class="fu">map</span>(<span class="bu">Number</span>)<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"M"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> k <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>k<span class="sc">}</span><span class="vs"> – </span><span class="sc">${</span>nu<span class="op">.</span><span class="at">labels</span><span class="op">.</span><span class="at">M</span>[k]<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">2</span>})</span>
+<span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1"></a>viewof W <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">W</span>)<span class="op">.</span><span class="fu">map</span>(<span class="bu">Number</span>)<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"W"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> k <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>k<span class="sc">}</span><span class="vs"> – </span><span class="sc">${</span>nu<span class="op">.</span><span class="at">labels</span><span class="op">.</span><span class="at">W</span>[k]<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">5</span>})</span>
+<span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1"></a>viewof MP <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">MP</span>)<span class="op">.</span><span class="fu">map</span>(<span class="bu">Number</span>)<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"MP"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> k <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>k<span class="sc">}</span><span class="vs"> – </span><span class="sc">${</span>nu<span class="op">.</span><span class="at">labels</span><span class="op">.</span><span class="at">MP</span>[k]<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">2</span>})</span>
+<span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1"></a>viewof WP <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">WP</span>)<span class="op">.</span><span class="fu">map</span>(<span class="bu">Number</span>)<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"WP"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> k <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>k<span class="sc">}</span><span class="vs"> – </span><span class="sc">${</span>nu<span class="op">.</span><span class="at">labels</span><span class="op">.</span><span class="at">WP</span>[k]<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">2</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -448,8 +527,8 @@ C = C_M + C_W + C_{MP} + C_{WP}
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="76" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 75;"><span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>parts <span class="op">=</span> [{<span class="dt">part</span><span class="op">:</span> <span class="st">"M"</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">M</span>[M]}<span class="op">,</span> {<span class="dt">part</span><span class="op">:</span> <span class="st">"W"</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">W</span>[W]}<span class="op">,</span> {<span class="dt">part</span><span class="op">:</span> <span class="st">"MP"</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">MP</span>[MP]}<span class="op">,</span> {<span class="dt">part</span><span class="op">:</span> <span class="st">"WP"</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">WP</span>[WP]}]</span>
-<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="result-box"&gt;C = </span><span class="sc">${</span>parts<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">v</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">`</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">" + "</span>)<span class="sc">}</span><span class="vs"> = &lt;span class="big"&gt;</span><span class="sc">${</span>d3<span class="op">.</span><span class="fu">sum</span>(parts<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">v</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/span&gt;&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="103" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 102;"><span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a>parts <span class="op">=</span> [{<span class="dt">part</span><span class="op">:</span> <span class="st">"M"</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">M</span>[M]}<span class="op">,</span> {<span class="dt">part</span><span class="op">:</span> <span class="st">"W"</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">W</span>[W]}<span class="op">,</span> {<span class="dt">part</span><span class="op">:</span> <span class="st">"MP"</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">MP</span>[MP]}<span class="op">,</span> {<span class="dt">part</span><span class="op">:</span> <span class="st">"WP"</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> nu<span class="op">.</span><span class="at">params</span><span class="op">.</span><span class="at">WP</span>[WP]}]</span>
+<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="result-box"&gt;C = </span><span class="sc">${</span>parts<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">v</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">`</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">" + "</span>)<span class="sc">}</span><span class="vs"> = &lt;span class="big"&gt;</span><span class="sc">${</span>d3<span class="op">.</span><span class="fu">sum</span>(parts<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">v</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/span&gt;&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -469,8 +548,8 @@ C = C_M + C_W + C_{MP} + C_{WP}
 <div class="cell">
 <details class="code-fold hidden">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="80" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 79;"><span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span> <span class="dv">180</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"contribution to C"</span>}<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="kw">null</span>}<span class="op">,</span> <span class="dt">marks</span><span class="op">:</span> [</span>
-<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a>  Plot<span class="op">.</span><span class="fu">barX</span>(parts<span class="op">,</span> {<span class="dt">y</span><span class="op">:</span> <span class="st">"part"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"v"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">v</span> <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"#3AA600"</span> <span class="op">:</span> <span class="st">"#c0392b"</span>})<span class="op">,</span> Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>])]})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="107" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 106;"><span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span> <span class="dv">180</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"contribution to C"</span>}<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="kw">null</span>}<span class="op">,</span> <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb8-108"><a href="#cb8-108" aria-hidden="true" tabindex="-1"></a>  Plot<span class="op">.</span><span class="fu">barX</span>(parts<span class="op">,</span> {<span class="dt">y</span><span class="op">:</span> <span class="st">"part"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"v"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">v</span> <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"#3AA600"</span> <span class="op">:</span> <span class="st">"#c0392b"</span>})<span class="op">,</span> Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>])]})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-8" data-nodetype="expression">

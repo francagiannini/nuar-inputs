@@ -205,8 +205,12 @@ window.Quarto = {
 <span class="menu-text">Calculator</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./open-issues.html"> 
-<span class="menu-text">Open issues</span></a>
+    <a class="nav-link" href="./glossary.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./references.html"> 
+<span class="menu-text">References</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -259,9 +263,9 @@ window.Quarto = {
 <p>NUAR (Ny Udledningsbaseret ArealRegulering) estimates the annual nitrate leaching from the root zone of a field. It does this in two layers:</p>
 <ol type="1">
 <li><strong>Base leaching</strong> from the empirical NLES5 model (Børgesen et al.&nbsp;2020). It covers N inputs, crop sequence, percolation and soil.</li>
-<li><strong>Relative effects</strong> of the mitigation measures (<em>virkemidler</em>) that NUAR adds or recalculates: catch crops (with a sowing/harvest date factor), intermediate crops, early sowing of winter cereal and precision farming (Eriksen et al.&nbsp;2024).</li>
+<li><strong>Relative effects</strong> of the mitigation measures (<em>virkemidler</em>) that NUAR adds or recalculates: catch crops (with an establishment-date factor), intermediate crops, early sowing of winter cereal and precision farming (Eriksen et al.&nbsp;2024).</li>
 </ol>
-<p>This site uses the <strong>classical NLES5 (Cal2)</strong> parameters. Its focus is on <strong>how each input is defined and built</strong> from field data.</p>
+<p>This site uses the <strong>classical NLES5</strong> model. Its focus is on <strong>how each input is defined and built</strong> from field data. Danish terms are explained in the <a href="./glossary.html">Glossary</a>, and all NLES5 and NUAR notes are listed under <a href="./references.html">References</a>.</p>
 <p><strong>How to read this site:</strong> start here with the equation, then follow the three <a href="./examples.html">worked examples</a> through the whole calculation. After that, the <em>Inputs</em> pages take the calculation apart one input at a time, and the <a href="./calculator.html">calculator</a> lets you change everything at once.</p>
 <section id="the-equation" class="level2">
 <h2 class="anchored" data-anchor-id="the-equation">The equation</h2>
@@ -332,14 +336,14 @@ L_{\text{NUAR}} =
   subgraph FD["Field data"]
     direction TB
     A1["Fertilisation plan&lt;br/&gt;mineral, manure, grazing, fixation"]
-    A2["Crop rotation&lt;br/&gt;M, W, MP, WP + Vafgr_Kappa"]
-    A3["Hydrological model&lt;br/&gt;percolation d1, d2+d3, p2+p3"]
+    A2["Crop rotation&lt;br/&gt;M, W, MP, WP + winter vegetation class"]
+    A3["Hydrological model&lt;br/&gt;percolation AAa, AAb, APb"]
     A4["Soil map&lt;br/&gt;JB class, clay %"]
     A5["Mitigation (virkemidler)&lt;br/&gt;catch crop + date, etc."]
   end
   A1 --&gt; N["θN&lt;br/&gt;N term"]
   A2 --&gt; C["C&lt;br/&gt;crop term"]
-  A2 -- "Vafgr_Kappa → θ" --&gt; N
+  A2 -- "winter vegetation class → θ" --&gt; N
   A2 -. "catch crop?&lt;br/&gt;W reset to reference" .-&gt; C
   A3 --&gt; P["P&lt;br/&gt;percolation term"]
   A4 -- "JB → sandy / other" --&gt; P
@@ -389,7 +393,7 @@ L_{\text{NUAR}} =
 </div>
 </div>
 </div>
-<p>One step matters for building inputs. <strong>NLES5 can represent a catch crop inside the crop term</strong> (W = 4). <strong>NUAR does not.</strong> When a catch crop is present, the base is computed with the <em>reference</em> autumn cover instead: weeds and volunteers (W = 5), or bare soil after maize/potato (W = 3). The catch-crop effect is then applied as the relative reduction <em>E</em><sub>EA</sub> · <em>F</em><sub>dato</sub>. That way the effect can depend on the sowing/harvest date and scale with the site’s leaching level.</p>
+<p>One step matters for building inputs. <strong>NLES5 can represent a catch crop inside the crop term</strong> (W = 4). <strong>NUAR does not.</strong> When a catch crop is present, the base is computed with the <em>reference</em> autumn cover instead: weeds and volunteers (W = 5), or bare soil after maize/potato (W = 3). The catch-crop effect is then applied as the relative reduction <em>E</em><sub>EA</sub> · <em>F</em><sub>dato</sub>. That way the effect can depend on the establishment date and scale with the site’s leaching level.</p>
 </section>
 <section id="parameters" class="level2">
 <h2 class="anchored" data-anchor-id="parameters">Parameters</h2>
@@ -402,8 +406,8 @@ L_{\text{NUAR}} =
 <span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">symbol</span><span class="op">:</span> <span class="st">"τ"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> p<span class="op">.</span><span class="at">tau</span><span class="op">,</span> <span class="dt">meaning</span><span class="op">:</span> <span class="st">"time trend (kg N/ha per year)"</span>}<span class="op">,</span></span>
 <span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">symbol</span><span class="op">:</span> <span class="st">"μ"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> p<span class="op">.</span><span class="at">mu</span><span class="op">,</span> <span class="dt">meaning</span><span class="op">:</span> <span class="st">"base level"</span>}<span class="op">,</span></span>
 <span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">symbol</span><span class="op">:</span> <span class="st">"κ"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> p<span class="op">.</span><span class="at">kappa</span><span class="op">,</span> <span class="dt">meaning</span><span class="op">:</span> <span class="st">"exponent"</span>}<span class="op">,</span></span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">symbol</span><span class="op">:</span> <span class="st">"θ₁"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> p<span class="op">.</span><span class="at">theta1</span><span class="op">,</span> <span class="dt">meaning</span><span class="op">:</span> <span class="st">"N factor, winter vegetation class WC1 (Vafgr_Kappa = 1: grass-clover, grass, beets, winter rape)"</span>}<span class="op">,</span></span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">symbol</span><span class="op">:</span> <span class="st">"θ₂"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> p<span class="op">.</span><span class="at">theta2</span><span class="op">,</span> <span class="dt">meaning</span><span class="op">:</span> <span class="st">"N factor, WC2 (Vafgr_Kappa = 2: all other winter covers, incl. bare soil and catch crops)"</span>}<span class="op">,</span></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">symbol</span><span class="op">:</span> <span class="st">"θ₁"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> p<span class="op">.</span><span class="at">theta1</span><span class="op">,</span> <span class="dt">meaning</span><span class="op">:</span> <span class="st">"N factor, winter vegetation class WC1 (grass-clover, grass, beets, winter rape)"</span>}<span class="op">,</span></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">symbol</span><span class="op">:</span> <span class="st">"θ₂"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> p<span class="op">.</span><span class="at">theta2</span><span class="op">,</span> <span class="dt">meaning</span><span class="op">:</span> <span class="st">"N factor, winter vegetation class WC2 (all other winter covers, incl. bare soil and catch crops)"</span>}<span class="op">,</span></span>
 <span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">symbol</span><span class="op">:</span> <span class="st">"ρ"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> p<span class="op">.</span><span class="at">rho</span><span class="op">,</span> <span class="dt">meaning</span><span class="op">:</span> <span class="st">"bias-correction scaling factor (multiplier)"</span>}<span class="op">,</span></span>
 <span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">symbol</span><span class="op">:</span> <span class="st">"E_EA"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> p<span class="op">.</span><span class="at">EEA</span><span class="op">,</span> <span class="dt">meaning</span><span class="op">:</span> <span class="st">"catch crop, at 20 Aug (F_dato = 1)"</span>}<span class="op">,</span></span>
 <span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">symbol</span><span class="op">:</span> <span class="st">"E_MA"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> p<span class="op">.</span><span class="at">EMA</span><span class="op">,</span> <span class="dt">meaning</span><span class="op">:</span> <span class="st">"intermediate crop"</span>}<span class="op">,</span></span>
@@ -433,27 +437,22 @@ L_{\text{NUAR}} =
 </div>
 </div>
 </div>
-<p>The NLES5 calibration is that of the <strong>original SAS run</strong> (PredB4), recovered from its output: the site reproduces SAS <code>PUdvaskF</code> exactly. It is the Cal1 calibration, so μ, τ, β<sub>MNCS</sub> and ρ differ from the final values printed in the NLES5 report (Børgesen et al.&nbsp;2020, Table 3.2). Crop codes follow the same SAS coding, mistakes included. The four <em>E</em> values are marked as <strong>preliminary</strong> in the NUAR memo. See <a href="./open-issues.html">Open issues</a>.</p>
+<p>The parameter values are those of the NLES5 calibration run behind the example data; μ, τ, ρ and the weight on spring mineral N differ from the final values printed in Table 3.2 of the NLES5 report (Børgesen et al.&nbsp;2020). Crop codes follow the report’s Table 3.3, with the revised definitions in Sørensen (2026). The four <em>E</em> values are marked as <strong>preliminary</strong> in the NUAR memo.</p>
 </section>
 <section id="about-this-site" class="level2">
 <h2 class="anchored" data-anchor-id="about-this-site">About this site</h2>
-<p>This site was compiled by Franca Giannini-Kurina with the assistance of an AI assistant: predominantly <strong>Claude Opus 5.5</strong> (Anthropic), used through a paid Claude subscription. The assistant was used to write the Quarto pages and the interactive code, and to cross-check the implementation against the NLES5 report, the NUAR memo and the original SAS output. All equations, parameter values and decisions were reviewed by the author, and the calculation is tested automatically against the original SAS run (see the <code>tests</code> folder). Responsibility for the content lies with the author.</p>
+<p>This site was compiled by Franca Giannini-Kurina with the assistance of an AI assistant: predominantly <strong>Claude Opus 5.5</strong> (Anthropic), used through a paid Claude subscription. The assistant was used to write the Quarto pages and the interactive code, and to cross-check the implementation against the NLES5 report, the NUAR memo and the original NLES5 calculation. All equations, parameter values and decisions were reviewed by the author, and the calculation is tested automatically against the original NLES5 calculation (see the <code>tests</code> folder). Responsibility for the content lies with the author.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
-<ul>
-<li>Børgesen, C.D. et al.&nbsp;(2020). <em>NLES5 – An empirical model for predicting nitrate leaching from the root zone of agricultural land in Denmark.</em> DCA report 163, Aarhus University. <a href="https://dcapub.au.dk/djfpublikation/djfpdf/aa_DCArapport163.pdf">PDF</a></li>
-<li>Eriksen, J. et al.&nbsp;(2024). <em>Ny Udledningsbaseret Arealregulering (NUAR)</em> – slutnotat, 24 May 2024. Aarhus University. <a href="https://pure.au.dk/ws/portalfiles/portal/379114234/NUAR-slutnotat_24._maj_2024.pdf">PDF</a></li>
-<li>DCA – Danish Centre for Food and Agriculture. <em>Fra mark til kyst: Sådan indgår NUAR i den nye kvælstofregulering</em> (news article). <a href="https://dca.au.dk/aktuelt/nyheder/vis/artikel/fra-mark-til-kyst-saadan-indgaar-nuar-i-den-nye-kvaelstofregulering">Web page</a></li>
-<li>Giannini-Kurina, F., Ugilt Larsen, S. &amp; Eriksen, J. (2025). <em>Sensitivity Analysis of the NLES5 Model for the NUAR Calculator.</em> Aarhus University. <a href="https://pure.au.dk/portal/files/430525174/Levering_F_lsomhedsanalyseNUAR_DCA_180625.pdf">PDF</a></li>
-</ul>
+<p>The main sources are the NLES5 report (Børgesen et al.&nbsp;2020), the NUAR final memo (Eriksen et al.&nbsp;2024) and the crop-parameter notes by Sørensen et al.&nbsp;(2025) and Sørensen (2026). The full list of NLES5 and NUAR notes is on the <a href="./references.html">References</a> page.</p>
 
 
 </section>
 
 </main> <!-- /main -->
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im51ID0gaW1wb3J0KG5ldyBVUkwoXCIuL2pzL251YXIuanNcIiwgZG9jdW1lbnQuYmFzZVVSSSkuaHJlZilcbnAgPSBudS5wYXJhbXNcbklucHV0cy50YWJsZShbXG4gIHtzeW1ib2w6IFwiz4RcIiwgdmFsdWU6IHAudGF1LCBtZWFuaW5nOiBcInRpbWUgdHJlbmQgKGtnIE4vaGEgcGVyIHllYXIpXCJ9LFxuICB7c3ltYm9sOiBcIs68XCIsIHZhbHVlOiBwLm11LCBtZWFuaW5nOiBcImJhc2UgbGV2ZWxcIn0sXG4gIHtzeW1ib2w6IFwizrpcIiwgdmFsdWU6IHAua2FwcGEsIG1lYW5pbmc6IFwiZXhwb25lbnRcIn0sXG4gIHtzeW1ib2w6IFwizrjigoFcIiwgdmFsdWU6IHAudGhldGExLCBtZWFuaW5nOiBcIk4gZmFjdG9yLCB3aW50ZXIgdmVnZXRhdGlvbiBjbGFzcyBXQzEgKFZhZmdyX0thcHBhID0gMTogZ3Jhc3MtY2xvdmVyLCBncmFzcywgYmVldHMsIHdpbnRlciByYXBlKVwifSxcbiAge3N5bWJvbDogXCLOuOKCglwiLCB2YWx1ZTogcC50aGV0YTIsIG1lYW5pbmc6IFwiTiBmYWN0b3IsIFdDMiAoVmFmZ3JfS2FwcGEgPSAyOiBhbGwgb3RoZXIgd2ludGVyIGNvdmVycywgaW5jbC4gYmFyZSBzb2lsIGFuZCBjYXRjaCBjcm9wcylcIn0sXG4gIHtzeW1ib2w6IFwiz4FcIiwgdmFsdWU6IHAucmhvLCBtZWFuaW5nOiBcImJpYXMtY29ycmVjdGlvbiBzY2FsaW5nIGZhY3RvciAobXVsdGlwbGllcilcIn0sXG4gIHtzeW1ib2w6IFwiRV9FQVwiLCB2YWx1ZTogcC5FRUEsIG1lYW5pbmc6IFwiY2F0Y2ggY3JvcCwgYXQgMjAgQXVnIChGX2RhdG8gPSAxKVwifSxcbiAge3N5bWJvbDogXCJFX01BXCIsIHZhbHVlOiBwLkVNQSwgbWVhbmluZzogXCJpbnRlcm1lZGlhdGUgY3JvcFwifSxcbiAge3N5bWJvbDogXCJFX1RTXCIsIHZhbHVlOiBwLkVUUywgbWVhbmluZzogXCJlYXJseSBzb3dpbmcgb2Ygd2ludGVyIGNlcmVhbFwifSxcbiAge3N5bWJvbDogXCJFX1BKXCIsIHZhbHVlOiBwLkVQSiwgbWVhbmluZzogXCJwcmVjaXNpb24gZmFybWluZyAoY2VyZWFscywgcmFwZSlcIn1cbl0sIHtsYXlvdXQ6IFwiYXV0b1wiLCBmb3JtYXQ6IHt2YWx1ZTogdiA9PiBTdHJpbmcodil9fSlcbiJ9XX0=
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Im51ID0gaW1wb3J0KG5ldyBVUkwoXCIuL2pzL251YXIuanNcIiwgZG9jdW1lbnQuYmFzZVVSSSkuaHJlZilcbnAgPSBudS5wYXJhbXNcbklucHV0cy50YWJsZShbXG4gIHtzeW1ib2w6IFwiz4RcIiwgdmFsdWU6IHAudGF1LCBtZWFuaW5nOiBcInRpbWUgdHJlbmQgKGtnIE4vaGEgcGVyIHllYXIpXCJ9LFxuICB7c3ltYm9sOiBcIs68XCIsIHZhbHVlOiBwLm11LCBtZWFuaW5nOiBcImJhc2UgbGV2ZWxcIn0sXG4gIHtzeW1ib2w6IFwizrpcIiwgdmFsdWU6IHAua2FwcGEsIG1lYW5pbmc6IFwiZXhwb25lbnRcIn0sXG4gIHtzeW1ib2w6IFwizrjigoFcIiwgdmFsdWU6IHAudGhldGExLCBtZWFuaW5nOiBcIk4gZmFjdG9yLCB3aW50ZXIgdmVnZXRhdGlvbiBjbGFzcyBXQzEgKGdyYXNzLWNsb3ZlciwgZ3Jhc3MsIGJlZXRzLCB3aW50ZXIgcmFwZSlcIn0sXG4gIHtzeW1ib2w6IFwizrjigoJcIiwgdmFsdWU6IHAudGhldGEyLCBtZWFuaW5nOiBcIk4gZmFjdG9yLCB3aW50ZXIgdmVnZXRhdGlvbiBjbGFzcyBXQzIgKGFsbCBvdGhlciB3aW50ZXIgY292ZXJzLCBpbmNsLiBiYXJlIHNvaWwgYW5kIGNhdGNoIGNyb3BzKVwifSxcbiAge3N5bWJvbDogXCLPgVwiLCB2YWx1ZTogcC5yaG8sIG1lYW5pbmc6IFwiYmlhcy1jb3JyZWN0aW9uIHNjYWxpbmcgZmFjdG9yIChtdWx0aXBsaWVyKVwifSxcbiAge3N5bWJvbDogXCJFX0VBXCIsIHZhbHVlOiBwLkVFQSwgbWVhbmluZzogXCJjYXRjaCBjcm9wLCBhdCAyMCBBdWcgKEZfZGF0byA9IDEpXCJ9LFxuICB7c3ltYm9sOiBcIkVfTUFcIiwgdmFsdWU6IHAuRU1BLCBtZWFuaW5nOiBcImludGVybWVkaWF0ZSBjcm9wXCJ9LFxuICB7c3ltYm9sOiBcIkVfVFNcIiwgdmFsdWU6IHAuRVRTLCBtZWFuaW5nOiBcImVhcmx5IHNvd2luZyBvZiB3aW50ZXIgY2VyZWFsXCJ9LFxuICB7c3ltYm9sOiBcIkVfUEpcIiwgdmFsdWU6IHAuRVBKLCBtZWFuaW5nOiBcInByZWNpc2lvbiBmYXJtaW5nIChjZXJlYWxzLCByYXBlKVwifVxuXSwge2xheW91dDogXCJhdXRvXCIsIGZvcm1hdDoge3ZhbHVlOiB2ID0+IFN0cmluZyh2KX19KVxuIn1dfQ==
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }

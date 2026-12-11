@@ -201,8 +201,12 @@ window.Quarto = {
 <span class="menu-text">Calculator</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../open-issues.html"> 
-<span class="menu-text">Open issues</span></a>
+    <a class="nav-link" href="../glossary.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../references.html"> 
+<span class="menu-text">References</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -257,17 +261,15 @@ P = \Big(1 - e^{-\delta_1 AAa \;-\; \delta_2 AAb}\Big)\; e^{-\nu_2 APb}
 <h2 class="anchored" data-anchor-id="inputs">Inputs</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Symbol</th>
-<th>Dataset column</th>
 <th>Meaning</th>
 <th>Unit</th>
 <th>How to build it</th>
@@ -277,7 +279,6 @@ P = \Big(1 - e^{-\delta_1 AAa \;-\; \delta_2 AAb}\Big)\; e^{-\nu_2 APb}
 <tbody>
 <tr class="odd">
 <td>AAa</td>
-<td><code>d1</code></td>
 <td>Percolation, April–August of the leaching year</td>
 <td>mm</td>
 <td>Output of the hydrological model (e.g.&nbsp;Daisy/DK-model grid) for the field</td>
@@ -285,31 +286,28 @@ P = \Big(1 - e^{-\delta_1 AAa \;-\; \delta_2 AAb}\Big)\; e^{-\nu_2 APb}
 </tr>
 <tr class="even">
 <td>AAb</td>
-<td><code>d2 + d3</code></td>
 <td>Percolation, September–March of the leaching year</td>
 <td>mm</td>
-<td><strong>Sum of two periods</strong> (d2 + d3)</td>
+<td>Sum of the percolation from September to March</td>
 <td>10.0 – 837.8</td>
 </tr>
 <tr class="odd">
 <td>APb</td>
-<td><code>p2 + p3</code></td>
 <td>Percolation, September–March of the <strong>previous</strong> leaching year</td>
 <td>mm</td>
-<td>The previous year’s d2 + d3 at the same site. In the SAS data, <code>p2</code>/<code>p3</code> equal the previous year’s <code>d2</code>/<code>d3</code> in 1536 of 1587 cases</td>
+<td>The previous year’s AAb at the same site</td>
 <td>−11.8 – 818.3 (negative in 8 rows)</td>
 </tr>
 <tr class="even">
 <td>jbnr</td>
-<td><code>jbnr</code></td>
 <td>Danish soil classification (JB 1–7 in the data)</td>
 <td>class</td>
-<td>From the soil map. Sets the parameter group (SAS column <code>SoilG</code>: S = JB 1, 3; C = all others)</td>
+<td>From the soil map. Sets the parameter group: sandy (JB 1, 3) or other</td>
 <td>1 – 7</td>
 </tr>
 </tbody>
 </table>
-<p>Ranges are from the original SAS data (2063 rows). <code>p1</code> is in the data but not used by NLES5.</p>
+<p>Ranges are from the NLES5 data used on this site (2063 observations).</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -323,7 +321,7 @@ P = \Big(1 - e^{-\delta_1 AAa \;-\; \delta_2 AAb}\Big)\; e^{-\nu_2 APb}
 <ol type="1">
 <li><strong>Percolation, is a modeled input</strong> These are modeled water fluxes below the root zone. simulation.</li>
 <li><strong>JB 2 is <em>not</em> sandy.</strong> The sandy parameters apply to JB 1 and JB 3 only. The original NLES5 columns treat JB 2 with the loamy parameters (3 rows in the data).</li>
-<li><strong>Negative percolation</strong> (net upward flux) is used <strong>as-is</strong>, as in the SAS code. Do not truncate it at 0.</li>
+<li><strong>Negative percolation</strong> (net upward flux) is used <strong>as-is</strong>, as in the original NLES5 calculation. Do not truncate it at 0.</li>
 </ol>
 </div>
 </div>
@@ -340,11 +338,11 @@ P = \Big(1 - e^{-\delta_1 AAa \;-\; \delta_2 AAb}\Big)\; e^{-\nu_2 APb}
 <p>In the NLES5 calibration data, percolation was simulated with the <strong>Daisy root zone model, version 4.01</strong> (Børgesen et al.&nbsp;2020, Section 2.2, pp.&nbsp;18–20), run per crop rotation with a 4-year warm-up. Climate: daily precipitation (10×10 km DMI grid, corrected for under-catch), air temperature and global radiation (20×20 km grid); reference evapotranspiration by Makkink. Soil: texture and hydraulic parameters from Jacobsen (1989), or local soil data where available. To build AAa, AAb and APb for a new field, sum Daisy’s daily percolation over the periods above.</p>
 </div>
 </div>
-<p>The leaching year runs from April to March (report p.&nbsp;37). The SAS data stores the September–March sums in two parts, <code>d2</code> + <code>d3</code> and <code>p2</code> + <code>p3</code>. Which months each part holds should be documented from the hydrological model output (see <a href="../open-issues.html">Open issues</a>). The SAS column <code>SoilG</code> (S/C) records the soil group used for <em>P</em>.</p>
+<p>The leaching year runs from April to March (report p.&nbsp;37).</p>
 </section>
 <section id="parameters" class="level2">
 <h2 class="anchored" data-anchor-id="parameters">Parameters</h2>
-<p>Values in <strong>10⁻³ mm⁻¹</strong>. They were recovered at full precision from the SAS output column <code>Drain</code>, and round to the report’s Table 3.2.</p>
+<p>Values in <strong>10⁻³ mm⁻¹</strong>, at full calibration precision; they round to the report’s Table 3.2.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">

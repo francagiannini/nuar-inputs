@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Open issues and decisions – NUAR: equation and inputs</title>
+<title>Glossary – NUAR: equation and inputs</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -135,8 +135,12 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Calculator</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./open-issues.html" aria-current="page"> 
-<span class="menu-text">Open issues</span></a>
+    <a class="nav-link active" href="./glossary.html" aria-current="page"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./references.html"> 
+<span class="menu-text">References</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -155,10 +159,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#equation-parameters" id="toc-equation-parameters" class="nav-link active" data-scroll-target="#equation-parameters">Equation parameters</a></li>
-  <li><a href="#inputs" id="toc-inputs" class="nav-link" data-scroll-target="#inputs">Inputs</a></li>
-  <li><a href="#crop-codes-known-mistakes-in-the-sas-coding-kept-for-now" id="toc-crop-codes-known-mistakes-in-the-sas-coding-kept-for-now" class="nav-link" data-scroll-target="#crop-codes-known-mistakes-in-the-sas-coding-kept-for-now">Crop codes: known mistakes in the SAS coding, kept for now</a></li>
-  <li><a href="#nuar-specific-checked-against-the-memo-24-may-2024" id="toc-nuar-specific-checked-against-the-memo-24-may-2024" class="nav-link" data-scroll-target="#nuar-specific-checked-against-the-memo-24-may-2024">NUAR-specific (checked against the memo, 24 May 2024)</a></li>
+  <li><a href="#regulation-and-models" id="toc-regulation-and-models" class="nav-link active" data-scroll-target="#regulation-and-models">Regulation and models</a></li>
+  <li><a href="#mitigation-measures-virkemidler" id="toc-mitigation-measures-virkemidler" class="nav-link" data-scroll-target="#mitigation-measures-virkemidler">Mitigation measures (<em>virkemidler</em>)</a></li>
+  <li><a href="#crops-and-crop-sequence" id="toc-crops-and-crop-sequence" class="nav-link" data-scroll-target="#crops-and-crop-sequence">Crops and crop sequence</a></li>
+  <li><a href="#soil-water-and-nitrogen" id="toc-soil-water-and-nitrogen" class="nav-link" data-scroll-target="#soil-water-and-nitrogen">Soil, water and nitrogen</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/francagiannini/nuar-inputs/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -167,7 +171,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Open issues and decisions</h1>
+<h1 class="title">Glossary</h1>
+<p class="subtitle lead">Danish terms used in NUAR and NLES5, in English</p>
 </div>
 
 
@@ -184,87 +189,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Sources and their roles</strong></p>
-<ul>
-<li><strong>Calibration and crop codes:</strong> the <strong>original SAS run</strong> (<code>Scenarier20190909B4.xls</code>, sheet PredB4). Its parameters and crop coefficients were recovered exactly from the output columns <code>Nitrogen</code>, <code>crop</code>, <code>Drain</code>, <code>Soil</code> and <code>PUdvaskF</code>, and the site reproduces <code>PUdvaskF</code> to within 0.0001 kg N/ha. The tests check this on the toy rows.</li>
-<li><strong>Equation and definitions:</strong> the NLES5 report (Børgesen et al.&nbsp;2020, DCA report 163). Its printed final parameters are kept as <code>reportParams</code> / <code>report_params</code>, for comparison only.</li>
-<li><strong>Coauthor dataset V3</strong> (<code>NLES5_inputs_for_coauthors_V3.xlsx</code>) holds <strong>corrected</strong> codes and inputs. It belongs to the modified versions, not to this site.</li>
-</ul>
-<section id="equation-parameters" class="level3">
-<h3 class="anchored" data-anchor-id="equation-parameters">Equation parameters</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>#</th>
-<th>Item</th>
-<th>SAS run PredB4 (<strong>used</strong>)</th>
-<th>Report (Table 3.2)</th>
-<th>Note</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td>θ</td>
-<td>θ₁ = 1, θ₂ = 1.205143909, by <code>Vafgr_Kappa</code></td>
-<td>Same (1.205144)</td>
-<td>✅</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td>ρ</td>
-<td><strong>1.0865</strong>, multiplier</td>
-<td>1.085; eq. 1 writes it as an exponent on (PS)</td>
-<td>✅ Decision: SAS calibration</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td>μ, τ</td>
-<td>25.958150847, −0.1203842</td>
-<td>23.51, −0.1108</td>
-<td>✅ Decision: SAS calibration (Cal1). The report’s values come from the final recalibration against the Cal2 data</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td>β<sub>MNCS</sub></td>
-<td>0.029126653</td>
-<td>0.049570</td>
-<td>✅ Same as #3</td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td>β for (F1+F2)/2</td>
-<td>0.013746287</td>
-<td>0.026499 (repeats β<sub>m1</sub>)</td>
-<td>✅ SAS; the report value looks like a copy error</td>
-</tr>
-<tr class="even">
-<td>6</td>
-<td>Other β, κ</td>
-<td>9 decimals</td>
-<td>Same, rounded to 6</td>
-<td>✅</td>
-</tr>
-<tr class="odd">
-<td>7</td>
-<td><em>P</em> parameters</td>
-<td>9 decimals</td>
-<td>Same, rounded to 6</td>
-<td>✅</td>
-</tr>
-</tbody>
-</table>
-<p>On the toy rows, the report’s final parameters would give 2–3 kg N/ha (about 4–6 %) more leaching than the SAS calibration.</p>
-</section>
-<section id="inputs" class="level3">
-<h3 class="anchored" data-anchor-id="inputs">Inputs</h3>
+<p>The NUAR notes and the calculator use many Danish terms. This page gives the English term used on this site and a short explanation.</p>
+<section id="regulation-and-models" class="level2">
+<h2 class="anchored" data-anchor-id="regulation-and-models">Regulation and models</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -273,105 +200,286 @@ ul.task-list li input[type="checkbox"] {
 </colgroup>
 <thead>
 <tr class="header">
-<th>#</th>
-<th>Item</th>
-<th>Status</th>
+<th>Danish</th>
+<th>English</th>
+<th>Explanation</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>8</td>
-<td><strong>Negative percolation</strong></td>
-<td>✅ Used as-is, as in SAS. Truncating at 0 does not reproduce SAS <code>Drain</code></td>
+<td><strong>NUAR</strong> – <em>Ny Udledningsbaseret Arealregulering</em></td>
+<td>New emission-based land regulation</td>
+<td>The new Danish regulation of nitrogen from agriculture, based on each field’s calculated discharge to the coast.</td>
 </tr>
 <tr class="even">
-<td>9</td>
-<td><strong>JB 2</strong></td>
-<td>✅ Loamy parameters. Sandy = JB 1 and JB 3 only (report p.&nbsp;26; SAS <code>SoilG</code>)</td>
+<td><strong>NUAR-beregneren</strong></td>
+<td>The NUAR calculator</td>
+<td>The official tool that calculates root-zone nitrate leaching for each field. It is built on NLES5.</td>
 </tr>
 <tr class="odd">
-<td>10</td>
-<td><strong>Units of CU</strong></td>
-<td>✅ % clay in the topsoil (report)</td>
+<td><strong>NLES5</strong></td>
+<td>Nitrogen Leaching EStimator, version 5</td>
+<td>Empirical model that estimates annual nitrate leaching from the root zone from crops, nitrogen inputs, soil and percolation (Børgesen et al.&nbsp;2020).</td>
 </tr>
 <tr class="even">
-<td>11</td>
-<td><strong>AAa / AAb / APb</strong></td>
-<td>✅ AAa = <code>d1</code> (April–August), AAb = <code>d2 + d3</code> (September–March), APb = <code>p2 + p3</code> (previous September–March). Still to document: which months <code>d2</code>/<code>d3</code> and <code>p2</code>/<code>p3</code> cover</td>
+<td><em>Udvaskning</em></td>
+<td>Leaching</td>
+<td>Nitrate that leaves the root zone with percolating water, in kg N/ha per year.</td>
+</tr>
+<tr class="odd">
+<td><em>Udledning (til kyst)</em></td>
+<td>Discharge (to the coast)</td>
+<td>The part of the leached nitrogen that reaches the sea.</td>
+</tr>
+<tr class="even">
+<td><em>Retention</em></td>
+<td>Retention</td>
+<td>Nitrogen removed on its way from the root zone to the coast. Udledning = udvaskning − retention.</td>
+</tr>
+<tr class="odd">
+<td><em>Kvælstofretentionskort</em></td>
+<td>Nitrogen retention map</td>
+<td>Map of retention used to go from leaching to discharge.</td>
+</tr>
+<tr class="even">
+<td><em>Udledningskvote</em></td>
+<td>Discharge quota</td>
+<td>The amount of nitrogen a farm may discharge under NUAR.</td>
+</tr>
+<tr class="odd">
+<td><em>Kvælstofkvote</em></td>
+<td>Nitrogen quota</td>
+<td>The amount of fertiliser N a farm may apply.</td>
+</tr>
+<tr class="even">
+<td><em>Rådgivningsnotat</em></td>
+<td>Advisory note</td>
+<td>Research-based note from Aarhus University (DCA) to a ministry or agency.</td>
+</tr>
+<tr class="odd">
+<td><strong>DCA</strong></td>
+<td>Danish Centre for Food and Agriculture</td>
+<td>The centre at Aarhus University that delivers the NUAR advisory notes.</td>
+</tr>
+<tr class="even">
+<td><strong>SGAV</strong></td>
+<td>Danish Agency for Green Land Conversion and Aquatic Environment</td>
+<td>The agency that orders the notes and runs the regulation.</td>
+</tr>
+<tr class="odd">
+<td><em>Fællesskema</em></td>
+<td>Single application</td>
+<td>The annual form in which farmers report their fields and crops.</td>
+</tr>
+<tr class="even">
+<td><em>Sugeceller</em></td>
+<td>Suction cups</td>
+<td>Ceramic cups in the soil used to sample soil water and measure nitrate leaching; the source of the measured leaching in the examples.</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="crop-codes-known-mistakes-in-the-sas-coding-kept-for-now" class="level3">
-<h3 class="anchored" data-anchor-id="crop-codes-known-mistakes-in-the-sas-coding-kept-for-now">Crop codes: known mistakes in the SAS coding, kept for now</h3>
+<section id="mitigation-measures-virkemidler" class="level2">
+<h2 class="anchored" data-anchor-id="mitigation-measures-virkemidler">Mitigation measures (<em>virkemidler</em>)</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Danish</th>
+<th>English</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>Virkemidler</em></td>
+<td>Mitigation measures</td>
+<td>Practices that reduce leaching. In NUAR their effect is a <strong>relative reduction</strong> of the base leaching; see <a href="./inputs/measures.html">Mitigation</a>.</td>
+</tr>
+<tr class="even">
+<td><em>Efterafgrøde</em></td>
+<td>Catch crop</td>
+<td>A crop sown in or after the main crop to take up nitrogen in autumn and winter. Relative effect <em>E</em><sub>EA</sub> = 0.45 at 20 August.</td>
+</tr>
+<tr class="odd">
+<td><em>F</em><sub>dato</sub></td>
+<td>Date factor</td>
+<td>Scales the catch-crop effect by its establishment date: the catch crop’s sowing date, or the main crop’s harvest date for an undersown catch crop. 1.00 on 20 August, lower later.</td>
+</tr>
+<tr class="even">
+<td><em>Kvælstoffikserende efterafgrøde</em></td>
+<td>N-fixing catch crop</td>
+<td>A catch crop with legumes. Same leaching effect, larger residual N effect.</td>
+</tr>
+<tr class="odd">
+<td><em>Mellemafgrøde</em></td>
+<td>Intermediate crop</td>
+<td>A short crop (e.g.&nbsp;oil radish, white mustard) grown between harvest and the sowing of winter cereal. <em>E</em><sub>MA</sub> = 0.20.</td>
+</tr>
+<tr class="even">
+<td><em>Tidlig såning af vintersæd</em></td>
+<td>Early sowing of winter cereal</td>
+<td>Sowing winter cereal earlier so it takes up more nitrogen before winter. <em>E</em><sub>TS</sub> = 0.20.</td>
+</tr>
+<tr class="odd">
+<td><em>Præcisionsjordbrug</em></td>
+<td>Precision agriculture</td>
+<td>Site-specific fertilisation in cereals and rapeseed. <em>E</em><sub>PJ</sub> = 0.04.</td>
+</tr>
+<tr class="even">
+<td><em>Eftervirkning</em></td>
+<td>Residual N effect</td>
+<td>Nitrogen from an incorporated catch crop that becomes available to the next crop; see <a href="./inputs/measures.html#residual-n-effect-of-the-catch-crop-eftervirkning">Mitigation</a>.</td>
+</tr>
+<tr class="odd">
+<td><em>Minivådområde</em></td>
+<td>Mini-wetland</td>
+<td>Small constructed wetland that removes nitrogen from drainage water.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="crops-and-crop-sequence" class="level2">
+<h2 class="anchored" data-anchor-id="crops-and-crop-sequence">Crops and crop sequence</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>#</th>
-<th>Item</th>
-<th>SAS coding</th>
-<th>Report (Table 3.3)</th>
+<th>Danish</th>
+<th>English</th>
+<th>Explanation</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>13</td>
-<td>Main-crop numbering</td>
-<td>M 8 beet, M 9 maize/potato, M 10 winter rape, M 11–13 after grass, M 14 legume/spring rape (no M 7)</td>
-<td>M 7 beet, M 8 maize/potato, M 9 winter rape, M 10–12 after grass, M 13 legume/spring rape</td>
+<td><em>Afgrødekode</em></td>
+<td>Crop code</td>
+<td>Official code for each crop in the single application; translated into NLES5 crop categories (Sørensen et al.&nbsp;2025).</td>
 </tr>
 <tr class="even">
-<td>14</td>
-<td>W 8</td>
-<td>Labelled “winter cereal after grass” but carries −21.06</td>
-<td>−21.060 is W 8 <strong>grass ploughed late</strong></td>
+<td><em>Hovedafgrøde</em></td>
+<td>Main crop</td>
+<td>The crop harvested in the harvest year: code <strong>M</strong>.</td>
 </tr>
 <tr class="odd">
-<td>15</td>
-<td>W 9</td>
-<td>Labelled “grass ploughed late autumn or winter”; coefficient <strong>0</strong></td>
-<td>W 7 winter cereal after grass = −1.049; no zero</td>
+<td><em>Forfrugt</em></td>
+<td>Previous crop</td>
+<td>The main crop of the year before: code <strong>MP</strong>.</td>
 </tr>
 <tr class="even">
-<td>16</td>
-<td>W 3</td>
-<td>“Autumn cultivation” (−0.456)</td>
-<td>“Autumn cultivation”. The NUAR memo uses W 3 = “bare soil after maize silage and potatoes” as the maize reference</td>
+<td><em>Vinterplantedække</em></td>
+<td>Winter vegetation cover</td>
+<td>What covers the soil over winter: <strong>W</strong> after the main crop, <strong>WP</strong> after the previous crop.</td>
 </tr>
 <tr class="odd">
-<td>17</td>
-<td>MP 12</td>
-<td>4.0497, “spring/winter crops after grass” (204 rows); MP 4 = 1.16 (2 rows)</td>
-<td>Only MP 4 = 1.160</td>
+<td><em>Vintersæd</em> / <em>vårsæd</em></td>
+<td>Winter cereal / spring cereal</td>
+<td>Cereals sown in autumn / in spring.</td>
 </tr>
 <tr class="even">
-<td>18</td>
-<td>M 10 + WP 8</td>
-<td>Always together; only the sum (0.094) is identified</td>
-<td>M 9 −7.319, WP 8 7.413 (used for the split)</td>
+<td><em>Vinterhvede</em>, <em>vårbyg</em></td>
+<td>Winter wheat, spring barley</td>
+<td>The most common cereals.</td>
+</tr>
+<tr class="odd">
+<td><em>Vinterraps</em></td>
+<td>Winter oilseed rape</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><em>Majshelsæd</em></td>
+<td>Silage maize</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><em>Kløvergræs</em></td>
+<td>Grass-clover</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><em>Fodergræs</em></td>
+<td>Forage grass</td>
+<td>All grass and grass-clover except set-aside and grass for seed.</td>
+</tr>
+<tr class="odd">
+<td><em>Frøgræs</em></td>
+<td>Grass for seed</td>
+<td>Grass grown for seed production.</td>
+</tr>
+<tr class="even">
+<td><em>Brak</em>, <em>slåningsbrak</em></td>
+<td>Set-aside, mown set-aside</td>
+<td>Land taken out of production.</td>
+</tr>
+<tr class="odd">
+<td><em>Ompløjning</em></td>
+<td>Ploughing in (of grass)</td>
+<td>Ploughing a grass field before the next crop.</td>
 </tr>
 </tbody>
 </table>
-<p>V3 corrects these codes: 46 M, 144 W and 283 WP codes differ from the SAS run, and so do 217 <code>Vafgr_Kappa</code> values. The V3 changes include swapping W 8 ↔︎ W 9 (43 rows) and introducing WP 11.</p>
 </section>
-<section id="nuar-specific-checked-against-the-memo-24-may-2024" class="level2">
-<h2 class="anchored" data-anchor-id="nuar-specific-checked-against-the-memo-24-may-2024">NUAR-specific (checked against the memo, 24 May 2024)</h2>
-<p>The equation (eq. 8), the four <em>E</em> values and the full <em>F</em><sub>dato</sub> table (Table 1.7) match the memo. Still open:</p>
-<ul>
-<li>✅ <strong>Year <em>Y</em></strong>: the memo does not say which year NUAR uses. <strong>Decision:</strong> the observation’s year, so the worked examples can be compared with measured leaching. The calculator lets users change <em>Y</em>.</li>
-<li><strong>Residual N effect of the catch crop (<em>eftervirkning</em>)</strong> (21 / 50 kg N/ha): the memo does not say which NLES5 input it enters. It is not included here; see <a href="./inputs/measures.html#residual-n-effect-of-the-catch-crop-eftervirkning">Mitigation</a> for the possible readings.</li>
-<li><strong>Seed grass continuing as a catch crop</strong>: the memo’s reference is “W8, grass and clover-grass ploughed late autumn or winter”, in the report’s numbering. Not implemented yet.</li>
-<li><strong>Eligibility of crop codes 3 and 14</strong> for precision farming is unclear. Both are excluded for now.</li>
-<li><strong>Combination rule</strong>: no cap on the sum of the relative effects. Catch crop vs intermediate crop/early sowing are treated as mutually exclusive.</li>
-<li><strong>Potato</strong> (moved to spring cereal) and <strong>maize silage</strong> (adjusted parameters) are preliminary NUAR changes that this site does not include.</li>
-<li><strong>Data sharing</strong>: the three toy rows come from the SAS data. Confirm they can be published before the repository is made public.</li>
-</ul>
+<section id="soil-water-and-nitrogen" class="level2">
+<h2 class="anchored" data-anchor-id="soil-water-and-nitrogen">Soil, water and nitrogen</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Danish</th>
+<th>English</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>JB-nummer</em></td>
+<td>Danish soil class (JB 1–12)</td>
+<td>Classification by texture. In NLES5, JB 1 and 3 count as sandy soils.</td>
+</tr>
+<tr class="even">
+<td><em>Lerindhold</em></td>
+<td>Clay content</td>
+<td>% clay in the topsoil (0–25 cm).</td>
+</tr>
+<tr class="odd">
+<td><em>Perkolation</em></td>
+<td>Percolation</td>
+<td>Water moving down below the root zone, in mm.</td>
+</tr>
+<tr class="even">
+<td><em>Afstrømning</em></td>
+<td>Runoff</td>
+<td>Water leaving the field by drains or groundwater.</td>
+</tr>
+<tr class="odd">
+<td><em>Handelsgødning</em></td>
+<td>Mineral fertiliser</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><em>Husdyrgødning</em></td>
+<td>Manure</td>
+<td>Split into a mineral part and an organic part; see <a href="./inputs/nitrogen.html">Nitrogen</a>.</td>
+</tr>
+<tr class="odd">
+<td><em>Ammonium-N</em> (NH<sub>4</sub>-N)</td>
+<td>Ammonium N</td>
+<td>Usually taken as the mineral part of manure.</td>
+</tr>
+<tr class="even">
+<td><em>Kvælstoffiksering</em></td>
+<td>Nitrogen fixation</td>
+<td>Nitrogen taken from the air by legumes.</td>
+</tr>
+<tr class="odd">
+<td><em>Afgræsning</em>, <em>græssende dyr</em></td>
+<td>Grazing, grazing animals</td>
+<td>Nitrogen deposited on the field by animals.</td>
+</tr>
+</tbody>
+</table>
 
 
 </section>

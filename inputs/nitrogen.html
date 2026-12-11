@@ -201,8 +201,12 @@ window.Quarto = {
 <span class="menu-text">Calculator</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../open-issues.html"> 
-<span class="menu-text">Open issues</span></a>
+    <a class="nav-link" href="../glossary.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../references.html"> 
+<span class="menu-text">References</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -254,28 +258,26 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 + \beta_{m}\tfrac{M1+M2}{2} + \beta_{f0} F0 + \beta_{f1}\tfrac{F1+F2}{2}
 + \beta_{g0} G0 + \beta_{g1}\tfrac{G1+G2}{2}
 \]</span></p>
-<p>The term enters the equation as θ<em><sub>i</sub></em>N. θ depends on the <strong>winter vegetation class</strong> (Børgesen et al.&nbsp;2020, p.&nbsp;36), which is an input of its own: the SAS column <code>Vafgr_Kappa</code>.</p>
+<p>The term enters the equation as θ<em><sub>i</sub></em>N. θ depends on the <strong>winter vegetation class</strong> (Børgesen et al.&nbsp;2020, p.&nbsp;36), which is an input of its own.</p>
 <ul>
-<li><strong>WC1</strong> (<code>Vafgr_Kappa</code> = 1): grass-clover, grass, beets and winter oilseed rape as winter vegetation. θ₁ = 1</li>
-<li><strong>WC2</strong> (<code>Vafgr_Kappa</code> = 2): all other winter covers, including bare soil and catch crops. θ₂ = 1.205144</li>
+<li><strong>WC1</strong>: grass-clover, grass, beets and winter oilseed rape as winter vegetation. θ₁ = 1</li>
+<li><strong>WC2</strong>: all other winter covers, including bare soil and catch crops. θ₂ = 1.205144</li>
 </ul>
-<p>It can’t be derived from the W code alone. In the SAS data, W = 6 is WC1 under grass and beets, but mostly WC2 under spring cereal (presumably undersown grass). NUAR does not change the N term.</p>
+<p>It can’t be derived from the W code alone. In the NLES5 data, W = 6 is WC1 under grass and beets, but mostly WC2 under spring cereal (presumably undersown grass). NUAR does not change the N term.</p>
 <section id="inputs" class="level2">
 <h2 class="anchored" data-anchor-id="inputs">Inputs</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Symbol</th>
-<th>Dataset column</th>
 <th>Meaning</th>
 <th>Unit</th>
 <th>How to build it</th>
@@ -286,7 +288,6 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 <tbody>
 <tr class="odd">
 <td>NT</td>
-<td><code>TN</code></td>
 <td>Total N in topsoil, 0–25 cm</td>
 <td>t N/ha</td>
 <td>From the soil map/soil sample: N % × bulk density × 0.25 m</td>
@@ -295,7 +296,6 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 </tr>
 <tr class="even">
 <td>MNCS</td>
-<td><code>NS</code></td>
 <td>Mineral N applied in spring of the harvest year: mineral fertiliser <strong>plus the mineral part of manure</strong></td>
 <td>kg N/ha</td>
 <td>Mineral fertiliser N + mineral N in manure (often equal to NH<sub>4</sub>-N) applied in spring</td>
@@ -304,7 +304,6 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 </tr>
 <tr class="odd">
 <td>MNCA</td>
-<td><code>NA</code></td>
 <td>Mineral N applied in autumn of the harvest year: mineral fertiliser <strong>plus the mineral part of manure</strong></td>
 <td>kg N/ha</td>
 <td>As MNCS, for autumn applications; usually 0 (e.g.&nbsp;autumn N to winter rape)</td>
@@ -313,7 +312,6 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 </tr>
 <tr class="even">
 <td>MNudb</td>
-<td><code>Nudb</code></td>
 <td><strong>Mineral part</strong> of the N deposited by grazing animals in the harvest year</td>
 <td>kg N/ha</td>
 <td>60 % of the total N deposited during grazing (total deposit = livestock units × grazing days × excretion norm). The 60 % is the value used in practice; the report gives no percentage</td>
@@ -322,7 +320,6 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 </tr>
 <tr class="odd">
 <td>M1, M2</td>
-<td><code>nlevelMin1</code>, <code>nlevelMin2</code></td>
 <td><strong>Mineral part of all N sources</strong> 1 and 2 years before: mineral fertiliser, mineral part of manure and mineral part of grazing N</td>
 <td>kg N/ha</td>
 <td>Built like MNCS + MNCA + MNudb, for each previous year</td>
@@ -331,7 +328,6 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 </tr>
 <tr class="even">
 <td>F0</td>
-<td><code>NlevelFix0</code></td>
 <td>N fixed by legumes in the harvest year</td>
 <td>kg N/ha</td>
 <td>Fixation norm for the crop × clover share/yield</td>
@@ -340,7 +336,6 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 </tr>
 <tr class="odd">
 <td>F1, F2</td>
-<td><code>NlevelFix1</code>, <code>NlevelFix2</code></td>
 <td>N fixation 1 and 2 years before</td>
 <td>kg N/ha</td>
 <td>As F0</td>
@@ -349,7 +344,6 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 </tr>
 <tr class="even">
 <td>G0</td>
-<td><code>NlevelGod0</code></td>
 <td><strong>Organic part</strong> of the manure N applied in the harvest year</td>
 <td>kg N/ha</td>
 <td>Total N in manure <strong>minus</strong> its mineral part (the mineral part goes into MNCS/MNCA)</td>
@@ -358,7 +352,6 @@ N = \beta_t NT + \beta_{CS} MNCS + \beta_{CA} MNCA + \beta_{udb} MNudb
 </tr>
 <tr class="odd">
 <td>G1, G2</td>
-<td><code>NlevelGod1</code>, <code>NlevelGod2</code></td>
 <td><strong>Organic part</strong> of the manure N 1 and 2 years before</td>
 <td>kg N/ha</td>
 <td>As G0, for each previous year</td>
