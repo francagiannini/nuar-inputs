@@ -2,38 +2,39 @@
 // Single JS source of truth for the website (OJS cells import this file).
 // R/nuar.R mirrors it; tests/check_js.mjs compares both against the toy rows.
 //
-// NLES5 calibration: the ORIGINAL SAS run PredB4 (Scenarier20190909B4.xls). Its parameters were
-// recovered exactly from the SAS output columns and reproduce SAS `PUdvaskF` to machine precision.
-// They are the Cal1 calibration: mu, tau and beta_MNCS differ from the final values in the NLES5
-// report (Børgesen et al. 2020, DCA report 163, Table 3.2), which are kept in `reportParams`.
+// NLES5 parameters: the final values printed in the NLES5 report (Børgesen et al. 2020,
+// DCA report 163, Table 3.2). They are the default (`params`).
+// `sasParams` holds the original SAS calibration run PredB4 (Scenarier20190909B4.xls), recovered from its
+// output columns. It reproduces the leaching values in the example data and is used only by the tests.
+// The two differ in mu, tau, rho, beta_MNCS and beta_F12 (and theta2, beta in rounding only).
 // Crop codes follow the NLES5 report's numbering (Table 3.3), with the definitions revised in Sørensen (2026).
 // NUAR relative effects: Eriksen et al. (2024) NUAR-slutnotat, 24 May 2024, eq. 4-8.
 
-export const params = {
+export const sasParams = {
   // --- L equation ----------------------------------------------------------
-  tau: -0.1203842,     // time trend, kg N/ha per year after 1991   (report: -0.1108)
-  mu: 25.958150847,    // intercept                                  (report: 23.51)
+  tau: -0.1203842,     // time trend, kg N/ha per year after 1991
+  mu: 25.958150847,    // intercept
   kappa: 1.5,          // exponent (fixed)
-  rho: 1.0865,         // bias-correction scaling factor, multiplier (report: 1.085)
+  rho: 1.0865,         // bias-correction scaling factor, multiplier
   theta1: 1.0,         // winter vegetation class WC1 (Vafgr_Kappa = 1)
-  theta2: 1.205143909, // WC2 (Vafgr_Kappa = 2)                      (report: 1.205144)
+  theta2: 1.205143909, // WC2 (Vafgr_Kappa = 2)
 
   // --- N term: weights on the N inputs -----------------------------------
   beta: {
     NT: 0.456792604,    // total N in topsoil 0-25 cm (t N/ha)
-    MNCS: 0.029126653,  // mineral N, spring, harvest year: fertiliser + mineral part of manure             (report: 0.049570, Cal2)
+    MNCS: 0.029126653,  // mineral N, spring, harvest year: fertiliser + mineral part of manure             
     MNCA: 0.157043718,  // mineral N, autumn, harvest year: fertiliser + mineral part of manure
     MNudb: 0.038245009, // mineral part (60 %) of the N deposited by grazing, harvest year
     M12: 0.026498471,   // mineral part of all N sources (fertiliser, manure, grazing), mean of previous two years (M1+M2)/2
     F0: 0.016313998,    // N fixation, harvest year
-    F12: 0.013746287,   // N fixation, mean of previous two years       (report table: 0.026499)
+    F12: 0.013746287,   // N fixation, mean of previous two years
     G0: 0.014098889,    // organic part of manure N (total minus mineral part), harvest year
     G12: 0.026498471    // organic part of manure N, mean of previous two years (G1+G2)/2
   },
 
   // --- C term: crop-sequence lookup, NLES5 report numbering (Børgesen et al. 2020, Table 3.3) ----
   // M = main crop, W = winter cover after it, MP = previous main crop, WP = winter cover after the
-  // previous crop. Values are the calibration values (they round to Table 3.3).
+  // previous crop. Values at full precision; they round to Table 3.3.
   M:  {1: 0, 2: -6.743777, 3: -7.279353, 4: -13.493467, 5: -17.478335, 6: -11.192361,
        7: -0.640013, 8: 3.534393, 9: -7.319, 10: -1.248418, 11: 19.523585, 12: -6.229303, 13: -2.866408},
   W:  {1: 0, 2: -2.055338, 3: -0.455749, 4: -15.959175, 5: -3.791829, 6: -14.596205, 7: -1.049, 8: -21.05974},
@@ -58,6 +59,16 @@ export const params = {
   ETS: 0.20,  // early sowing of winter cereal
   EPJ: 0.04   // precision farming (cereals and rapeseed only)
 };
+
+/** Final parameters as printed in the NLES5 report (Table 3.2): the default everywhere on the site.
+ *  Crop, percolation and clay values are shared with the SAS run (they round to the report's tables). */
+export const params = {
+  ...sasParams,
+  tau: -0.1108, mu: 23.51, rho: 1.085, theta2: 1.205144,
+  beta: {NT: 0.456793, MNCS: 0.049570, MNCA: 0.157044, MNudb: 0.038245, M12: 0.026499,
+         F0: 0.016314, F12: 0.026499, G0: 0.014099, G12: 0.026499}
+};
+export const reportParams = params;
 
 export const labels = {
   // NLES5 report, Table 3.3. M10-M12, WP9 and WP10 follow the revised definitions in Sørensen (2026).
@@ -135,15 +146,6 @@ export function nles5(x, p = params) {
   return {N, theta: th, thetaN: th * N, C, P, S, trend, core, L: trend + core * P * S * p.rho};
 }
 
-/** The SAS run's parameters are the default; alias kept for the tests. */
-export const sasParams = params;
-
-/** Final parameters as printed in the NLES5 report (Table 3.2), for comparison only. */
-export const reportParams = {
-  ...params, tau: -0.1108, mu: 23.51, rho: 1.085, theta2: 1.205144,
-  beta: {NT: 0.456793, MNCS: 0.049570, MNCA: 0.157044, MNudb: 0.038245, M12: 0.026499,
-         F0: 0.016314, F12: 0.026499, G0: 0.014099, G12: 0.026499}
-};
 
 /**
  * Which measures a crop sequence is eligible for (memo p. 17-21).
