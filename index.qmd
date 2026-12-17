@@ -112,7 +112,7 @@ Inputs.table([
 ], {layout: "auto", format: {value: v => String(v)}})
 ```
 
-The parameter values are those of the NLES5 calibration run behind the example data; μ, τ, ρ and the weight on spring mineral N differ from the final values printed in Table 3.2 of the NLES5 report (Børgesen et al. 2020). Crop codes follow the report's Table 3.3, with the revised definitions in Sørensen (2026). The four *E* values are marked as **preliminary** in the NUAR memo.
+The parameter values are the final values printed in Table 3.2 of the NLES5 report (Børgesen et al. 2020). They are used everywhere on the site, including the calculator. The example data were produced with an earlier calibration run, in which μ, τ, ρ and the weights on spring mineral N and on N fixation in the previous two years differ slightly. That run is kept only to test the code, so the NLES5 values on this site differ somewhat from those recorded in the data. Crop codes follow the report's Table 3.3, with the revised definitions in Sørensen (2026). The four *E* values are marked as **preliminary** in the NUAR memo.
 
 ## About this site {#about-this-site}
 

@@ -1,11 +1,12 @@
 # NUAR = classical NLES5 base leaching x relative measure effects.
 # R mirror of js/nuar.js (same parameter values; keep the two in sync).
-# NLES5 calibration: original SAS run PredB4, recovered exactly from its output.
+# NLES5 parameters: final values of the NLES5 report (Table 3.2) are the default (nles5_params).
+# sas_params: the original SAS run PredB4, recovered from its output; used only by the tests.
 # Crop codes: NLES5 report numbering (Table 3.3), definitions revised in Sørensen (2026).
 # NUAR: Eriksen et al. (2024) NUAR-slutnotat, eq. 4-8.
 
-nles5_params <- list(
-  # Calibration of the ORIGINAL SAS run PredB4 (Cal1); report values in report_params
+sas_params <- list(
+  # Original SAS calibration run PredB4; reproduces the leaching values in the example data
   tau = -0.1203842, mu = 25.958150847, kappa = 1.5, rho = 1.0865,
   theta1 = 1, theta2 = 1.205143909,                          # by Vafgr_Kappa (1 = WC1, 2 = WC2)
   beta = c(NT = 0.456792604, MNCS = 0.029126653, MNCA = 0.157043718, MNudb = 0.038245009,
@@ -22,13 +23,11 @@ nles5_params <- list(
   EEA = 0.45, EMA = 0.20, ETS = 0.20, EPJ = 0.04
 )
 
-# The SAS run's parameters are the default; alias kept for the tests
-sas_params <- nles5_params
-
-# Final parameters as printed in the NLES5 report (Table 3.2), for comparison only
-report_params <- modifyList(nles5_params, list(tau = -0.1108, mu = 23.51, rho = 1.085, theta2 = 1.205144))
+# Final parameters as printed in the NLES5 report (Table 3.2): the default
+report_params <- modifyList(sas_params, list(tau = -0.1108, mu = 23.51, rho = 1.085, theta2 = 1.205144))
 report_params$beta <- c(NT = 0.456793, MNCS = 0.049570, MNCA = 0.157044, MNudb = 0.038245,
                         M12 = 0.026499, F0 = 0.016314, F12 = 0.026499, G0 = 0.014099, G12 = 0.026499)
+nles5_params <- report_params
 
 fdato_table <- c(1.16,1.15,1.13,1.12,1.10,1.09,1.07,1.06,1.04,1.03,1.01,1.00,0.99,0.97,0.96,0.94,0.93,0.91,0.90,0.88,
   0.87,0.85,0.84,0.83,0.81,0.80,0.78,0.77,0.75,0.74,0.72,0.71,0.69,0.68,0.67,0.65,0.64,0.62,0.61,0.59,

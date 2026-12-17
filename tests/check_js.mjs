@@ -1,5 +1,5 @@
 // Run from project root: node tests/check_js.mjs
-// 1. The default parameters (= the SAS calibration): every term and the leaching must reproduce the SAS run PredB4
+// 1. The SAS calibration (sasParams): every term and the leaching must reproduce the SAS run PredB4
 //    (columns SAS_Nitrogen, SAS_crop, SAS_Drain, SAS_Soil, SAS_PUdvaskF in the toy CSV).
 // 2. NLES5 and NUAR must match tests/expected.json,
 //    the same reference values that tests/check_r.R uses.

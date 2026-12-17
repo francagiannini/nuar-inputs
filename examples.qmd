@@ -28,7 +28,7 @@ steps = (r) => {
     {step: "2 Crop codes", detail: `M ${r.M} (${nu.labels.M[r.M]}), W ${r.W} (${nu.labels.W[r.W]}), MP ${r.MP}, WP ${r.WP}`, value: `C = ${fmt(n.C)}`},
     {step: "3 Percolation + JB", detail: `AAa ${fmt(r.AAa,1)}; AAb ${fmt(r.AAb,1)}; APb ${fmt(r.APb,1)} mm; JB${r.jbnr} → ${[1,3].includes(r.jbnr) ? "sandy" : "other"} parameters`, value: `P = ${fmt(n.P,3)}`},
     {step: "4 Clay", detail: `CU ${fmt(r.CU,1)} %`, value: `S = ${fmt(n.S,4)}`},
-    {step: "5 NLES5 as recorded", detail: `θ = ${n.theta} (winter vegetation class WC${r.Vafgr_Kappa}); ${fmt(n.trend)} + (${nu.params.mu} + ${fmt(n.thetaN)} + ${fmt(n.C)})^${nu.params.kappa} × ${fmt(n.P,3)} × ${fmt(n.S,3)} × ${nu.params.rho} `, value: `L_{\\text{NLES5}} = ${fmt(n.L,1)}`},
+    {step: "5 NLES5 (report parameters)", detail: `θ = ${n.theta} (winter vegetation class WC${r.Vafgr_Kappa}); ${fmt(n.trend)} + (${nu.params.mu} + ${fmt(n.thetaN)} + ${fmt(n.C)})^${nu.params.kappa} × ${fmt(n.P,3)} × ${fmt(n.S,3)} × ${nu.params.rho} `, value: `L_{\\text{NLES5}} = ${fmt(n.L,1)}`},
     {step: "6 NUAR base", detail: u.Wref ? `Catch crop → W ${r.W} replaced by reference W ${u.Wref} (${nu.labels.W[u.Wref]}); C becomes ${fmt(u.base.C)}` : "No catch crop → base = NLES5", value: `L_{\\text{base}} = ${fmt(u.base.L,1)}`},
     {step: "7 Relative effects", detail: `E_EA·F = ${fmt(u.rEEA,3)} (F=${fmt(u.F)}); E_MA = ${u.rEMA}; E_TS = ${u.rETS}; E_PJ = ${u.rEPJ}${(scen[r.example].precision && !el.precision) ? " (not eligible)" : ""}`, value: `\\text{factor} = ${fmt(u.factor,3)}`},
     {step: "8 NUAR", detail: `L_base × factor = ${fmt(u.base.L,1)} × ${fmt(u.factor,3)}`, value: `L_{\\text{NUAR}} = ${fmt(u.L,1)}`},
@@ -84,7 +84,7 @@ lolli = {
 
 
 ::: {.callout-note}
-## Why $L_{\text{base}}$ is not always the NLES5 value in the data
+## Why $L_{\text{base}}$ is not always the NLES5 value
 $L_{\text{base}}$ **is** NLES5, but calculated for the field **without its catch crop**. In NLES5 a catch crop sits inside the crop term (W = 4, *C*~W~ = −15.96). NUAR takes it out of the crop term and applies it as the relative effect *E*~EA~·*F*~dato~ instead. So the base uses the reference cover, W = 5 (weeds and volunteers), or W = 3 (bare soil) after maize or potato. Keeping W = 4 *and* applying *E*~EA~ would count the catch crop twice.
 
 Without a catch crop, $L_{\text{base}}$ equals NLES5 exactly (example B). See [Mitigation (virkemidler)](inputs/measures.qmd).

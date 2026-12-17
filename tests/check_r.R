@@ -1,14 +1,14 @@
 # Run from project root: Rscript tests/check_r.R
-# Same checks as tests/check_js.mjs: the default (SAS) parameters reproduce the SAS run PredB4,
+# Same checks as tests/check_js.mjs: the SAS parameters reproduce the SAS run PredB4,
 # and NLES5/NUAR match the reference values in tests/expected.json.
 source("R/nuar.R")
 toy <- read.csv("data/toy_examples.csv")
 scen <- list(A = list(catchCrop = TRUE, day = 20, month = 8, precision = TRUE),
              B = list(earlySowing = TRUE, precision = TRUE),
              C = list(catchCrop = TRUE, day = 20, month = 9))
-expected <- list(A = c(nles5 = 46.4716, nuar = 40.2560),
-                 B = c(nles5 = 47.2279, nuar = 36.2711),
-                 C = c(nles5 = 78.6926, nuar = 93.5378))
+expected <- list(A = c(nles5 = 48.5492, nuar = 41.5197),
+                 B = c(nles5 = 50.1162, nuar = 38.4893),
+                 C = c(nles5 = 81.7127, nuar = 96.1097))
 for (i in seq_len(nrow(toy))) {
   x <- as.list(toy[i, ]); x$Y <- x$Year
   s <- nles5(x, sas_params); n <- nles5(x); u <- nuar(x, scen[[x$example]])
